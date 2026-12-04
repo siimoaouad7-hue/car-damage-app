@@ -248,6 +248,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatSend => 'إرسال';
 
   @override
+  String get listSeparator => '، ';
+
+  @override
   String historyPartsCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

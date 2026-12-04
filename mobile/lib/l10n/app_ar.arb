@@ -78,6 +78,7 @@
   "chatEmpty": "اطرح أسئلتك حول هيكل السيارة وأسعار القطع في المغرب.",
   "chatHint": "اكتب سؤالك…",
   "chatSend": "إرسال",
+  "listSeparator": "، ",
   "historyPartsCount": "{count, plural, =0{لا توجد قطع} =1{قطعة متضررة واحدة} =2{قطعتان متضررتان} few{{count} قطع متضررة} other{{count} قطعة متضررة}}",
   "estimationConfidence": "الثقة {value}"
 }

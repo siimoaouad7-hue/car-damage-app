@@ -568,6 +568,12 @@ abstract class AppLocalizations {
   /// **'Envoyer'**
   String get chatSend;
 
+  /// Séparateur entre les éléments d'une liste en ligne (virgule arabe ، en arabe)
+  ///
+  /// In fr, this message translates to:
+  /// **', '**
+  String get listSeparator;
+
   /// No description provided for @historyPartsCount.
   ///
   /// In fr, this message translates to:

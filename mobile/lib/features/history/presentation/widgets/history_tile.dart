@@ -37,7 +37,7 @@ class HistoryTile extends StatelessWidget {
                       style: AppTextStyles.itemTitle(context)),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    estimation.lines.map((e) => e.nameFor(lang)).join(', '),
+                    estimation.lines.map((e) => e.nameFor(lang)).join(l.listSeparator),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption(context),

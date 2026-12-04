@@ -78,6 +78,7 @@
   "chatEmpty": "Ask about bodywork and parts prices in Morocco.",
   "chatHint": "Ask your question…",
   "chatSend": "Send",
+  "listSeparator": ", ",
   "historyPartsCount": "{count, plural, =0{No parts} =1{1 damaged part} other{{count} damaged parts}}",
   "estimationConfidence": "Confidence {value}"
 }

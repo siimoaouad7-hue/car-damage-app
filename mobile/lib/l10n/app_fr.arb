@@ -85,6 +85,8 @@
   "chatEmpty": "Posez vos questions sur la carrosserie et le prix des pièces au Maroc.",
   "chatHint": "Posez votre question…",
   "chatSend": "Envoyer",
+  "listSeparator": ", ",
+  "@listSeparator": {"description": "Séparateur entre les éléments d'une liste en ligne (virgule arabe ، en arabe)"},
   "historyPartsCount": "{count, plural, =0{Aucune pièce} =1{1 pièce endommagée} other{{count} pièces endommagées}}",
   "@historyPartsCount": {
     "placeholders": {
