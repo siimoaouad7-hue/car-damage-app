@@ -33,15 +33,24 @@ class EstimationLine extends Equatable {
     required this.damage,
     required this.priceNew,
     required this.priceUsed,
+    this.partNames = const {},
   });
 
+  /// Nom de référence (français), renvoyé par le serveur.
   final String partName;
+
+  /// Nom par code de langue (« fr », « ar », « en ») ; peut être incomplet.
+  final Map<String, String> partNames;
   final DetectedDamage damage;
   final double priceNew;   // MAD
   final double priceUsed;  // MAD
 
+  /// Nom dans la langue demandée, sinon en français (langue de secours).
+  String nameFor(String languageCode) =>
+      partNames[languageCode] ?? partNames['fr'] ?? partName;
+
   @override
-  List<Object?> get props => [partName, damage, priceNew, priceUsed];
+  List<Object?> get props => [partName, partNames, damage, priceNew, priceUsed];
 }
 
 class Estimation extends Equatable {

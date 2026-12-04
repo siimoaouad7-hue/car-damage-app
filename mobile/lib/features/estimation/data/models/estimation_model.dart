@@ -17,6 +17,8 @@ abstract final class EstimationModel {
     final d = json['damage'] as Map<String, dynamic>;
     return EstimationLine(
       partName: json['part_name'] as String,
+      partNames: (json['part_names'] as Map<String, dynamic>? ?? const {})
+          .map((lang, name) => MapEntry(lang, name as String)),
       damage: DetectedDamage(
         partLabel: d['part_label'] as String,
         confidence: (d['confidence'] as num).toDouble(),

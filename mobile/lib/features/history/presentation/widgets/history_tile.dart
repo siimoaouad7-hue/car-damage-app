@@ -18,6 +18,7 @@ class HistoryTile extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final c = AppColorScheme.of(context);
     final date = estimation.createdAt;
+    final lang = Localizations.localeOf(context).languageCode;
     return GestureDetector(
       onTap: () => showHistoryDetail(context, estimation),
       child: AppCard(
@@ -36,7 +37,7 @@ class HistoryTile extends StatelessWidget {
                       style: AppTextStyles.itemTitle(context)),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    estimation.lines.map((e) => e.partName).join(', '),
+                    estimation.lines.map((e) => e.nameFor(lang)).join(', '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption(context),

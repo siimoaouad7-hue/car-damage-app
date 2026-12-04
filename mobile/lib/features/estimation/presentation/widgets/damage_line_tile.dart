@@ -15,6 +15,7 @@ class DamageLineTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final c = AppColorScheme.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
     final (color, label) = switch (line.damage.severity) {
       DamageSeverity.severe => (AppColorScheme.damageSevere, l.severitySevere),
       DamageSeverity.moderate => (AppColorScheme.damageModerate, l.severityModerate),
@@ -35,7 +36,7 @@ class DamageLineTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(line.partName, style: AppTextStyles.itemTitle(context)),
+                Text(line.nameFor(lang), style: AppTextStyles.itemTitle(context)),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   '$label · ${l.estimationConfidence(formatPercent(context, line.damage.confidence))}',
