@@ -17,3 +17,16 @@ void showAppError(BuildContext context, String message) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
     ));
 }
+
+/// Affiche une information neutre (palette de l'app, pas de rouge).
+void showAppInfo(BuildContext context, String message) {
+  final c = AppColorScheme.of(context);
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(message, style: AppTextStyles.caption(context).copyWith(color: c.btnFg)),
+      backgroundColor: c.btnBg,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+    ));
+}

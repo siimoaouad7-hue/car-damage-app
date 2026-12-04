@@ -21,6 +21,10 @@ class AppDurations {
   static const textStagger    = Duration(milliseconds: 150);
   static const textFadeTotal  = Duration(milliseconds: 2400);
 
+  // Formulaires (connexion / inscription) : entrée en cascade des éléments
+  static const formItemFade = Duration(milliseconds: 520);
+  static const formStagger  = Duration(milliseconds: 70);
+
   // Menu
   static const menuIn  = Duration(milliseconds: 250);
   static const bgLoop  = Duration(seconds: 14);

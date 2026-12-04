@@ -19,6 +19,8 @@ import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/login_user.dart';
 import '../../features/auth/domain/usecases/logout_user.dart';
 import '../../features/auth/domain/usecases/register_user.dart';
+import '../../features/auth/domain/validation/password_strength.dart';
+import '../../features/auth/presentation/cubit/register_form_cubit.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/chat/data/datasources/chat_remote_data_source.dart';
 import '../../features/chat/data/repositories/chat_repository_impl.dart';
@@ -77,6 +79,8 @@ Future<void> setupInjection() async {
     ..registerLazySingleton(() => LoginUser(getIt<AuthRepository>()))
     ..registerLazySingleton(() => RegisterUser(getIt<AuthRepository>()))
     ..registerLazySingleton(() => LogoutUser(getIt<AuthRepository>()))
+    ..registerLazySingleton<PasswordStrengthEvaluator>(() => const PasswordStrengthEvaluator())
+    ..registerFactory<RegisterFormCubit>(() => RegisterFormCubit(getIt<PasswordStrengthEvaluator>()))
     ..registerFactory<AuthBloc>(() => AuthBloc(
           loginUser: getIt<LoginUser>(),
           registerUser: getIt<RegisterUser>(),

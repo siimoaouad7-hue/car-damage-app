@@ -7,3 +7,5 @@ export 'app_page_header.dart';
 export 'app_snackbar.dart';
 export 'app_page_scaffold.dart';
 export 'app_state_message.dart';
+export 'staggered_entrance.dart';
+export 'showroom_painter.dart';

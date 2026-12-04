@@ -85,3 +85,24 @@ class AppLayout {
   static const double previewHeight   = 220;  // aperçu photo
   static const double chatBubbleMaxRatio = 0.78;
 }
+
+/// Écrans de connexion et d'inscription.
+class AppAuthLayout {
+  AppAuthLayout._();
+
+  static const double plateauSize        = 148;  // en-tête showroom (connexion)
+  static const double plateauSizeCompact = 112;  // en-tête showroom (inscription)
+  static const double fieldPaddingV      = 14;   // hauteur intérieure d'un champ ligne
+  static const double fieldGap           = 10;   // entre deux champs
+  static const double underline          = 1;    // trait sous le champ
+  static const double underlineFocused   = 1.5;
+  static const double strengthBarHeight  = 3;    // jauge de robustesse
+  static const double strengthBarGap     = 4;
+  static const double minTapTarget       = 48;   // zone tactile minimale (accessibilité)
+  static const double entryOffset        = 14;   // translation de l'entrée en fondu
+}
+
+/// Identifiants des transitions Hero partagées entre écrans.
+abstract final class AppHeroTags {
+  static const showroom = 'showroom-plateau';
+}
