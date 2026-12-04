@@ -17,7 +17,15 @@ class Settings(BaseSettings):
 
     YOLO_MODEL_PATH: str = "ml/models/car_damage.pt"
 
-    ALLOWED_ORIGINS: List[str] = ["*"]
+    # Environnement : "development" ou "production"
+    ENVIRONMENT: str = "development"
+
+    # Origines autorisées explicitement (production : domaine(s) de l'app web)
+    ALLOWED_ORIGINS: List[str] = []
+
+    # En développement seulement : toute origine localhost / 127.0.0.1, quel que
+    # soit le port (Flutter Web choisit un port différent à chaque lancement).
+    DEV_ORIGIN_REGEX: str = r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
 
     class Config:
         env_file = ".env"

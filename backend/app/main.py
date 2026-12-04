@@ -27,7 +27,11 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.ALLOWED_ORIGINS,
+    # Regex localhost uniquement en développement : jamais de « * » en production.
+    allow_origin_regex=(
+        settings.DEV_ORIGIN_REGEX if settings.ENVIRONMENT == "development" else None
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
