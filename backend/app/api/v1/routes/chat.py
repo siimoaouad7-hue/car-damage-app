@@ -1,27 +1,21 @@
-from fastapi import APIRouter
-from pydantic import BaseModel
-from typing import List, Dict, Optional
-from app.infrastructure.ai.claude_chat import ClaudeChat
+from fastapi import APIRouter, Depends
+
+from app.api.v1.dependencies import get_chat_use_case, get_current_user
+from app.api.v1.schemas.chat import ChatRequest, ChatResponse
+from app.domain.use_cases.chat import ChatWithAssistantUseCase
 
 router = APIRouter()
 
 
-class ChatRequest(BaseModel):
-    message: str
-    history: List[Dict] = []
-    estimation_context: Optional[str] = None
-
-
-class ChatResponse(BaseModel):
-    reply: str
-
-
 @router.post("/", response_model=ChatResponse)
-async def chat(request: ChatRequest):
-    claude = ClaudeChat()
-    reply = await claude.send_message(
-        user_message=request.message,
-        history=request.history,
+async def chat(
+    request: ChatRequest,
+    _: str = Depends(get_current_user),  # réservé aux utilisateurs connectés (coût API)
+    use_case: ChatWithAssistantUseCase = Depends(get_chat_use_case),
+):
+    reply = await use_case.execute(
+        message=request.message,
+        history=[t.model_dump() for t in request.history],
         estimation_context=request.estimation_context or "",
     )
     return ChatResponse(reply=reply)

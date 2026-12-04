@@ -18,6 +18,10 @@ class SqlPartRepository(AbstractPartRepository):
         model = result.scalars().first()
         return self._to_entity(model) if model else None
 
+    async def get_by_id(self, part_id: str) -> Optional[Part]:
+        model = await self._session.get(PartModel, part_id)
+        return self._to_entity(model) if model else None
+
     async def get_all(self) -> List[Part]:
         result = await self._session.execute(select(PartModel))
         return [self._to_entity(m) for m in result.scalars().all()]

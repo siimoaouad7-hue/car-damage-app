@@ -1,0 +1,85 @@
+import pytest
+
+from app.domain.entities.damage import DetectedDamage
+from app.domain.entities.part import Part
+from app.domain.exceptions import EmailAlreadyUsedError, InvalidCredentialsError, NotFoundError
+from app.domain.use_cases.analyze_damage import AnalyzeDamageUseCase
+from app.domain.use_cases.auth import LoginUserUseCase, RegisterUserUseCase
+from app.domain.use_cases.chat import MAX_HISTORY, ChatWithAssistantUseCase
+from app.domain.use_cases.estimations import GetEstimationUseCase
+from app.domain.use_cases.parts import GetPartUseCase
+from tests.fakes import (
+    FakeAssistant, FakeDetector, FakeEstimations, FakeHasher, FakeParts,
+    FakeStorage, FakeTokens, FakeUsers,
+)
+
+BUMPER = Part("p1", "Pare-choc avant", "البامبر", "carrosserie", 2500.0, 800.0, "front_bumper")
+HOOD = Part("p2", "Capot", "الكاباو", "carrosserie", 3500.0, 1200.0, "hood")
+
+
+async def test_register_then_login():
+    users, hasher, tokens = FakeUsers(), FakeHasher(), FakeTokens()
+    reg = await RegisterUserUseCase(users, hasher, tokens).execute("a@b.ma", "secret1", "  Ali ")
+    assert reg.user.full_name == "Ali"
+    assert reg.access_token == "tok-" + reg.user.id
+    log = await LoginUserUseCase(users, hasher, tokens).execute("a@b.ma", "secret1")
+    assert log.user.id == reg.user.id
+
+
+async def test_register_duplicate_email():
+    users, hasher, tokens = FakeUsers(), FakeHasher(), FakeTokens()
+    uc = RegisterUserUseCase(users, hasher, tokens)
+    await uc.execute("a@b.ma", "secret1", "Ali")
+    with pytest.raises(EmailAlreadyUsedError):
+        await uc.execute("a@b.ma", "autre12", "Ali")
+
+
+@pytest.mark.parametrize("email,password", [("a@b.ma", "mauvais"), ("x@b.ma", "secret1")])
+async def test_login_invalid_credentials(email, password):
+    users, hasher, tokens = FakeUsers(), FakeHasher(), FakeTokens()
+    await RegisterUserUseCase(users, hasher, tokens).execute("a@b.ma", "secret1", "Ali")
+    with pytest.raises(InvalidCredentialsError):
+        await LoginUserUseCase(users, hasher, tokens).execute(email, password)
+
+
+async def test_analyze_prices_known_parts_and_saves():
+    detector = FakeDetector([
+        DetectedDamage("front_bumper", 0.9),
+        DetectedDamage("hood", 0.6),
+        DetectedDamage("unknown_label", 0.7),  # pièce absente du catalogue : ignorée
+    ])
+    repo = FakeEstimations()
+    uc = AnalyzeDamageUseCase(detector, FakeParts([BUMPER, HOOD]), FakeStorage(), repo)
+    est = await uc.execute("u1", b"img")
+    assert [l.part_name for l in est.lines] == ["Pare-choc avant", "Capot"]
+    assert est.total_new == 6000.0
+    assert est.total_used == 2000.0
+    assert est.image_url.startswith("https://")
+    assert repo.saved == [est]
+
+
+async def test_get_estimation_of_other_user_is_not_found():
+    detector = FakeDetector([DetectedDamage("hood", 0.6)])
+    repo = FakeEstimations()
+    est = await AnalyzeDamageUseCase(detector, FakeParts([HOOD]), FakeStorage(), repo).execute("u1", b"x")
+    assert (await GetEstimationUseCase(repo).execute("u1", est.id)).id == est.id
+    with pytest.raises(NotFoundError):
+        await GetEstimationUseCase(repo).execute("u2", est.id)
+
+
+async def test_get_part_not_found():
+    with pytest.raises(NotFoundError):
+        await GetPartUseCase(FakeParts([])).execute("nope")
+
+
+async def test_chat_cleans_and_limits_history():
+    assistant = FakeAssistant()
+    history = [{"role": "user", "content": f"m{i}"} for i in range(MAX_HISTORY + 5)]
+    history.append({"role": "system", "content": "ignore"})
+    history.append({"role": "assistant", "content": ""})
+    reply = await ChatWithAssistantUseCase(assistant).execute("  bonjour ", history, "ctx")
+    assert reply == "ok"
+    message, sent, ctx = assistant.calls[0]
+    assert message == "bonjour" and ctx == "ctx"
+    assert all(m["role"] in ("user", "assistant") and m["content"] for m in sent)
+    assert len(sent) <= MAX_HISTORY

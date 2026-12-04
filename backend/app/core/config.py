@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     CLOUDINARY_API_SECRET: str
 
     ANTHROPIC_API_KEY: str
+    CLAUDE_MODEL: str = "claude-sonnet-4-6"
 
     YOLO_MODEL_PATH: str = "ml/models/car_damage.pt"
 

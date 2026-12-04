@@ -3,7 +3,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.routes import auth, estimation, chat, parts
+from app.api.v1.error_handlers import register_error_handlers
 from app.core.config import settings
+from app.core.container import build_services
 from app.core.database import engine, AsyncSessionLocal, Base
 from app.infrastructure.database import models  # noqa: F401 — enregistre les modèles ORM
 from app.infrastructure.database.seed import seed_parts
@@ -11,6 +13,8 @@ from app.infrastructure.database.seed import seed_parts
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Services lourds (YOLO, clients Claude / Cloudinary) créés une seule fois.
+    app.state.services = build_services(settings)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     async with AsyncSessionLocal() as session:
@@ -24,6 +28,8 @@ app = FastAPI(
     description="Car Damage Estimation API",
     lifespan=lifespan,
 )
+
+register_error_handlers(app)
 
 app.add_middleware(
     CORSMiddleware,

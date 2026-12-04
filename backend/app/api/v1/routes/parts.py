@@ -1,32 +1,22 @@
-from fastapi import APIRouter, Depends, Query, HTTPException
-from sqlalchemy.ext.asyncio import AsyncSession
-from typing import Optional, List
-from dataclasses import asdict
+from typing import List, Optional
 
-from app.core.database import get_db
-from app.infrastructure.database.part_repository import SqlPartRepository
+from fastapi import APIRouter, Depends, Query
+
+from app.api.v1.dependencies import get_list_parts_use_case, get_part_use_case
+from app.api.v1.schemas.part import PartOut
+from app.domain.use_cases.parts import GetPartUseCase, ListPartsUseCase
 
 router = APIRouter()
 
 
-@router.get("/")
+@router.get("/", response_model=List[PartOut])
 async def list_parts(
     search: Optional[str] = Query(None),
-    db: AsyncSession = Depends(get_db),
+    use_case: ListPartsUseCase = Depends(get_list_parts_use_case),
 ):
-    repo = SqlPartRepository(db)
-    if search:
-        parts = await repo.search(search)
-    else:
-        parts = await repo.get_all()
-    return [asdict(p) for p in parts]
+    return await use_case.execute(search)
 
 
-@router.get("/{part_id}")
-async def get_part(part_id: str, db: AsyncSession = Depends(get_db)):
-    repo = SqlPartRepository(db)
-    parts = await repo.get_all()
-    part = next((p for p in parts if p.id == part_id), None)
-    if not part:
-        raise HTTPException(status_code=404, detail="Pièce non trouvée")
-    return asdict(part)
+@router.get("/{part_id}", response_model=PartOut)
+async def get_part(part_id: str, use_case: GetPartUseCase = Depends(get_part_use_case)):
+    return await use_case.execute(part_id)

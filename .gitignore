@@ -45,3 +45,7 @@ pubget_out.txt
 # ── OS / IDE ───────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+
+# Compte de test local généré (jamais de vrai mot de passe)
+backend/dev_test_account.json
+backend/uploads/

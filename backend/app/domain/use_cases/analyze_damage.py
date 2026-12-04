@@ -1,21 +1,30 @@
-from app.domain.repositories.part_repository import AbstractPartRepository
-from app.infrastructure.cv.yolo_detector import YoloDetector
-from app.domain.entities.estimation import Estimation, EstimationLine
-from app.infrastructure.storage.cloudinary_service import CloudinaryService
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
+
+from app.domain.entities.estimation import Estimation, EstimationLine
+from app.domain.repositories.estimation_repository import AbstractEstimationRepository
+from app.domain.repositories.part_repository import AbstractPartRepository
+from app.domain.services.damage_detector import DamageDetector
+from app.domain.services.image_storage import ImageStorage
 
 
 class AnalyzeDamageUseCase:
+    """Photo → détection → prix des pièces (neuf / occasion) → estimation enregistrée.
+
+    Ne dépend que d'interfaces du domain : YOLO, Cloudinary ou SQL sont
+    injectés de l'extérieur (inversion des dépendances)."""
+
     def __init__(
         self,
-        detector: YoloDetector,
+        detector: DamageDetector,
         part_repo: AbstractPartRepository,
-        storage: CloudinaryService,
+        storage: ImageStorage,
+        estimation_repo: AbstractEstimationRepository,
     ):
         self._detector = detector
         self._part_repo = part_repo
         self._storage = storage
+        self._estimations = estimation_repo
 
     async def execute(self, user_id: str, image_bytes: bytes) -> Estimation:
         image_url = await self._storage.upload(image_bytes)
@@ -32,15 +41,13 @@ class AnalyzeDamageUseCase:
                     price_used=part.price_used,
                 ))
 
-        total_new  = sum(l.price_new  for l in lines)
-        total_used = sum(l.price_used for l in lines)
-
-        return Estimation(
+        estimation = Estimation(
             id=str(uuid.uuid4()),
             user_id=user_id,
             image_url=image_url,
             lines=lines,
-            total_new=total_new,
-            total_used=total_used,
-            created_at=datetime.utcnow(),
+            total_new=sum(line.price_new for line in lines),
+            total_used=sum(line.price_used for line in lines),
+            created_at=datetime.now(timezone.utc).replace(tzinfo=None),
         )
+        return await self._estimations.save(estimation)
