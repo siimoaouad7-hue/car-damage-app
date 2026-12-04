@@ -48,7 +48,7 @@ class _AppPrimaryButtonState extends State<AppPrimaryButton> {
           child: Center(
             child: widget.loading
                 ? SizedBox(
-                    width: 20, height: 20,
+                    width: AppIconSize.md, height: AppIconSize.md,
                     child: CircularProgressIndicator(
                       color: c.btnFg.withValues(alpha: 0.6),
                       strokeWidth: 1.5,

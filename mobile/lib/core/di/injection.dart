@@ -1,42 +1,106 @@
-import 'package:get_it/get_it.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import '../services/storage_service.dart';
-import '../services/api_service.dart';
-import '../../features/auth/data/datasources/auth_remote.dart';
+import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../constants/api_constants.dart';
+import '../media/image_picker_photo_picker.dart';
+import '../media/photo_picker.dart';
+import '../network/api_client.dart';
+import '../network/dio_api_client.dart';
+import '../router/app_router.dart';
+import '../storage/secure_token_storage.dart';
+import '../storage/token_storage.dart';
+import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/login_user.dart';
+import '../../features/auth/domain/usecases/logout_user.dart';
+import '../../features/auth/domain/usecases/register_user.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
-import '../../features/estimation/data/datasources/estimation_remote.dart';
+import '../../features/chat/data/datasources/chat_remote_data_source.dart';
+import '../../features/chat/data/repositories/chat_repository_impl.dart';
+import '../../features/chat/domain/repositories/chat_repository.dart';
+import '../../features/chat/domain/usecases/send_chat_message.dart';
+import '../../features/chat/presentation/cubit/chat_cubit.dart';
+import '../../features/estimation/data/datasources/estimation_remote_data_source.dart';
+import '../../features/estimation/data/repositories/estimation_repository_impl.dart';
+import '../../features/estimation/domain/repositories/estimation_repository.dart';
+import '../../features/estimation/domain/usecases/analyze_damage.dart';
+import '../../features/estimation/domain/usecases/get_my_estimations.dart';
 import '../../features/estimation/presentation/bloc/estimation_bloc.dart';
-import '../../features/settings/domain/repositories/settings_repository.dart';
+import '../../features/history/presentation/cubit/history_cubit.dart';
 import '../../features/settings/data/repositories/settings_repository_impl.dart';
+import '../../features/settings/domain/repositories/settings_repository.dart';
 import '../../features/settings/presentation/cubit/settings_cubit.dart';
 
 final getIt = GetIt.instance;
 
-void setupInjection() {
-  getIt.registerSingleton<FlutterSecureStorage>(const FlutterSecureStorage());
-  getIt.registerSingleton<StorageService>(
-    StorageService(getIt<FlutterSecureStorage>()),
-  );
-  getIt.registerSingleton<ApiService>(
-    ApiService(getIt<FlutterSecureStorage>()),
-  );
-  getIt.registerSingleton<SettingsRepository>(SettingsRepositoryImpl());
-  getIt.registerSingleton<SettingsCubit>(
-    SettingsCubit(getIt<SettingsRepository>()),
-  );
-  getIt.registerFactory<EstimationRemoteDatasource>(
-    () => EstimationRemoteDatasource(getIt<ApiService>()),
-  );
-  getIt.registerFactory<EstimationBloc>(
-    () => EstimationBloc(datasource: getIt<EstimationRemoteDatasource>()),
-  );
-  getIt.registerFactory<AuthRemoteDatasource>(
-    () => AuthRemoteDatasource(getIt<ApiService>()),
-  );
-  getIt.registerFactory<AuthBloc>(
-    () => AuthBloc(
-      datasource: getIt<AuthRemoteDatasource>(),
-      storage: getIt<StorageService>(),
-    ),
-  );
+/// Seul endroit où l'on instancie les services (composition root).
+/// Chaque classe reçoit ses dépendances par constructeur ; elle ne dépend
+/// que d'interfaces (TokenStorage, ApiClient, *Repository).
+Future<void> setupInjection() async {
+  // ── Infrastructure ────────────────────────────────────────────────────────
+  final prefs = await SharedPreferences.getInstance();
+  getIt
+    ..registerSingleton<SharedPreferences>(prefs)
+    ..registerSingleton<TokenStorage>(
+        const SecureTokenStorage(FlutterSecureStorage()))
+    ..registerLazySingleton<ApiClient>(() => DioApiClient(
+          dio: Dio(BaseOptions(
+            baseUrl: ApiConstants.baseUrl,
+            connectTimeout: ApiConstants.connectTimeout,
+            receiveTimeout: ApiConstants.receiveTimeout,
+            headers: {'Content-Type': 'application/json'},
+          )),
+          tokenStorage: getIt<TokenStorage>(),
+        ))
+    ..registerLazySingleton<PhotoPicker>(() => ImagePickerPhotoPicker(ImagePicker()))
+    ..registerLazySingleton<GoRouter>(() => createAppRouter(getIt<TokenStorage>()));
+
+  // ── Paramètres ────────────────────────────────────────────────────────────
+  getIt
+    ..registerLazySingleton<SettingsRepository>(
+        () => SettingsRepositoryImpl(getIt<SharedPreferences>()))
+    ..registerFactory<SettingsCubit>(() => SettingsCubit(getIt<SettingsRepository>()));
+
+  // ── Authentification ──────────────────────────────────────────────────────
+  getIt
+    ..registerLazySingleton<AuthRemoteDataSource>(
+        () => AuthRemoteDataSourceImpl(getIt<ApiClient>()))
+    ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
+          remote: getIt<AuthRemoteDataSource>(),
+          tokenStorage: getIt<TokenStorage>(),
+        ))
+    ..registerLazySingleton(() => LoginUser(getIt<AuthRepository>()))
+    ..registerLazySingleton(() => RegisterUser(getIt<AuthRepository>()))
+    ..registerLazySingleton(() => LogoutUser(getIt<AuthRepository>()))
+    ..registerFactory<AuthBloc>(() => AuthBloc(
+          loginUser: getIt<LoginUser>(),
+          registerUser: getIt<RegisterUser>(),
+          logoutUser: getIt<LogoutUser>(),
+        ));
+
+  // ── Estimation + historique ───────────────────────────────────────────────
+  getIt
+    ..registerLazySingleton<EstimationRemoteDataSource>(
+        () => EstimationRemoteDataSourceImpl(getIt<ApiClient>()))
+    ..registerLazySingleton<EstimationRepository>(
+        () => EstimationRepositoryImpl(getIt<EstimationRemoteDataSource>()))
+    ..registerLazySingleton(() => AnalyzeDamage(getIt<EstimationRepository>()))
+    ..registerLazySingleton(() => GetMyEstimations(getIt<EstimationRepository>()))
+    ..registerFactory<EstimationBloc>(
+        () => EstimationBloc(analyzeDamage: getIt<AnalyzeDamage>()))
+    ..registerFactory<HistoryCubit>(() => HistoryCubit(getIt<GetMyEstimations>()));
+
+  // ── Assistant (chat) ──────────────────────────────────────────────────────
+  getIt
+    ..registerLazySingleton<ChatRemoteDataSource>(
+        () => ChatRemoteDataSourceImpl(getIt<ApiClient>()))
+    ..registerLazySingleton<ChatRepository>(
+        () => ChatRepositoryImpl(getIt<ChatRemoteDataSource>()))
+    ..registerLazySingleton(() => SendChatMessage(getIt<ChatRepository>()))
+    ..registerFactory<ChatCubit>(() => ChatCubit(getIt<SendChatMessage>()));
 }

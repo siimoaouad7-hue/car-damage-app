@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/design_system/app_colors.dart';
+import '../../../../core/design_system/app_text_styles.dart';
 
 /// Lien de bas de page « Déjà un compte ? Se connecter » (texte + lien accent).
 class AuthFooterLink extends StatelessWidget {
@@ -15,17 +15,15 @@ class AuthFooterLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = AppColorScheme.of(context);
     return Center(
       child: GestureDetector(
         onTap: onTap,
-        child: RichText(
-          text: TextSpan(
-            style: TextStyle(fontFamily: 'Inter', fontSize: 13, color: c.muted),
+        child: Text.rich(
+          TextSpan(
+            style: AppTextStyles.caption(context),
             children: [
               TextSpan(text: text),
-              TextSpan(text: linkText,
-                  style: TextStyle(color: c.accentUi, fontWeight: FontWeight.w700)),
+              TextSpan(text: linkText, style: AppTextStyles.captionLink(context)),
             ],
           ),
         ),

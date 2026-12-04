@@ -1,27 +1,31 @@
 import 'package:equatable/equatable.dart';
-import '../../../../shared/models/estimation_model.dart';
+import '../../../../core/error/failures.dart';
+import '../../domain/entities/estimation.dart';
 
-abstract class EstimationState extends Equatable {
+sealed class EstimationState extends Equatable {
+  const EstimationState();
   @override
   List<Object?> get props => [];
 }
 
-class EstimationInitial extends EstimationState {}
+class EstimationInitial extends EstimationState {
+  const EstimationInitial();
+}
 
-class EstimationLoading extends EstimationState {}
+class EstimationLoading extends EstimationState {
+  const EstimationLoading();
+}
 
 class EstimationSuccess extends EstimationState {
-  final EstimationResult result;
-  EstimationSuccess(this.result);
-
+  const EstimationSuccess(this.estimation);
+  final Estimation estimation;
   @override
-  List<Object?> get props => [result.id];
+  List<Object?> get props => [estimation];
 }
 
 class EstimationFailure extends EstimationState {
-  final String message;
-  EstimationFailure(this.message);
-
+  const EstimationFailure(this.failure);
+  final Failure failure;
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [failure.runtimeType];
 }

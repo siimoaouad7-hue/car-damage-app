@@ -1,11 +1,7 @@
-import 'package:flutter/material.dart';
-
+/// Préférences de l'utilisateur, sans dépendance à Flutter.
 class AppSettings {
-  const AppSettings({
-    this.locale = const Locale('fr'),
-    this.themeMode = ThemeMode.light,
-  });
+  const AppSettings({this.languageCode = 'fr', this.darkMode = false});
 
-  final Locale locale;
-  final ThemeMode themeMode;
+  final String languageCode; // 'fr' (secours), 'ar', 'en'
+  final bool darkMode;
 }

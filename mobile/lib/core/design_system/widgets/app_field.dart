@@ -59,16 +59,15 @@ class _AppFieldState extends State<AppField> {
             labelStyle: AppTextStyles.formLabel(context).copyWith(
               color: _focused ? c.accentUi : c.muted,
             ),
-            prefixIcon: Icon(widget.icon, size: 20,
+            prefixIcon: Icon(widget.icon, size: AppIconSize.md,
                 color: _focused ? c.accentUi : c.soft),
             prefixText: widget.prefixText,
             prefixStyle: AppTextStyles.formInput(context).copyWith(color: c.accentUi),
             suffixIcon: widget.suffixIcon,
             border: InputBorder.none,
             contentPadding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg, vertical: 18),
-            errorStyle: const TextStyle(
-                color: AppColorScheme.errorText, fontSize: 11),
+                horizontal: AppSpacing.lg, vertical: AppLayout.fieldPaddingV),
+            errorStyle: AppTextStyles.fieldError(context),
           ),
         ),
       ),

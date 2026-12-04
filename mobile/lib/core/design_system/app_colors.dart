@@ -18,6 +18,11 @@ class AppColorScheme extends ThemeExtension<AppColorScheme> {
   static const errorText = Color(0xFFE53935);
   static const errorBg   = Color(0xFFFFEBEE);
 
+  // Affichage des dégâts (écran d'estimation uniquement)
+  static const damageSevere   = Color(0xFFE53935);
+  static const damageModerate = Color(0xFFE08A1E);
+  static const damageLight    = Color(0xFF5E8C6A);
+
   // Ombre du panneau de menu (identique en clair et en sombre)
   static const menuShadow = Color(0x461C1819);
 

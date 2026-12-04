@@ -85,6 +85,64 @@ class AppTextStyles {
     return TextStyle(fontFamily: 'Inter', fontSize: 14, color: c.accentUi);
   }
 
+  // 13 px · couleur muted — légendes, sous-titres, liens de bas de page
+  static TextStyle caption(BuildContext ctx) {
+    final c = AppColorScheme.of(ctx);
+    return TextStyle(fontFamily: _body(ctx), fontSize: 13, color: c.muted);
+  }
+
+  // 13 px · w700 · accent — partie cliquable d'une légende
+  static TextStyle captionLink(BuildContext ctx) {
+    final c = AppColorScheme.of(ctx);
+    return caption(ctx).copyWith(color: c.accentUi, fontWeight: FontWeight.w700);
+  }
+
+  // 11 px · couleur soft — aide sous un champ
+  static TextStyle hint(BuildContext ctx) {
+    final c = AppColorScheme.of(ctx);
+    return TextStyle(fontFamily: _body(ctx), fontSize: 11, color: c.soft);
+  }
+
+  // 11 px — message d'erreur sous un champ
+  static TextStyle fieldError(BuildContext ctx) => TextStyle(
+        fontFamily: _body(ctx), fontSize: 11, color: AppColorScheme.errorText);
+
+  // 12 px — onglet de sélecteur (w600 actif, w500 sinon)
+  static TextStyle tab(BuildContext ctx, {required bool active}) {
+    final c = AppColorScheme.of(ctx);
+    return TextStyle(
+      fontFamily: _body(ctx), fontSize: 12,
+      fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+      color: active ? c.fg : c.muted,
+    );
+  }
+
+  // 20 px · w400 · titres de section dans l'app (Inter Tight)
+  static TextStyle sectionTitle(BuildContext ctx) {
+    final ar = _isAr(ctx);
+    final c = AppColorScheme.of(ctx);
+    return TextStyle(
+      fontFamily: _head(ctx), fontSize: 20,
+      fontWeight: ar ? FontWeight.w500 : FontWeight.w400,
+      letterSpacing: ar ? 0 : -0.3, color: c.fg,
+    );
+  }
+
+  // 22 px · w500 · montants (chiffres alignés)
+  static TextStyle amount(BuildContext ctx) {
+    final c = AppColorScheme.of(ctx);
+    return TextStyle(
+      fontFamily: _head(ctx), fontSize: 22, fontWeight: FontWeight.w500,
+      color: c.fg, fontFeatures: const [FontFeature.tabularFigures()],
+    );
+  }
+
+  // 15 px · w500 · couleur fg — intitulé d'une ligne de liste
+  static TextStyle itemTitle(BuildContext ctx) {
+    final c = AppColorScheme.of(ctx);
+    return TextStyle(fontFamily: _body(ctx), fontSize: 15, fontWeight: FontWeight.w500, color: c.fg);
+  }
+
   // 13 px — étiquette de champ de formulaire (sans couleur, dépend de l'état focus)
   static TextStyle formLabel(BuildContext ctx) =>
       TextStyle(fontFamily: _body(ctx), fontSize: 13);

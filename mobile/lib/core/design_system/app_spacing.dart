@@ -1,12 +1,16 @@
 class AppSpacing {
   AppSpacing._();
 
+  static const double xxs  = 2;
   static const double xs   = 4;
+  static const double tight = 6;   // titre ↔ sous-titre, icône ↔ libellé
   static const double sm   = 8;
   static const double md   = 12;
+  static const double field = 14;  // entre deux champs de formulaire
   static const double lg   = 16;
   static const double xl   = 20;
   static const double xxl  = 24;
+  static const double section = 28; // entre deux blocs
   static const double xxxl = 32;
   static const double h40  = 40;
   static const double h48  = 48;
@@ -53,4 +57,31 @@ class AppSplashLayout {
   static const double menuShadowBlur  = 40;
   static const double menuShadowY     = 18;
   static const double themeIconSize   = 16;
+}
+
+/// Tailles d'icônes.
+class AppIconSize {
+  AppIconSize._();
+
+  static const double xs = 15;
+  static const double sm = 16;
+  static const double md = 20;
+  static const double lg = 24;
+  static const double xl = 48;
+}
+
+/// Mise en page générale des écrans.
+class AppLayout {
+  AppLayout._();
+
+  static const double maxContentWidth = 420;  // formulaires, cartes
+  static const double maxPageWidth    = 560;  // écrans connectés (tablette / web)
+  static const double fieldPaddingV   = 18;   // hauteur intérieure des champs
+  static const double accentLineWidth = 28;   // trait bordeaux sous les titres
+  static const double accentLineHeight = 2;
+  static const double accentGap       = 10;  // trait ↔ sous-titre
+  static const double cardShadowBlur  = 40;
+  static const double cardShadowY     = 20;
+  static const double previewHeight   = 220;  // aperçu photo
+  static const double chatBubbleMaxRatio = 0.78;
 }

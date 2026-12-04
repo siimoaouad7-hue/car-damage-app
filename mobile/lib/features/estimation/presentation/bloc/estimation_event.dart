@@ -1,17 +1,19 @@
-import 'dart:io';
 import 'package:equatable/equatable.dart';
 
-abstract class EstimationEvent extends Equatable {
+sealed class EstimationEvent extends Equatable {
+  const EstimationEvent();
   @override
   List<Object?> get props => [];
 }
 
 class AnalyzeImageRequested extends EstimationEvent {
-  final File image;
-  AnalyzeImageRequested(this.image);
-
+  const AnalyzeImageRequested({required this.bytes, required this.filename});
+  final List<int> bytes;
+  final String filename;
   @override
-  List<Object?> get props => [image.path];
+  List<Object?> get props => [filename, bytes.length];
 }
 
-class ResetEstimation extends EstimationEvent {}
+class ResetEstimation extends EstimationEvent {
+  const ResetEstimation();
+}

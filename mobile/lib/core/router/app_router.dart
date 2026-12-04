@@ -1,0 +1,35 @@
+import 'package:go_router/go_router.dart';
+import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/splash/presentation/pages/splash_page.dart';
+import '../storage/token_storage.dart';
+
+/// Chemins de navigation (un seul endroit pour les écrire).
+abstract final class AppRoutes {
+  static const splash = '/splash';
+  static const login = '/login';
+  static const register = '/register';
+  static const home = '/home';
+}
+
+/// Construit le routeur. La session est lue via [TokenStorage] injecté.
+GoRouter createAppRouter(TokenStorage tokens) {
+  const publicRoutes = {AppRoutes.splash, AppRoutes.login, AppRoutes.register};
+  return GoRouter(
+    initialLocation: AppRoutes.splash,
+    redirect: (context, state) async {
+      final loggedIn = await tokens.readToken() != null;
+      final isPublic = publicRoutes.contains(state.matchedLocation);
+      if (!loggedIn && !isPublic) return AppRoutes.splash;
+      if (loggedIn && isPublic) return AppRoutes.home;
+      return null;
+    },
+    routes: [
+      GoRoute(path: AppRoutes.splash, builder: (_, __) => const SplashPage()),
+      GoRoute(path: AppRoutes.login, builder: (_, __) => const LoginPage()),
+      GoRoute(path: AppRoutes.register, builder: (_, __) => const RegisterPage()),
+      GoRoute(path: AppRoutes.home, builder: (_, __) => const HomePage()),
+    ],
+  );
+}

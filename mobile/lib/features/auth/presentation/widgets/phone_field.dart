@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/app_colors.dart';
+import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/app_spacing.dart';
+import '../../../../core/design_system/app_text_styles.dart';
 
 /// Champ numéro de téléphone marocain (+212).
 class PhoneField extends StatefulWidget {
   const PhoneField({super.key, required this.controller, required this.errorMsg});
+
   final TextEditingController controller;
   final String errorMsg;
+
+  // Indicatif et exemple de format : données du Maroc, pas du texte d'interface.
+  static const _dialCode = '+212';
+  static const _flag = '🇲🇦';
+  static const _example = '6 XX XX XX XX';
+  static const _minDigits = 9;
+
   @override
   State<PhoneField> createState() => _PhoneFieldState();
 }
@@ -17,48 +27,54 @@ class _PhoneFieldState extends State<PhoneField> {
   @override
   Widget build(BuildContext context) {
     final c = AppColorScheme.of(context);
+    final tint = _focused ? c.accentUi : c.muted;
+    const pad = EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacing.field, vertical: AppLayout.fieldPaddingV);
     return AnimatedContainer(
       key: const ValueKey('phone'),
-      duration: const Duration(milliseconds: 200),
+      duration: AppDurations.focus,
       decoration: BoxDecoration(
         color: c.panel,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(
-            color: _focused ? c.accentUi : c.line,
-            width: _focused ? 1.5 : 1),
+        border: Border.all(color: _focused ? c.accentUi : c.line, width: _focused ? 1.5 : 1),
       ),
       child: Focus(
         onFocusChange: (v) => setState(() => _focused = v),
         child: Row(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
-              child: Row(children: [
-                const Text('🇲🇦', style: TextStyle(fontSize: 16)),
-                const SizedBox(width: 6),
-                Text('+212',
-                    style: TextStyle(
-                        color: _focused ? c.accentUi : c.muted,
-                        fontFamily: 'Inter', fontSize: 14)),
-                const SizedBox(width: 4),
-                Icon(Icons.keyboard_arrow_down_rounded,
-                    color: _focused ? c.accentUi : c.muted, size: 16),
-              ]),
+              padding: pad,
+              // Le numéro s'écrit toujours de gauche à droite, même en arabe.
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Row(children: [
+                  Text(PhoneField._flag, style: AppTextStyles.formInput(context)),
+                  const SizedBox(width: AppSpacing.tight),
+                  Text(PhoneField._dialCode,
+                      style: AppTextStyles.menuItem(context).copyWith(color: tint)),
+                  const SizedBox(width: AppSpacing.xs),
+                  Icon(Icons.keyboard_arrow_down_rounded, color: tint, size: AppIconSize.sm),
+                ]),
+              ),
             ),
-            Container(width: 1, height: 24, color: c.line),
+            Container(width: 1, height: AppIconSize.lg, color: c.line),
             Expanded(
               child: TextFormField(
                 controller: widget.controller,
                 keyboardType: TextInputType.phone,
-                style: TextStyle(fontFamily: 'Inter', color: c.fg, fontSize: 15),
+                textDirection: TextDirection.ltr,
+                style: AppTextStyles.formInput(context),
                 decoration: InputDecoration(
-                  hintText: '6 XX XX XX XX',
-                  hintStyle: TextStyle(color: c.muted.withValues(alpha: 0.5), fontSize: 14),
+                  hintText: PhoneField._example,
+                  hintStyle: AppTextStyles.caption(context)
+                      .copyWith(color: c.muted.withValues(alpha: 0.5)),
                   border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
-                  errorStyle: const TextStyle(color: AppColorScheme.errorText, fontSize: 11),
+                  contentPadding: pad,
+                  errorStyle: AppTextStyles.fieldError(context),
                 ),
-                validator: (v) => v == null || v.trim().length < 9 ? widget.errorMsg : null,
+                validator: (v) => v == null || v.trim().length < PhoneField._minDigits
+                    ? widget.errorMsg
+                    : null,
               ),
             ),
           ],

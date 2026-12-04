@@ -1,31 +1,25 @@
-import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/entities/app_settings.dart';
 import '../../domain/repositories/settings_repository.dart';
 
+/// Préférences stockées localement (SharedPreferences injecté).
 class SettingsRepositoryImpl implements SettingsRepository {
-  SharedPreferences? _prefs;
+  const SettingsRepositoryImpl(this._prefs);
 
-  Future<SharedPreferences> _get() async {
-    _prefs ??= await SharedPreferences.getInstance();
-    return _prefs!;
-  }
+  final SharedPreferences _prefs;
+
+  static const _kLocale = 'locale';
+  static const _kDark = 'dark';
 
   @override
-  Future<AppSettings> load() async {
-    final p = await _get();
-    final lang = p.getString('locale') ?? 'fr';
-    final dark = p.getBool('dark') ?? false;
-    return AppSettings(
-      locale: Locale(lang),
-      themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-    );
-  }
+  Future<AppSettings> load() async => AppSettings(
+        languageCode: _prefs.getString(_kLocale) ?? const AppSettings().languageCode,
+        darkMode: _prefs.getBool(_kDark) ?? const AppSettings().darkMode,
+      );
 
   @override
   Future<void> save(AppSettings s) async {
-    final p = await _get();
-    await p.setString('locale', s.locale.languageCode);
-    await p.setBool('dark', s.themeMode == ThemeMode.dark);
+    await _prefs.setString(_kLocale, s.languageCode);
+    await _prefs.setBool(_kDark, s.darkMode);
   }
 }

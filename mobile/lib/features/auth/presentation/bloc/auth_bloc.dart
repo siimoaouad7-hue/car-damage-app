@@ -1,62 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:dio/dio.dart';
-import '../../data/datasources/auth_remote.dart';
-import '../../../../core/services/storage_service.dart';
+import '../../../../core/error/failures.dart';
+import '../../domain/entities/auth_user.dart';
+import '../../domain/usecases/login_user.dart';
+import '../../domain/usecases/logout_user.dart';
+import '../../domain/usecases/register_user.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
 
+/// Bloc d'authentification unique de l'app (fourni dans main.dart).
+/// Il ne dépend que des use cases : ni Dio, ni stockage, ni Firebase.
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  final AuthRemoteDatasource _datasource;
-  final StorageService _storage;
-
-  AuthBloc({required AuthRemoteDatasource datasource, required StorageService storage})
-      : _datasource = datasource,
-        _storage = storage,
-        super(AuthInitial()) {
-    on<LoginRequested>(_onLogin);
-    on<RegisterRequested>(_onRegister);
-    on<LogoutRequested>(_onLogout);
+  AuthBloc({
+    required LoginUser loginUser,
+    required RegisterUser registerUser,
+    required LogoutUser logoutUser,
+  })  : _login = loginUser,
+        _register = registerUser,
+        _logout = logoutUser,
+        super(const AuthInitial()) {
+    on<LoginRequested>((e, emit) => _run(emit, () =>
+        _login(email: e.email, password: e.password)));
+    on<RegisterRequested>((e, emit) => _run(emit, () =>
+        _register(email: e.email, password: e.password, fullName: e.fullName)));
+    on<LogoutRequested>((_, emit) async {
+      await _logout();
+      emit(const AuthInitial());
+    });
   }
 
-  Future<void> _onLogin(LoginRequested event, Emitter<AuthState> emit) async {
-    emit(AuthLoading());
+  final LoginUser _login;
+  final RegisterUser _register;
+  final LogoutUser _logout;
+
+  Future<void> _run(Emitter<AuthState> emit, Future<AuthUser> Function() action) async {
+    emit(const AuthLoading());
     try {
-      final token = await _datasource.login(event.email, event.password);
-      await _storage.saveToken(token.accessToken);
-      await _storage.saveUserId(token.userId);
-      await _storage.saveUserName(token.fullName);
-      emit(AuthSuccess(userId: token.userId, fullName: token.fullName, email: token.email));
-    } on DioException catch (e) {
-      emit(AuthFailure(_parseError(e)));
+      emit(AuthSuccess(await action()));
+    } on Failure catch (f) {
+      emit(AuthFailure(f));
     } catch (_) {
-      emit(AuthFailure('Erreur de connexion. Vérifiez le serveur.'));
+      emit(const AuthFailure(UnknownFailure()));
     }
-  }
-
-  Future<void> _onRegister(RegisterRequested event, Emitter<AuthState> emit) async {
-    emit(AuthLoading());
-    try {
-      final token = await _datasource.register(event.email, event.password, event.fullName);
-      await _storage.saveToken(token.accessToken);
-      await _storage.saveUserId(token.userId);
-      await _storage.saveUserName(token.fullName);
-      emit(AuthSuccess(userId: token.userId, fullName: token.fullName, email: token.email));
-    } on DioException catch (e) {
-      emit(AuthFailure(_parseError(e)));
-    } catch (_) {
-      emit(AuthFailure("Erreur d'inscription. Vérifiez le serveur."));
-    }
-  }
-
-  Future<void> _onLogout(LogoutRequested event, Emitter<AuthState> emit) async {
-    await _storage.clear();
-    emit(AuthInitial());
-  }
-
-  String _parseError(DioException e) {
-    if (e.response?.data is Map) {
-      return (e.response!.data as Map)['detail']?.toString() ?? 'Erreur inconnue';
-    }
-    return e.message ?? 'Erreur réseau';
   }
 }

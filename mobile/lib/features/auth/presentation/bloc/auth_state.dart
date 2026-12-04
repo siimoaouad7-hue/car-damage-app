@@ -1,30 +1,31 @@
 import 'package:equatable/equatable.dart';
+import '../../../../core/error/failures.dart';
+import '../../domain/entities/auth_user.dart';
 
-abstract class AuthState extends Equatable {
+sealed class AuthState extends Equatable {
+  const AuthState();
   @override
   List<Object?> get props => [];
 }
 
-class AuthInitial extends AuthState {}
+class AuthInitial extends AuthState {
+  const AuthInitial();
+}
 
-class AuthLoading extends AuthState {}
+class AuthLoading extends AuthState {
+  const AuthLoading();
+}
 
 class AuthSuccess extends AuthState {
-  final String userId;
-  final String fullName;
-  final String email;
-
-  AuthSuccess({required this.userId, required this.fullName, required this.email});
-
+  const AuthSuccess(this.user);
+  final AuthUser user;
   @override
-  List<Object?> get props => [userId, fullName, email];
+  List<Object?> get props => [user];
 }
 
 class AuthFailure extends AuthState {
-  final String message;
-
-  AuthFailure(this.message);
-
+  const AuthFailure(this.failure);
+  final Failure failure;
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [failure.runtimeType];
 }
