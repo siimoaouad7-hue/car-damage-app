@@ -122,4 +122,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navHistory => 'History';
+
+  @override
+  String get appTitle => 'AutoScan';
+
+  @override
+  String get actionBack => 'Back';
+
+  @override
+  String get actionRetry => 'Try again';
+
+  @override
+  String get actionRefresh => 'Refresh';
+
+  @override
+  String get actionClear => 'Clear conversation';
+
+  @override
+  String get actionLogout => 'Sign out';
+
+  @override
+  String get errorNetwork => 'Server unreachable. Check your connection.';
+
+  @override
+  String get errorInvalidCredentials => 'Incorrect email or password';
+
+  @override
+  String get errorSessionExpired =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get errorEmailTaken => 'This address is already in use';
+
+  @override
+  String get errorValidation => 'Some information is invalid';
+
+  @override
+  String get errorNotFound => 'Not found';
+
+  @override
+  String get errorServer => 'The server ran into a problem. Please try later.';
+
+  @override
+  String get errorUnknown => 'An unexpected error occurred';
+
+  @override
+  String amountMad(String amount) {
+    return 'MAD $amount';
+  }
+
+  @override
+  String get estimationEyebrow => 'NEW APPRAISAL';
+
+  @override
+  String get estimationTitle => 'Estimate';
+
+  @override
+  String get estimationSubtitle => 'Photograph the damage on your vehicle';
+
+  @override
+  String get estimationPlaceholder =>
+      'Take or choose a photo of the damaged vehicle';
+
+  @override
+  String get estimationTakePhoto => 'Take a photo';
+
+  @override
+  String get estimationFromGallery => 'Choose from gallery';
+
+  @override
+  String get estimationAnalyzing => 'Analyzing…';
+
+  @override
+  String get estimationNewParts => 'New parts';
+
+  @override
+  String get estimationUsedParts => 'Good used parts';
+
+  @override
+  String get estimationDamages => 'Detected damage';
+
+  @override
+  String get estimationNoDamage => 'No damage detected on this photo.';
+
+  @override
+  String get estimationRestart => 'New estimate';
+
+  @override
+  String get severityLight => 'Light';
+
+  @override
+  String get severityModerate => 'Moderate';
+
+  @override
+  String get severitySevere => 'Severe';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historySubtitle => 'Your past estimates';
+
+  @override
+  String get historyEmpty => 'No estimates yet. Take a photo to get started.';
+
+  @override
+  String get historyDetail => 'Estimate details';
+
+  @override
+  String get historyTotal => 'Total';
+
+  @override
+  String get chatTitle => 'Assistant';
+
+  @override
+  String get chatSubtitle => 'Your bodywork expert';
+
+  @override
+  String get chatEmpty => 'Ask about bodywork and parts prices in Morocco.';
+
+  @override
+  String get chatHint => 'Ask your question…';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String historyPartsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count damaged parts',
+      one: '1 damaged part',
+      zero: 'No parts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String estimationConfidence(String value) {
+    return 'Confidence $value';
+  }
 }

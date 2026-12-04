@@ -1,14 +1,11 @@
 {
   "@@locale": "fr",
-
   "appBrand": "AUTOSCAN",
-
   "splashEyebrow": "EXPERTISE AUTOMOBILE",
   "splashTitle": "Une expertise d'exception pour votre véhicule.",
   "splashSub": "Une évaluation rigoureuse et transparente, où que vous soyez au Maroc.",
   "splashStart": "Commencer",
   "splashLogin": "Se connecter",
-
   "menuPreferences": "Préférences",
   "menuClose": "Fermer le menu",
   "menuLanguage": "LANGUE",
@@ -18,13 +15,11 @@
   "langFrench": "Français",
   "langArabic": "العربية",
   "langEnglish": "English",
-
   "loginTitle": "Connexion",
   "loginSubtitle": "Accédez à votre espace",
   "loginButton": "Se connecter",
   "loginNoAccount": "Pas encore de compte ? ",
   "loginSignUp": "S'inscrire",
-
   "registerTitle": "Inscription",
   "registerSubtitle": "Créez votre espace personnel",
   "registerButton": "Créer un compte",
@@ -33,17 +28,77 @@
   "registerPasswordHint": "• Minimum 6 caractères",
   "registerTabEmail": "Email",
   "registerTabPhone": "Téléphone",
-
   "fieldEmail": "Adresse email",
   "fieldPassword": "Mot de passe",
   "fieldName": "Nom complet",
-
   "errorEmailInvalid": "Email invalide",
   "errorPasswordMin": "Min. 6 caractères",
   "errorRequired": "Requis",
   "errorPhoneInvalid": "Numéro invalide",
-
   "navEstimation": "Estimation",
   "navChat": "Expert IA",
-  "navHistory": "Historique"
+  "navHistory": "Historique",
+  "appTitle": "AutoScan",
+  "actionBack": "Retour",
+  "actionRetry": "Réessayer",
+  "actionRefresh": "Actualiser",
+  "actionClear": "Effacer la conversation",
+  "actionLogout": "Se déconnecter",
+  "errorNetwork": "Serveur injoignable. Vérifiez votre connexion.",
+  "errorInvalidCredentials": "Email ou mot de passe incorrect",
+  "errorSessionExpired": "Votre session a expiré. Reconnectez-vous.",
+  "errorEmailTaken": "Cette adresse est déjà utilisée",
+  "errorValidation": "Certaines informations sont invalides",
+  "errorNotFound": "Élément introuvable",
+  "errorServer": "Le serveur rencontre un problème. Réessayez plus tard.",
+  "errorUnknown": "Une erreur inattendue est survenue",
+  "amountMad": "{amount} DH",
+  "@amountMad": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationEyebrow": "NOUVELLE EXPERTISE",
+  "estimationTitle": "Estimation",
+  "estimationSubtitle": "Photographiez les dégâts de votre véhicule",
+  "estimationPlaceholder": "Prenez ou choisissez une photo du véhicule endommagé",
+  "estimationTakePhoto": "Prendre une photo",
+  "estimationFromGallery": "Choisir depuis la galerie",
+  "estimationAnalyzing": "Analyse en cours…",
+  "estimationNewParts": "Pièces neuves",
+  "estimationUsedParts": "Bonne occasion",
+  "estimationDamages": "Dégâts détectés",
+  "estimationNoDamage": "Aucun dégât détecté sur cette photo.",
+  "estimationRestart": "Nouvelle estimation",
+  "severityLight": "Léger",
+  "severityModerate": "Modéré",
+  "severitySevere": "Important",
+  "historyTitle": "Historique",
+  "historySubtitle": "Vos estimations précédentes",
+  "historyEmpty": "Aucune estimation pour l'instant. Prenez une photo pour commencer.",
+  "historyDetail": "Détail de l'estimation",
+  "historyTotal": "Total",
+  "chatTitle": "Assistant",
+  "chatSubtitle": "Votre expert carrosserie",
+  "chatEmpty": "Posez vos questions sur la carrosserie et le prix des pièces au Maroc.",
+  "chatHint": "Posez votre question…",
+  "chatSend": "Envoyer",
+  "historyPartsCount": "{count, plural, =0{Aucune pièce} =1{1 pièce endommagée} other{{count} pièces endommagées}}",
+  "@historyPartsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimationConfidence": "Confiance {value}",
+  "@estimationConfidence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

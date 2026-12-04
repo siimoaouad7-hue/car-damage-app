@@ -121,4 +121,148 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navHistory => 'السجل';
+
+  @override
+  String get appTitle => 'AutoScan';
+
+  @override
+  String get actionBack => 'رجوع';
+
+  @override
+  String get actionRetry => 'إعادة المحاولة';
+
+  @override
+  String get actionRefresh => 'تحديث';
+
+  @override
+  String get actionClear => 'مسح المحادثة';
+
+  @override
+  String get actionLogout => 'تسجيل الخروج';
+
+  @override
+  String get errorNetwork => 'تعذّر الاتصال بالخادم. تحقّق من اتصالك.';
+
+  @override
+  String get errorInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get errorSessionExpired =>
+      'انتهت صلاحية جلستك. يرجى تسجيل الدخول من جديد.';
+
+  @override
+  String get errorEmailTaken => 'هذا العنوان مستخدم بالفعل';
+
+  @override
+  String get errorValidation => 'بعض المعلومات غير صالحة';
+
+  @override
+  String get errorNotFound => 'العنصر غير موجود';
+
+  @override
+  String get errorServer => 'يواجه الخادم مشكلة. حاول لاحقًا.';
+
+  @override
+  String get errorUnknown => 'حدث خطأ غير متوقع';
+
+  @override
+  String amountMad(String amount) {
+    return '$amount درهم';
+  }
+
+  @override
+  String get estimationEyebrow => 'خبرة جديدة';
+
+  @override
+  String get estimationTitle => 'التقدير';
+
+  @override
+  String get estimationSubtitle => 'صوّر الأضرار الظاهرة على سيارتك';
+
+  @override
+  String get estimationPlaceholder => 'التقط أو اختر صورة للسيارة المتضررة';
+
+  @override
+  String get estimationTakePhoto => 'التقاط صورة';
+
+  @override
+  String get estimationFromGallery => 'الاختيار من المعرض';
+
+  @override
+  String get estimationAnalyzing => 'جارٍ التحليل…';
+
+  @override
+  String get estimationNewParts => 'قطع جديدة';
+
+  @override
+  String get estimationUsedParts => 'مستعملة بحالة جيدة';
+
+  @override
+  String get estimationDamages => 'الأضرار المكتشفة';
+
+  @override
+  String get estimationNoDamage => 'لم يُكتشف أي ضرر في هذه الصورة.';
+
+  @override
+  String get estimationRestart => 'تقدير جديد';
+
+  @override
+  String get severityLight => 'خفيف';
+
+  @override
+  String get severityModerate => 'متوسط';
+
+  @override
+  String get severitySevere => 'كبير';
+
+  @override
+  String get historyTitle => 'السجل';
+
+  @override
+  String get historySubtitle => 'تقديراتك السابقة';
+
+  @override
+  String get historyEmpty => 'لا توجد تقديرات بعد. التقط صورة للبدء.';
+
+  @override
+  String get historyDetail => 'تفاصيل التقدير';
+
+  @override
+  String get historyTotal => 'المجموع';
+
+  @override
+  String get chatTitle => 'المساعد';
+
+  @override
+  String get chatSubtitle => 'خبيرك في هيكل السيارات';
+
+  @override
+  String get chatEmpty =>
+      'اطرح أسئلتك حول هيكل السيارة وأسعار القطع في المغرب.';
+
+  @override
+  String get chatHint => 'اكتب سؤالك…';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String historyPartsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطعة متضررة',
+      few: '$count قطع متضررة',
+      two: 'قطعتان متضررتان',
+      one: 'قطعة متضررة واحدة',
+      zero: 'لا توجد قطع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String estimationConfidence(String value) {
+    return 'الثقة $value';
+  }
 }

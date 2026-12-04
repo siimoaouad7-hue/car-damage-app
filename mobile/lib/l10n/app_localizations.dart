@@ -327,6 +327,258 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Historique'**
   String get navHistory;
+
+  /// No description provided for @appTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'AutoScan'**
+  String get appTitle;
+
+  /// No description provided for @actionBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get actionBack;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get actionRetry;
+
+  /// No description provided for @actionRefresh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualiser'**
+  String get actionRefresh;
+
+  /// No description provided for @actionClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la conversation'**
+  String get actionClear;
+
+  /// No description provided for @actionLogout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get actionLogout;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Serveur injoignable. Vérifiez votre connexion.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email ou mot de passe incorrect'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorSessionExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session a expiré. Reconnectez-vous.'**
+  String get errorSessionExpired;
+
+  /// No description provided for @errorEmailTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette adresse est déjà utilisée'**
+  String get errorEmailTaken;
+
+  /// No description provided for @errorValidation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certaines informations sont invalides'**
+  String get errorValidation;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément introuvable'**
+  String get errorNotFound;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le serveur rencontre un problème. Réessayez plus tard.'**
+  String get errorServer;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur inattendue est survenue'**
+  String get errorUnknown;
+
+  /// No description provided for @amountMad.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} DH'**
+  String amountMad(String amount);
+
+  /// No description provided for @estimationEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'NOUVELLE EXPERTISE'**
+  String get estimationEyebrow;
+
+  /// No description provided for @estimationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Estimation'**
+  String get estimationTitle;
+
+  /// No description provided for @estimationSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographiez les dégâts de votre véhicule'**
+  String get estimationSubtitle;
+
+  /// No description provided for @estimationPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prenez ou choisissez une photo du véhicule endommagé'**
+  String get estimationPlaceholder;
+
+  /// No description provided for @estimationTakePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get estimationTakePhoto;
+
+  /// No description provided for @estimationFromGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir depuis la galerie'**
+  String get estimationFromGallery;
+
+  /// No description provided for @estimationAnalyzing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analyse en cours…'**
+  String get estimationAnalyzing;
+
+  /// No description provided for @estimationNewParts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièces neuves'**
+  String get estimationNewParts;
+
+  /// No description provided for @estimationUsedParts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne occasion'**
+  String get estimationUsedParts;
+
+  /// No description provided for @estimationDamages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dégâts détectés'**
+  String get estimationDamages;
+
+  /// No description provided for @estimationNoDamage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun dégât détecté sur cette photo.'**
+  String get estimationNoDamage;
+
+  /// No description provided for @estimationRestart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle estimation'**
+  String get estimationRestart;
+
+  /// No description provided for @severityLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Léger'**
+  String get severityLight;
+
+  /// No description provided for @severityModerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modéré'**
+  String get severityModerate;
+
+  /// No description provided for @severitySevere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Important'**
+  String get severitySevere;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get historyTitle;
+
+  /// No description provided for @historySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos estimations précédentes'**
+  String get historySubtitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune estimation pour l\'instant. Prenez une photo pour commencer.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail de l\'estimation'**
+  String get historyDetail;
+
+  /// No description provided for @historyTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get historyTotal;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assistant'**
+  String get chatTitle;
+
+  /// No description provided for @chatSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre expert carrosserie'**
+  String get chatSubtitle;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posez vos questions sur la carrosserie et le prix des pièces au Maroc.'**
+  String get chatEmpty;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posez votre question…'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get chatSend;
+
+  /// No description provided for @historyPartsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune pièce} =1{1 pièce endommagée} other{{count} pièces endommagées}}'**
+  String historyPartsCount(int count);
+
+  /// No description provided for @estimationConfidence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confiance {value}'**
+  String estimationConfidence(String value);
 }
 
 class _AppLocalizationsDelegate

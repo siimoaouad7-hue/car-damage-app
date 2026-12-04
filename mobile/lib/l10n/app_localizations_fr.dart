@@ -122,4 +122,147 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get navHistory => 'Historique';
+
+  @override
+  String get appTitle => 'AutoScan';
+
+  @override
+  String get actionBack => 'Retour';
+
+  @override
+  String get actionRetry => 'Réessayer';
+
+  @override
+  String get actionRefresh => 'Actualiser';
+
+  @override
+  String get actionClear => 'Effacer la conversation';
+
+  @override
+  String get actionLogout => 'Se déconnecter';
+
+  @override
+  String get errorNetwork => 'Serveur injoignable. Vérifiez votre connexion.';
+
+  @override
+  String get errorInvalidCredentials => 'Email ou mot de passe incorrect';
+
+  @override
+  String get errorSessionExpired => 'Votre session a expiré. Reconnectez-vous.';
+
+  @override
+  String get errorEmailTaken => 'Cette adresse est déjà utilisée';
+
+  @override
+  String get errorValidation => 'Certaines informations sont invalides';
+
+  @override
+  String get errorNotFound => 'Élément introuvable';
+
+  @override
+  String get errorServer =>
+      'Le serveur rencontre un problème. Réessayez plus tard.';
+
+  @override
+  String get errorUnknown => 'Une erreur inattendue est survenue';
+
+  @override
+  String amountMad(String amount) {
+    return '$amount DH';
+  }
+
+  @override
+  String get estimationEyebrow => 'NOUVELLE EXPERTISE';
+
+  @override
+  String get estimationTitle => 'Estimation';
+
+  @override
+  String get estimationSubtitle => 'Photographiez les dégâts de votre véhicule';
+
+  @override
+  String get estimationPlaceholder =>
+      'Prenez ou choisissez une photo du véhicule endommagé';
+
+  @override
+  String get estimationTakePhoto => 'Prendre une photo';
+
+  @override
+  String get estimationFromGallery => 'Choisir depuis la galerie';
+
+  @override
+  String get estimationAnalyzing => 'Analyse en cours…';
+
+  @override
+  String get estimationNewParts => 'Pièces neuves';
+
+  @override
+  String get estimationUsedParts => 'Bonne occasion';
+
+  @override
+  String get estimationDamages => 'Dégâts détectés';
+
+  @override
+  String get estimationNoDamage => 'Aucun dégât détecté sur cette photo.';
+
+  @override
+  String get estimationRestart => 'Nouvelle estimation';
+
+  @override
+  String get severityLight => 'Léger';
+
+  @override
+  String get severityModerate => 'Modéré';
+
+  @override
+  String get severitySevere => 'Important';
+
+  @override
+  String get historyTitle => 'Historique';
+
+  @override
+  String get historySubtitle => 'Vos estimations précédentes';
+
+  @override
+  String get historyEmpty =>
+      'Aucune estimation pour l\'instant. Prenez une photo pour commencer.';
+
+  @override
+  String get historyDetail => 'Détail de l\'estimation';
+
+  @override
+  String get historyTotal => 'Total';
+
+  @override
+  String get chatTitle => 'Assistant';
+
+  @override
+  String get chatSubtitle => 'Votre expert carrosserie';
+
+  @override
+  String get chatEmpty =>
+      'Posez vos questions sur la carrosserie et le prix des pièces au Maroc.';
+
+  @override
+  String get chatHint => 'Posez votre question…';
+
+  @override
+  String get chatSend => 'Envoyer';
+
+  @override
+  String historyPartsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pièces endommagées',
+      one: '1 pièce endommagée',
+      zero: 'Aucune pièce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String estimationConfidence(String value) {
+    return 'Confiance $value';
+  }
 }
