@@ -2,56 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/app_colors.dart';
-import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/app_text_styles.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/router/app_router.dart';
+import 'auth_showroom_header.dart';
 
-/// Squelette commun aux écrans de connexion et d'inscription :
-/// décor, entrée en fondu, bouton retour, marque, titre et sous-titre.
-/// Les pages ne fournissent que leur contenu (formulaire + lien).
-class AuthScaffold extends StatefulWidget {
+/// Squelette commun à la connexion et à l'inscription : barre (retour +
+/// marque), plateau showroom (Hero depuis l'accueil), surtitre, titre,
+/// sous-titre, puis le contenu ; tout entre en cascade.
+class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
+    required this.eyebrow,
     required this.title,
     required this.subtitle,
     required this.children,
+    this.plateauSize = AppAuthLayout.plateauSize,
   });
 
-  final String title;
-  final String subtitle;
+  final String eyebrow, title, subtitle;
   final List<Widget> children;
-
-  @override
-  State<AuthScaffold> createState() => _AuthScaffoldState();
-}
-
-class _AuthScaffoldState extends State<AuthScaffold>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _entry =
-      AnimationController(vsync: this, duration: AppDurations.entry);
-  late final Animation<double> _fade =
-      CurvedAnimation(parent: _entry, curve: Curves.easeOut);
-  late final Animation<Offset> _slide =
-      Tween<Offset>(begin: const Offset(0, 0.1), end: Offset.zero)
-          .animate(CurvedAnimation(parent: _entry, curve: Curves.easeOutCubic));
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.of(context).disableAnimations) {
-      _entry.value = 1;
-    } else if (_entry.isDismissed) {
-      _entry.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _entry.dispose();
-    super.dispose();
-  }
+  final double plateauSize;
 
   @override
   Widget build(BuildContext context) {
@@ -59,44 +31,47 @@ class _AuthScaffoldState extends State<AuthScaffold>
     final l = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: c.bg,
-      body: Stack(
-        children: [
-          const Positioned.fill(child: AppBackdrop()),
-          SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xxl, vertical: AppSpacing.xxxl),
-                child: FadeTransition(
-                  opacity: _fade,
-                  child: SlideTransition(
-                    position: _slide,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: AppLayout.maxContentWidth),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(children: [
-                            AppIconButton.back(
-                              semanticLabel: l.actionBack,
-                              onTap: () => context.go(AppRoutes.splash),
-                            ),
-                            const Spacer(),
-                            Text(l.appBrand,
-                                style: AppTextStyles.logo.copyWith(color: c.muted)),
-                          ]),
-                          const SizedBox(height: AppSpacing.h48),
-                          AppPageHeader(title: widget.title, subtitle: widget.subtitle),
-                          ...widget.children,
-                        ],
-                      ),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.xxl, vertical: AppSpacing.lg),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppLayout.maxContentWidth),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(children: [
+                    AppIconButton.back(
+                      semanticLabel: l.actionBack,
+                      onTap: () => context.go(AppRoutes.splash),
                     ),
+                    const Spacer(),
+                    Text(l.appBrand, style: AppTextStyles.logo.copyWith(color: c.muted)),
+                  ]),
+                  const SizedBox(height: AppSpacing.lg),
+                  AuthShowroomHeader(size: plateauSize),
+                  const SizedBox(height: AppSpacing.xxl),
+                  StaggeredEntrance(
+                    children: [
+                      Text(eyebrow, style: AppTextStyles.eyebrow(context)),
+                      const SizedBox(height: AppSpacing.md),
+                      Semantics(
+                        header: true,
+                        child: Text(title, style: AppTextStyles.title(context)),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(subtitle, style: AppTextStyles.body(context)),
+                      const SizedBox(height: AppSpacing.xxl),
+                      ...children,
+                    ],
                   ),
-                ),
+                ],
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
