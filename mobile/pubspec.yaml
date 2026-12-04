@@ -21,46 +21,28 @@ dependencies:
 
   # HTTP
   dio: ^5.4.3
-  retrofit: ^4.1.0
 
   # Image picker & camera
   image_picker: ^1.1.0
-  camera: ^0.10.6
 
   # Storage local
   flutter_secure_storage: ^9.0.0
   shared_preferences: ^2.2.3
 
-  # UI
-  cached_network_image: ^3.3.1
-  shimmer: ^3.0.0
-  lottie: ^3.1.0
-
   # Injection de dépendances
   get_it: ^7.7.0
-  injectable: ^2.4.1
 
   # Utils
-  freezed_annotation: ^2.4.1
-  json_annotation: ^4.9.0
   intl: ^0.20.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
-  build_runner: ^2.4.9
-  freezed: ^2.5.2
-  json_serializable: ^6.8.0
-  injectable_generator: ^2.4.1
-  retrofit_generator: ^8.1.0
 
 flutter:
   generate: true
   uses-material-design: true
-  assets:
-    - assets/images/
-
   fonts:
     - family: Inter
       fonts:
