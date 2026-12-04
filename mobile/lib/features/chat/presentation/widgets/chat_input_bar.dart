@@ -72,10 +72,8 @@ class _ChatInputBarState extends State<ChatInputBar> {
                 width: AppSpacing.buttonHeight - AppSpacing.sm,
                 height: AppSpacing.buttonHeight - AppSpacing.sm,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: c.btnBg),
-                // L'icône d'envoi pointe vers la fin de ligne (retournée en arabe).
-                child: Directionality.of(context) == TextDirection.rtl
-                    ? Transform.flip(flipX: true, child: Icon(Icons.send_rounded, color: c.btnFg, size: AppIconSize.md))
-                    : Icon(Icons.send_rounded, color: c.btnFg, size: AppIconSize.md),
+                // send_rounded a matchTextDirection : il se retourne seul en arabe.
+                child: Icon(Icons.send_rounded, color: c.btnFg, size: AppIconSize.md),
               ),
             ),
           ),

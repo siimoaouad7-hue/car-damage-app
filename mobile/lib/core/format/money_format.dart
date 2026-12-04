@@ -17,7 +17,9 @@ String formatPercent(BuildContext context, double ratio) {
 }
 
 /// Date courte localisée (« 5 déc. 2026 »).
+/// Au Maroc, l'arabe s'écrit avec les chiffres latins (comme les montants) :
+/// on désactive donc les chiffres arabes-orientaux (٢٠٢٦) pour la date.
 String formatShortDate(BuildContext context, DateTime date) {
   final locale = Localizations.localeOf(context).languageCode;
-  return DateFormat.yMMMd(locale).format(date);
+  return (DateFormat.yMMMd(locale)..useNativeDigits = false).format(date);
 }
