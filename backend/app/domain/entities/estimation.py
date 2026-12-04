@@ -1,15 +1,16 @@
 from dataclasses import dataclass, field
-from typing import List
+from typing import Dict, List
 from datetime import datetime
 from app.domain.entities.damage import DetectedDamage
 
 
 @dataclass
 class EstimationLine:
-    part_name: str
+    part_name: str                      # nom français (référence)
     damage: DetectedDamage
     price_new: float
     price_used: float
+    part_names: Dict[str, str] = field(default_factory=dict)  # {"fr", "ar", "en"}
 
 
 @dataclass

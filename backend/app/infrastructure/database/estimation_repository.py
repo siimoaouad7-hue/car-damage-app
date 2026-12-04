@@ -1,12 +1,13 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
-from typing import List, Optional
+from typing import Dict, Iterable, List, Optional
 
 from app.domain.entities.estimation import Estimation, EstimationLine
 from app.domain.entities.damage import DetectedDamage
 from app.domain.repositories.estimation_repository import AbstractEstimationRepository
-from app.infrastructure.database.models import EstimationModel, EstimationLineModel
+from app.infrastructure.database.part_repository import SqlPartRepository
+from app.infrastructure.database.models import EstimationModel, EstimationLineModel, PartModel
 
 
 class SqlEstimationRepository(AbstractEstimationRepository):
@@ -43,7 +44,9 @@ class SqlEstimationRepository(AbstractEstimationRepository):
             .where(EstimationModel.id == estimation_id)
         )
         model = result.scalars().first()
-        return self._to_entity(model) if model else None
+        if not model:
+            return None
+        return self._to_entity(model, await self._names_by_label([model]))
 
     async def get_by_user(self, user_id: str) -> List[Estimation]:
         result = await self._session.execute(
@@ -52,10 +55,29 @@ class SqlEstimationRepository(AbstractEstimationRepository):
             .where(EstimationModel.user_id == user_id)
             .order_by(EstimationModel.created_at.desc())
         )
-        return [self._to_entity(m) for m in result.scalars().all()]
+        models = result.scalars().all()
+        names = await self._names_by_label(models)
+        return [self._to_entity(m, names) for m in models]
+
+    async def _names_by_label(
+        self, models: Iterable[EstimationModel]
+    ) -> Dict[str, Dict[str, str]]:
+        """Noms traduits des pièces, lus dans le catalogue (une seule requête).
+        Les lignes ne stockent que le label : une traduction corrigée dans le
+        catalogue s'applique donc aussi aux anciennes estimations."""
+        labels = {line.part_label for m in models for line in m.lines}
+        if not labels:
+            return {}
+        result = await self._session.execute(
+            select(PartModel).where(PartModel.yolo_label.in_(labels))
+        )
+        return {
+            p.yolo_label: SqlPartRepository._to_entity(p).names
+            for p in result.scalars().all()
+        }
 
     @staticmethod
-    def _to_entity(m: EstimationModel) -> Estimation:
+    def _to_entity(m: EstimationModel, names: Dict[str, Dict[str, str]]) -> Estimation:
         lines = []
         for l in m.lines:
             lines.append(EstimationLine(
@@ -68,6 +90,7 @@ class SqlEstimationRepository(AbstractEstimationRepository):
                 ),
                 price_new=l.price_new,
                 price_used=l.price_used,
+                part_names=names.get(l.part_label, {"fr": l.part_name}),
             ))
         return Estimation(
             id=m.id,

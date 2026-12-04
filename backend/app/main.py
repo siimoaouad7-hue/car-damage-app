@@ -8,7 +8,11 @@ from app.core.config import settings
 from app.core.container import build_services
 from app.core.database import engine, AsyncSessionLocal, Base
 from app.infrastructure.database import models  # noqa: F401 — enregistre les modèles ORM
-from app.infrastructure.database.seed import seed_parts
+from app.infrastructure.database.seed import (
+    ensure_part_columns,
+    seed_parts,
+    sync_part_translations,
+)
 
 
 @asynccontextmanager
@@ -17,8 +21,10 @@ async def lifespan(app: FastAPI):
     app.state.services = build_services(settings)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await ensure_part_columns(conn)
     async with AsyncSessionLocal() as session:
         await seed_parts(session)
+        await sync_part_translations(session)
     yield
 
 

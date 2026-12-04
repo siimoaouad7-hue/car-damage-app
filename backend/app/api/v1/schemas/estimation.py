@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List
+from typing import Dict, List
 
 from pydantic import BaseModel, ConfigDict
 
@@ -14,7 +14,8 @@ class DamageOut(BaseModel):
 
 class EstimationLineOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    part_name: str
+    part_name: str               # français (compatibilité)
+    part_names: Dict[str, str]   # {"fr": …, "ar": …, "en": …} : le client choisit
     damage: DamageOut
     price_new: float
     price_used: float

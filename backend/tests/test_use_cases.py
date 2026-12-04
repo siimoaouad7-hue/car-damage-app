@@ -13,7 +13,7 @@ from tests.fakes import (
     FakeStorage, FakeTokens, FakeUsers,
 )
 
-BUMPER = Part("p1", "Pare-choc avant", "البامبر", "carrosserie", 2500.0, 800.0, "front_bumper")
+BUMPER = Part("p1", "Pare-choc avant", "البامبر", "carrosserie", 2500.0, 800.0, "front_bumper", "Front bumper")
 HOOD = Part("p2", "Capot", "الكاباو", "carrosserie", 3500.0, 1200.0, "hood")
 
 
@@ -56,6 +56,8 @@ async def test_analyze_prices_known_parts_and_saves():
     assert est.total_used == 2000.0
     assert est.image_url.startswith("https://")
     assert repo.saved == [est]
+    assert est.lines[0].part_names == {"fr": "Pare-choc avant", "ar": "البامبر", "en": "Front bumper"}
+    assert est.lines[1].part_names == {"fr": "Capot", "ar": "الكاباو"}  # pas de nom anglais : absent
 
 
 async def test_get_estimation_of_other_user_is_not_found():

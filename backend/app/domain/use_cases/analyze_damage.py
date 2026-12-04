@@ -39,6 +39,7 @@ class AnalyzeDamageUseCase:
                     damage=dmg,
                     price_new=part.price_new,
                     price_used=part.price_used,
+                    part_names=part.names,
                 ))
 
         estimation = Estimation(

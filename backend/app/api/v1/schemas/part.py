@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -10,3 +12,4 @@ class PartOut(BaseModel):
     price_new: float
     price_used: float
     yolo_label: str
+    name_en: Optional[str] = None

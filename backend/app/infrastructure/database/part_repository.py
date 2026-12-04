@@ -45,4 +45,5 @@ class SqlPartRepository(AbstractPartRepository):
             price_new=m.price_new,
             price_used=m.price_used,
             yolo_label=m.yolo_label,
+            name_en=m.name_en,
         )

@@ -28,6 +28,7 @@ class PartModel(Base):
     price_new = Column(Float, nullable=False)
     price_used = Column(Float, nullable=False)
     yolo_label = Column(String, unique=True, nullable=False, index=True)
+    name_en = Column(String, nullable=True)
 
 
 class EstimationModel(Base):
