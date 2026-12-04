@@ -25,7 +25,6 @@
   "registerButton": "Créer un compte",
   "registerHasAccount": "Déjà un compte ? ",
   "registerLoginLink": "Se connecter",
-  "registerPasswordHint": "• Minimum 6 caractères",
   "registerTabEmail": "Email",
   "registerTabPhone": "Téléphone",
   "fieldEmail": "Adresse email",
@@ -86,7 +85,9 @@
   "chatHint": "Posez votre question…",
   "chatSend": "Envoyer",
   "listSeparator": ", ",
-  "@listSeparator": {"description": "Séparateur entre les éléments d'une liste en ligne (virgule arabe ، en arabe)"},
+  "@listSeparator": {
+    "description": "Séparateur entre les éléments d'une liste en ligne (virgule arabe ، en arabe)"
+  },
   "historyPartsCount": "{count, plural, =0{Aucune pièce} =1{1 pièce endommagée} other{{count} pièces endommagées}}",
   "@historyPartsCount": {
     "placeholders": {
@@ -102,5 +103,30 @@
         "type": "String"
       }
     }
-  }
+  },
+  "authEyebrowLogin": "ESPACE CLIENT",
+  "authEyebrowRegister": "CRÉER UN COMPTE",
+  "loginForgotPassword": "Mot de passe oublié ?",
+  "loginForgotSoon": "La réinitialisation du mot de passe arrive bientôt.",
+  "fieldPhone": "Numéro de mobile",
+  "fieldConfirmPassword": "Confirmer le mot de passe",
+  "errorPasswordMismatch": "Les mots de passe ne correspondent pas",
+  "errorNameShort": "Nom trop court",
+  "errorTermsRequired": "Veuillez accepter les conditions d'utilisation",
+  "registerTermsPrefix": "J'accepte les ",
+  "registerTermsLink": "conditions d'utilisation",
+  "passwordStrengthWeak": "Faible",
+  "passwordStrengthFair": "Moyen",
+  "passwordStrengthGood": "Bon",
+  "passwordStrengthStrong": "Excellent",
+  "passwordStrengthLabel": "Robustesse : {level}",
+  "@passwordStrengthLabel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "actionShowPassword": "Afficher le mot de passe",
+  "actionHidePassword": "Masquer le mot de passe"
 }

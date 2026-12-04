@@ -85,9 +85,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get registerLoginLink => 'Se connecter';
 
   @override
-  String get registerPasswordHint => '• Minimum 6 caractères';
-
-  @override
   String get registerTabEmail => 'Email';
 
   @override
@@ -268,4 +265,62 @@ class AppLocalizationsFr extends AppLocalizations {
   String estimationConfidence(String value) {
     return 'Confiance $value';
   }
+
+  @override
+  String get authEyebrowLogin => 'ESPACE CLIENT';
+
+  @override
+  String get authEyebrowRegister => 'CRÉER UN COMPTE';
+
+  @override
+  String get loginForgotPassword => 'Mot de passe oublié ?';
+
+  @override
+  String get loginForgotSoon =>
+      'La réinitialisation du mot de passe arrive bientôt.';
+
+  @override
+  String get fieldPhone => 'Numéro de mobile';
+
+  @override
+  String get fieldConfirmPassword => 'Confirmer le mot de passe';
+
+  @override
+  String get errorPasswordMismatch => 'Les mots de passe ne correspondent pas';
+
+  @override
+  String get errorNameShort => 'Nom trop court';
+
+  @override
+  String get errorTermsRequired =>
+      'Veuillez accepter les conditions d\'utilisation';
+
+  @override
+  String get registerTermsPrefix => 'J\'accepte les ';
+
+  @override
+  String get registerTermsLink => 'conditions d\'utilisation';
+
+  @override
+  String get passwordStrengthWeak => 'Faible';
+
+  @override
+  String get passwordStrengthFair => 'Moyen';
+
+  @override
+  String get passwordStrengthGood => 'Bon';
+
+  @override
+  String get passwordStrengthStrong => 'Excellent';
+
+  @override
+  String passwordStrengthLabel(String level) {
+    return 'Robustesse : $level';
+  }
+
+  @override
+  String get actionShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get actionHidePassword => 'Masquer le mot de passe';
 }

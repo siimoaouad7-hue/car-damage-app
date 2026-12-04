@@ -85,9 +85,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerLoginLink => 'Sign in';
 
   @override
-  String get registerPasswordHint => '• Minimum 6 characters';
-
-  @override
   String get registerTabEmail => 'Email';
 
   @override
@@ -266,4 +263,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String estimationConfidence(String value) {
     return 'Confidence $value';
   }
+
+  @override
+  String get authEyebrowLogin => 'CLIENT AREA';
+
+  @override
+  String get authEyebrowRegister => 'CREATE AN ACCOUNT';
+
+  @override
+  String get loginForgotPassword => 'Forgot password?';
+
+  @override
+  String get loginForgotSoon => 'Password reset is coming soon.';
+
+  @override
+  String get fieldPhone => 'Mobile number';
+
+  @override
+  String get fieldConfirmPassword => 'Confirm password';
+
+  @override
+  String get errorPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get errorNameShort => 'Name is too short';
+
+  @override
+  String get errorTermsRequired => 'Please accept the terms of use';
+
+  @override
+  String get registerTermsPrefix => 'I accept the ';
+
+  @override
+  String get registerTermsLink => 'terms of use';
+
+  @override
+  String get passwordStrengthWeak => 'Weak';
+
+  @override
+  String get passwordStrengthFair => 'Fair';
+
+  @override
+  String get passwordStrengthGood => 'Good';
+
+  @override
+  String get passwordStrengthStrong => 'Strong';
+
+  @override
+  String passwordStrengthLabel(String level) {
+    return 'Strength: $level';
+  }
+
+  @override
+  String get actionShowPassword => 'Show password';
+
+  @override
+  String get actionHidePassword => 'Hide password';
 }

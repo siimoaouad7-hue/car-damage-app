@@ -84,9 +84,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerLoginLink => 'تسجيل الدخول';
 
   @override
-  String get registerPasswordHint => '• 6 أحرف على الأقل';
-
-  @override
   String get registerTabEmail => 'البريد';
 
   @override
@@ -268,4 +265,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String estimationConfidence(String value) {
     return 'الثقة $value';
   }
+
+  @override
+  String get authEyebrowLogin => 'فضاء العملاء';
+
+  @override
+  String get authEyebrowRegister => 'حساب جديد';
+
+  @override
+  String get loginForgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get loginForgotSoon => 'استعادة كلمة المرور ستتوفر قريبًا.';
+
+  @override
+  String get fieldPhone => 'رقم الهاتف المحمول';
+
+  @override
+  String get fieldConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get errorPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get errorNameShort => 'الاسم قصير جدًا';
+
+  @override
+  String get errorTermsRequired => 'يرجى قبول شروط الاستخدام';
+
+  @override
+  String get registerTermsPrefix => 'أوافق على ';
+
+  @override
+  String get registerTermsLink => 'شروط الاستخدام';
+
+  @override
+  String get passwordStrengthWeak => 'ضعيفة';
+
+  @override
+  String get passwordStrengthFair => 'متوسطة';
+
+  @override
+  String get passwordStrengthGood => 'جيدة';
+
+  @override
+  String get passwordStrengthStrong => 'قوية جدًا';
+
+  @override
+  String passwordStrengthLabel(String level) {
+    return 'قوة كلمة المرور: $level';
+  }
+
+  @override
+  String get actionShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get actionHidePassword => 'إخفاء كلمة المرور';
 }

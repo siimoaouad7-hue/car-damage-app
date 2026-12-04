@@ -250,12 +250,6 @@ abstract class AppLocalizations {
   /// **'Se connecter'**
   String get registerLoginLink;
 
-  /// No description provided for @registerPasswordHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'• Minimum 6 caractères'**
-  String get registerPasswordHint;
-
   /// No description provided for @registerTabEmail.
   ///
   /// In fr, this message translates to:
@@ -585,6 +579,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Confiance {value}'**
   String estimationConfidence(String value);
+
+  /// No description provided for @authEyebrowLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'ESPACE CLIENT'**
+  String get authEyebrowLogin;
+
+  /// No description provided for @authEyebrowRegister.
+  ///
+  /// In fr, this message translates to:
+  /// **'CRÉER UN COMPTE'**
+  String get authEyebrowRegister;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @loginForgotSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'La réinitialisation du mot de passe arrive bientôt.'**
+  String get loginForgotSoon;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de mobile'**
+  String get fieldPhone;
+
+  /// No description provided for @fieldConfirmPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le mot de passe'**
+  String get fieldConfirmPassword;
+
+  /// No description provided for @errorPasswordMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les mots de passe ne correspondent pas'**
+  String get errorPasswordMismatch;
+
+  /// No description provided for @errorNameShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom trop court'**
+  String get errorNameShort;
+
+  /// No description provided for @errorTermsRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez accepter les conditions d\'utilisation'**
+  String get errorTermsRequired;
+
+  /// No description provided for @registerTermsPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte les '**
+  String get registerTermsPrefix;
+
+  /// No description provided for @registerTermsLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'conditions d\'utilisation'**
+  String get registerTermsLink;
+
+  /// No description provided for @passwordStrengthWeak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faible'**
+  String get passwordStrengthWeak;
+
+  /// No description provided for @passwordStrengthFair.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get passwordStrengthFair;
+
+  /// No description provided for @passwordStrengthGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon'**
+  String get passwordStrengthGood;
+
+  /// No description provided for @passwordStrengthStrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excellent'**
+  String get passwordStrengthStrong;
+
+  /// No description provided for @passwordStrengthLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Robustesse : {level}'**
+  String passwordStrengthLabel(String level);
+
+  /// No description provided for @actionShowPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get actionShowPassword;
+
+  /// No description provided for @actionHidePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get actionHidePassword;
 }
 
 class _AppLocalizationsDelegate
