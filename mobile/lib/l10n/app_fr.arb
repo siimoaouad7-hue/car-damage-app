@@ -1,0 +1,49 @@
+{
+  "@@locale": "fr",
+
+  "appBrand": "AUTOSCAN",
+
+  "splashEyebrow": "EXPERTISE AUTOMOBILE",
+  "splashTitle": "Une expertise d'exception pour votre véhicule.",
+  "splashSub": "Une évaluation rigoureuse et transparente, où que vous soyez au Maroc.",
+  "splashStart": "Commencer",
+  "splashLogin": "Se connecter",
+
+  "menuPreferences": "Préférences",
+  "menuClose": "Fermer le menu",
+  "menuLanguage": "LANGUE",
+  "menuAppearance": "APPARENCE",
+  "menuDark": "Sombre",
+  "menuLight": "Clair",
+  "langFrench": "Français",
+  "langArabic": "العربية",
+  "langEnglish": "English",
+
+  "loginTitle": "Connexion",
+  "loginSubtitle": "Accédez à votre espace",
+  "loginButton": "Se connecter",
+  "loginNoAccount": "Pas encore de compte ? ",
+  "loginSignUp": "S'inscrire",
+
+  "registerTitle": "Inscription",
+  "registerSubtitle": "Créez votre espace personnel",
+  "registerButton": "Créer un compte",
+  "registerHasAccount": "Déjà un compte ? ",
+  "registerLoginLink": "Se connecter",
+  "registerPasswordHint": "• Minimum 6 caractères",
+  "registerTabEmail": "Email",
+  "registerTabPhone": "Téléphone",
+
+  "fieldEmail": "Adresse email",
+  "fieldPassword": "Mot de passe",
+  "fieldName": "Nom complet",
+
+  "errorEmailInvalid": "Email invalide",
+  "errorPasswordMin": "Min. 6 caractères",
+  "errorRequired": "Requis",
+  "errorPhoneInvalid": "Numéro invalide",
+
+  "navEstimation": "Estimation",
+  "navChat": "Expert IA",
+  "navHistory": "Historique"
+}

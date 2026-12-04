@@ -1,0 +1,140 @@
+<!-- REFERENCE DE DESIGN VALIDEE (prototype HTML). Palette retenue : 'Platine et bordeaux', accroche : 'Exception', theme par defaut : clair. A reproduire en Flutter, ne pas utiliser tel quel. -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Idée I améliorée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.draw{stroke-dashoffset:0}}
+</style>
+</helmet>
+<div dir="{{ dir }}" lang="{{ lang }}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: {{ p.bg }}; color: {{ p.fg }}; font-family: {{ fontBody }}; transition: background-color .5s ease, color .5s ease">
+
+<div style="position: absolute; left: 24px; right: 16px; top: 52px; display: flex; align-items: center; justify-content: space-between; animation: fade .8s ease-out .1s both">
+<span dir="ltr" style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: .32em">AUTOSCAN</span>
+<button onClick="{{ toggleMenu }}" aria-label="{{ t.menu }}" aria-expanded="{{ menuOpen }}" style="width: 44px; height: 44px; border-radius: 50%; background: transparent; border: 1px solid {{ p.line }}; display: flex; align-items: center; justify-content: center; color: {{ p.fg }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+</button>
+</div>
+
+<div style="position: absolute; left: 45px; top: 130px; width: 300px; height: 300px">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, {{ p.glow }}, rgba(0,0,0,0) 60%)" aria-hidden="true"></div>
+<svg width="300" height="300" viewBox="0 0 300 300" fill="none" style="position: absolute; inset: 0" aria-hidden="true">
+<circle cx="150" cy="150" r="146" stroke="{{ p.ring }}" stroke-width="1"/>
+<circle cx="150" cy="150" r="112" stroke="{{ p.line }}" stroke-width="1"/>
+<g style="transform-origin: 150px 150px; transform-box: view-box; animation: spin 90s linear infinite">
+<circle cx="150" cy="150" r="134" pathLength="360" stroke="{{ p.soft }}" stroke-width="6" stroke-dasharray="0.5 5.5"/>
+<circle cx="150" cy="150" r="134" pathLength="360" stroke="{{ p.accent }}" stroke-width="10" stroke-dasharray="1.2 88.8"/>
+</g>
+</svg>
+<div style="position: absolute; left: 90px; top: 30px; width: 120px; height: 240px; animation: spin 40s linear 2s infinite; transform-origin: 60px 120px">
+<svg width="120" height="240" viewBox="0 0 140 280" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Voiture vue de dessus sur un plateau tournant de showroom">
+<rect class="draw" pathLength="1" x="30" y="10" width="80" height="260" rx="28" stroke="{{ p.strong }}" stroke-width="1.2"/>
+<path class="draw" pathLength="1" d="M38 84 L102 84 L95 112 L45 112 Z M45 188 L95 188 L101 212 L39 212 Z" stroke="{{ p.soft }}" stroke-width="1"/>
+<rect class="draw" pathLength="1" x="45" y="112" width="50" height="76" rx="4" stroke="{{ p.soft }}" stroke-width="1"/>
+<path class="draw" pathLength="1" d="M34 80 L106 80 M34 216 L106 216 M30 150 L45 150 M95 150 L110 150 M30 96 L22 92 L22 102 L30 104 M110 96 L118 92 L118 102 L110 104 M37 22 L52 16 M103 22 L88 16 M37 258 L52 264 M103 258 L88 264" stroke="{{ p.soft }}" stroke-width="1"/>
+<path class="draw" pathLength="1" d="M24 46 L24 74 M116 46 L116 74 M24 198 L24 226 M116 198 L116 226" stroke="{{ p.soft }}" stroke-width="5"/>
+</svg>
+</div>
+</div>
+
+<div style="position: absolute; left: 24px; right: 24px; top: 458px; bottom: 32px; display: flex; flex-direction: column">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: {{ ls }}; color: {{ p.eyebrow }}; animation: up .7s ease-out 1.2s both">{{ t.eyebrow }}</div>
+<h1 style="margin: 12px 0 0; font-family: {{ fontHead }}; font-size: 30px; line-height: {{ lh }}; font-weight: {{ hw }}; letter-spacing: {{ hls }}; animation: up .7s ease-out 1.35s both">{{ t.title }}</h1>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: {{ p.muted }}; animation: up .7s ease-out 1.5s both">{{ t.sub }}</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; animation: up .7s ease-out 1.65s both">
+<button style="height: 54px; border: 0; border-radius: 999px; background: {{ p.btnBg }}; color: {{ p.btnFg }}; font-size: 15px; font-weight: 600; letter-spacing: {{ bls }}">{{ t.cta }}</button>
+<button style="height: 48px; border: 0; background: transparent; color: {{ p.second }}; font-size: 14px; font-weight: 500">{{ t.login }}</button>
+</div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ closeMenu }}" aria-label="{{ t.close }}" style="position: absolute; inset: 0; border: 0; background: {{ p.scrim }}; animation: fade .2s ease-out both"></button>
+<div role="dialog" aria-label="{{ t.menu }}" style="position: absolute; top: 104px; inset-inline-end: 16px; width: 260px; box-sizing: border-box; padding: 16px; border-radius: 14px; background: {{ p.panel }}; border: 1px solid {{ p.line }}; box-shadow: 0 18px 40px rgba(0,0,0,.28); display: flex; flex-direction: column; gap: 14px; animation: up .25s ease-out both">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: {{ mls }}; color: {{ p.muted }}">{{ t.language }}</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ langs }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 44px; padding: 0 12px; border-radius: 8px; border: 0; background: {{ o.bg }}; color: {{ p.fg }}; font-family: {{ o.font }}; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: space-between"><span>{{ o.label }}</span><span style="color: {{ p.accentUi }}; font-family: Inter, sans-serif">{{ o.mark }}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="height: 1px; background: {{ p.line }}"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: {{ mls }}; color: {{ p.muted }}">{{ t.appearance }}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 10px; background: {{ p.sel }}">
+<sc-for list="{{ themes }}" as="o" hint-placeholder-count="2">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 40px; border: 0; border-radius: 7px; background: {{ o.bg }}; color: {{ o.fg }}; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ o.icon }}"/></svg>{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palette":{"editor":"enum","options":["Bordeaux profond","Noir et champagne","Majorelle et or","Platine et bordeaux"],"default":"Platine et bordeaux","section":"Couleurs"},"accroche":{"editor":"enum","options":["Exception","Excellence","Mains expertes"],"default":"Exception","section":"Texte"},"$preview":{"width":390,"height":844}}'>
+const COPY = {"fr": {"eyebrow": "EXPERTISE AUTOMOBILE", "cta": "Commencer", "login": "Se connecter", "menu": "Préférences", "close": "Fermer le menu", "language": "LANGUE", "appearance": "APPARENCE", "dark": "Sombre", "light": "Clair", "diag": "DIAGNOSTIC"}, "en": {"eyebrow": "AUTOMOTIVE APPRAISAL", "cta": "Get started", "login": "Sign in", "menu": "Preferences", "close": "Close menu", "language": "LANGUAGE", "appearance": "APPEARANCE", "dark": "Dark", "light": "Light", "diag": "DIAGNOSTICS"}, "ar": {"eyebrow": "الخبرة الفنية للسيارات", "cta": "ابدأ الآن", "login": "تسجيل الدخول", "menu": "التفضيلات", "close": "إغلاق القائمة", "language": "اللغة", "appearance": "المظهر", "dark": "داكن", "light": "فاتح", "diag": "التشخيص"}};
+const PALETTES = {"Bordeaux profond": {"dark": {"bg": "#1A0B10", "fg": "#F6EEE5", "muted": "#BCA9A3", "second": "#DED2C9", "line": "#3A1D27", "ring": "#45222E", "strong": "#F0E6D8", "soft": "#A38F8A", "accent": "#E2C799", "glow": "rgba(226,199,153,.14)", "eyebrow": "#E2C799", "btnBg": "#E2C799", "btnFg": "#23101A", "panel": "#221016", "sel": "#321821", "accentUi": "#E2C799", "scrim": "rgba(12,4,7,.6)"}, "light": {"bg": "#F8F2EC", "fg": "#2B0E17", "muted": "#6D5858", "second": "#4B2832", "line": "#E8DACF", "ring": "#DFCBBB", "strong": "#2B0E17", "soft": "#8E7975", "accent": "#7B2234", "glow": "rgba(123,34,52,.07)", "eyebrow": "#7B2234", "btnBg": "#7B2234", "btnFg": "#F8F2EC", "panel": "#FFFDF9", "sel": "#F0E5DB", "accentUi": "#7B2234", "scrim": "rgba(43,14,23,.18)"}}, "Noir et champagne": {"dark": {"bg": "#0B0A09", "fg": "#F4EEE6", "muted": "#A9A196", "second": "#D6CFC4", "line": "#24211D", "ring": "#2C2823", "strong": "#EFE8DC", "soft": "#8A8378", "accent": "#D9BE8C", "glow": "rgba(217,190,140,.13)", "eyebrow": "#D9BE8C", "btnBg": "#D9BE8C", "btnFg": "#15110A", "panel": "#141210", "sel": "#211E1A", "accentUi": "#D9BE8C", "scrim": "rgba(0,0,0,.6)"}, "light": {"bg": "#F6F3EE", "fg": "#14110D", "muted": "#5F5950", "second": "#2F2A23", "line": "#E2DCD2", "ring": "#D8D0C3", "strong": "#14110D", "soft": "#857D71", "accent": "#8A6A33", "glow": "rgba(138,106,51,.08)", "eyebrow": "#7A5B27", "btnBg": "#14110D", "btnFg": "#F6F3EE", "panel": "#FFFFFF", "sel": "#ECE7DF", "accentUi": "#7A5B27", "scrim": "rgba(20,17,13,.18)"}}, "Majorelle et or": {"dark": {"bg": "#0A1232", "fg": "#EEF0F7", "muted": "#A3AAC6", "second": "#D0D5E6", "line": "#1E2A55", "ring": "#24326A", "strong": "#E8ECF7", "soft": "#8590B5", "accent": "#D6B46E", "glow": "rgba(214,180,110,.14)", "eyebrow": "#D6B46E", "btnBg": "#D6B46E", "btnFg": "#0A1232", "panel": "#101A40", "sel": "#1A2652", "accentUi": "#D6B46E", "scrim": "rgba(3,6,20,.6)"}, "light": {"bg": "#F1F2F8", "fg": "#0B1438", "muted": "#565E80", "second": "#26305A", "line": "#D7DBEA", "ring": "#CBD1E6", "strong": "#0B1438", "soft": "#6C7597", "accent": "#2A3FA0", "glow": "rgba(42,63,160,.08)", "eyebrow": "#2A3FA0", "btnBg": "#0B1438", "btnFg": "#FFFFFF", "panel": "#FFFFFF", "sel": "#E4E7F2", "accentUi": "#2A3FA0", "scrim": "rgba(11,20,56,.18)"}}, "Platine et bordeaux": {"light": {"bg": "#EEEAE6", "fg": "#241418", "muted": "#645659", "second": "#3E2A2F", "line": "#DDD5CF", "ring": "#D3C9C2", "strong": "#241418", "soft": "#8A7D7F", "accent": "#7A1F33", "glow": "rgba(122,31,51,.07)", "eyebrow": "#7A1F33", "btnBg": "#7A1F33", "btnFg": "#FFFFFF", "panel": "#FFFFFF", "sel": "#E6E0DB", "accentUi": "#7A1F33", "scrim": "rgba(36,20,24,.18)"}, "dark": {"bg": "#18161A", "fg": "#F1ECE8", "muted": "#A69EA0", "second": "#D3CCCD", "line": "#2A262B", "ring": "#332E34", "strong": "#EBE5E1", "soft": "#8A8285", "accent": "#D08E9C", "glow": "rgba(208,142,156,.12)", "eyebrow": "#D08E9C", "btnBg": "#F1ECE8", "btnFg": "#18161A", "panel": "#1F1C21", "sel": "#2B272D", "accentUi": "#D08E9C", "scrim": "rgba(0,0,0,.55)"}}};
+const TITLES = {"Exception": {"fr": ["Une expertise d'exception pour votre véhicule.", "Une évaluation rigoureuse et transparente, où que vous soyez au Maroc."], "en": ["Exceptional expertise for your vehicle.", "A rigorous, transparent assessment, wherever you are in Morocco."], "ar": ["خبرة استثنائية لسيارتك.", "تقييم دقيق وشفاف، أينما كنت في المغرب."]}, "Excellence": {"fr": ["L'excellence, jusque dans le moindre détail.", "L'expertise automobile, désormais accessible en quelques instants."], "en": ["Excellence, down to the finest detail.", "Automotive expertise, now available in moments."], "ar": ["التميّز في أدقّ التفاصيل.", "خبرة السيارات، أصبحت متاحة في لحظات."]}, "Mains expertes": {"fr": ["Votre véhicule, entre des mains expertes.", "Précision, transparence et sérénité, à chaque étape."], "en": ["Your vehicle, in expert hands.", "Precision, transparency and peace of mind, every step of the way."], "ar": ["سيارتك بين أيدي الخبراء.", "دقّة وشفافية وراحة بال في كل خطوة."]}};
+const AR = "'IBM Plex Sans Arabic', Inter, sans-serif";
+const MOON = 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z';
+const SUN = 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z';
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: 'light', lang: 'fr', menu: false };
+  }
+
+  renderVals() {
+    const pal = PALETTES[this.props.palette] ? this.props.palette : 'Platine et bordeaux';
+    const p = PALETTES[pal][this.state.theme];
+    const acc = TITLES[this.props.accroche] ? this.props.accroche : 'Exception';
+    const t = Object.assign({}, COPY[this.state.lang], { title: TITLES[acc][this.state.lang][0], sub: TITLES[acc][this.state.lang][1] });
+    const rtl = this.state.lang === 'ar';
+    const langs = [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']].map(([id, label]) => {
+      const on = this.state.lang === id;
+      return { label, on, mark: on ? '✓' : '', bg: on ? p.sel : 'transparent', font: id === 'ar' ? AR : 'Inter, sans-serif', pick: () => this.setState({ lang: id }) };
+    });
+    const themes = [['dark', t.dark, MOON], ['light', t.light, SUN]].map(([id, label, icon]) => {
+      const on = this.state.theme === id;
+      return { label, icon, on, bg: on ? p.panel : 'transparent', fg: on ? p.fg : p.muted, pick: () => this.setState({ theme: id }) };
+    });
+    return {
+      p, t,
+      dir: rtl ? 'rtl' : 'ltr',
+      lang: this.state.lang,
+      fontBody: rtl ? AR : 'Inter, system-ui, sans-serif',
+      fontHead: rtl ? AR : "'Inter Tight', Inter, sans-serif",
+      ls: rtl ? '0' : '.22em',
+      mls: rtl ? '0' : '.12em',
+      hls: rtl ? '0' : '-.02em',
+      bls: rtl ? '0' : '.04em',
+      lh: rtl ? '1.4' : '1.1',
+      hw: rtl ? '500' : '400',
+      flip: rtl ? 'scaleX(-1)' : 'none',
+      menuOpen: this.state.menu,
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      langs, themes
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "@@locale": "ar",
+
+  "appBrand": "AUTOSCAN",
+
+  "splashEyebrow": "الخبرة الفنية للسيارات",
+  "splashTitle": "خبرة استثنائية لسيارتك.",
+  "splashSub": "تقييم دقيق وشفاف، أينما كنت في المغرب.",
+  "splashStart": "ابدأ الآن",
+  "splashLogin": "تسجيل الدخول",
+
+  "menuPreferences": "التفضيلات",
+  "menuClose": "إغلاق القائمة",
+  "menuLanguage": "اللغة",
+  "menuAppearance": "المظهر",
+  "menuDark": "داكن",
+  "menuLight": "فاتح",
+  "langFrench": "Français",
+  "langArabic": "العربية",
+  "langEnglish": "English",
+
+  "loginTitle": "تسجيل الدخول",
+  "loginSubtitle": "ادخل إلى حسابك",
+  "loginButton": "تسجيل الدخول",
+  "loginNoAccount": "ليس لديك حساب؟ ",
+  "loginSignUp": "إنشاء حساب",
+
+  "registerTitle": "إنشاء حساب",
+  "registerSubtitle": "أنشئ فضاءك الشخصي",
+  "registerButton": "إنشاء حساب",
+  "registerHasAccount": "لديك حساب؟ ",
+  "registerLoginLink": "تسجيل الدخول",
+  "registerPasswordHint": "• 6 أحرف على الأقل",
+  "registerTabEmail": "البريد",
+  "registerTabPhone": "الهاتف",
+
+  "fieldEmail": "البريد الإلكتروني",
+  "fieldPassword": "كلمة المرور",
+  "fieldName": "الاسم الكامل",
+
+  "errorEmailInvalid": "بريد إلكتروني غير صالح",
+  "errorPasswordMin": "6 أحرف على الأقل",
+  "errorRequired": "مطلوب",
+  "errorPhoneInvalid": "رقم الهاتف غير صالح",
+
+  "navEstimation": "التقدير",
+  "navChat": "خبير الذكاء الاصطناعي",
+  "navHistory": "السجل"
+}

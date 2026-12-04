@@ -1,0 +1,300 @@
+# =============================================================================
+# taxonomy.yaml — Classes définitives du modèle car-damage-app
+# Version : 2.0  (migration depuis v1.0)
+#
+# Changements v2.0 vs v1.0 :
+#   - TOUTES les classes gauche/droite fusionnées : portes, feux, rétroviseurs,
+#     ailes et bas de caisse. Plus aucun "left" ou "right" dans un nom de classe.
+#   - Raison : fliplr=0.5 retournait les images sans inverser les étiquettes
+#     → forte confusion gauche/droite dans la matrice de confusion.
+#   - Le côté est maintenant un ATTRIBUT CALCULÉ après la détection
+#     (voir section side_inference ci-dessous).
+#   - Classe "object" supprimée.
+#   - Nouvelles classes génériques : front_fender, rear_fender, rocker_panel, mirror.
+#   - 28 classes au total (19 pièces + 9 dégâts), contre 40 en v1.
+#
+# Règle : ne jamais changer les IDs une fois l'entraînement run_v2 lancé.
+# Pour ajouter une classe, l'ajouter à la fin de la section correspondante
+# et incrémenter version.
+# =============================================================================
+
+version: "2.0"
+
+# ---------------------------------------------------------------------------
+# INFÉRENCE DU CÔTÉ (gauche / droite)
+#
+# Après la détection YOLO, le côté d'une pièce est déterminé par la position
+# du centre de son bbox par rapport au centre de la voiture détectée :
+#
+#   side = "left"  si bbox_cx < car_cx
+#   side = "right" si bbox_cx > car_cx
+#
+# Pour les vues avant/arrière (capot/coffre visibles), on utilise :
+#   side = "left"  si bbox_cx < frame_cx
+#
+# Cette approche est robuste aux retournements d'image et élimine le besoin
+# de classes séparées, réduisant le nombre de classes pièces de 31 → 19.
+# ---------------------------------------------------------------------------
+side_inference:
+  method: bbox_relative_to_car_center
+  note: >
+    Calculé côté backend après le post-traitement YOLO,
+    non appris par le modèle. Voir backend/app/infrastructure/yolo_detector.py.
+
+# ---------------------------------------------------------------------------
+# PIÈCES (IDs 0–18) — 19 classes, sans gauche/droite
+# Sources : carparts-seg (Ultralytics Hub), car-parts-detection-2 (Roboflow)
+# ---------------------------------------------------------------------------
+parts:
+
+  # -- Pare-chocs --
+  - id: 0
+    en: back_bumper
+    fr: "Pare-choc arrière"
+    ar: "مصد خلفي"
+    source: carparts-seg
+
+  - id: 1
+    en: front_bumper
+    fr: "Pare-choc avant"
+    ar: "مصد أمامي"
+    source: carparts-seg
+
+  # -- Capot & Toit --
+  - id: 2
+    en: hood
+    fr: Capot
+    ar: "غطاء المحرك"
+    source: carparts-seg
+
+  - id: 3
+    en: roof
+    fr: Toit
+    ar: "سقف"
+    source: car-parts-detection-2  # manquant dans carparts-seg
+
+  # -- Coffre & Hayon --
+  - id: 4
+    en: trunk
+    fr: Coffre
+    ar: "صندوق خلفي"
+    source: carparts-seg
+
+  - id: 5
+    en: tailgate
+    fr: Hayon
+    ar: "باب خلفي علوي"
+    source: carparts-seg
+
+  # -- Portes avant (côté calculé après détection) --
+  - id: 6
+    en: front_door
+    fr: "Porte avant"
+    ar: "باب أمامي"
+    source: carparts-seg
+    aliases: [front_left_door, front_right_door]  # v1 → fusionnés
+
+  # -- Portes arrière (côté calculé après détection) --
+  - id: 7
+    en: back_door
+    fr: "Porte arrière"
+    ar: "باب خلفي"
+    source: carparts-seg
+    aliases: [back_left_door, back_right_door]  # v1 → fusionnés
+
+  # -- Ailes avant (côté calculé après détection) --
+  - id: 8
+    en: front_fender
+    fr: "Aile avant"
+    ar: "جناح أمامي"
+    source: car-parts-detection-2
+    aliases: [front_left_fender, front_right_fender, left_fender, right_fender,
+              fender_front_left, fender_front_right, front-left-fender, front-right-fender]
+
+  # -- Ailes arrière / custodes (côté calculé après détection) --
+  - id: 9
+    en: rear_fender
+    fr: "Aile arrière"
+    ar: "جناح خلفي"
+    source: car-parts-detection-2
+    aliases: [rear_left_fender, rear_right_fender, rear_left_quarter, rear_right_quarter,
+              quarter_panel_left, quarter_panel_right, left_quarter_panel, right_quarter_panel]
+
+  # -- Bas de caisse (côté calculé après détection) --
+  - id: 10
+    en: rocker_panel
+    fr: "Bas de caisse"
+    ar: "حافة سفلية"
+    source: car-parts-detection-2
+    aliases: [left_rocker_panel, right_rocker_panel, rocker_panel_left, rocker_panel_right,
+              left_sill, right_sill, sill_left, sill_right]
+
+  # -- Vitres --
+  - id: 11
+    en: front_glass
+    fr: "Pare-brise"
+    ar: "زجاج أمامي"
+    source: carparts-seg
+    aliases: [windshield, front_windshield, windscreen]
+
+  - id: 12
+    en: back_glass
+    fr: "Vitre arrière"
+    ar: "زجاج خلفي"
+    source: carparts-seg
+    aliases: [rear_windshield, rear_glass, rear_window]
+
+  # -- Feux avant (côté calculé après détection) --
+  - id: 13
+    en: front_light
+    fr: "Phare avant"
+    ar: "ضوء أمامي"
+    source: carparts-seg
+    aliases: [headlight, headlamp, front_left_light, front_right_light,
+              headlight_left, headlight_right]
+
+  # -- Feux arrière (côté calculé après détection) --
+  - id: 14
+    en: back_light
+    fr: "Feu arrière"
+    ar: "ضوء خلفي"
+    source: carparts-seg
+    aliases: [tail_light, taillight, rear_light, back_left_light, back_right_light,
+              tail_light_left, tail_light_right]
+
+  # -- Rétroviseur latéral (côté calculé après détection) --
+  - id: 15
+    en: mirror
+    fr: "Rétroviseur latéral"
+    ar: "مرآة جانبية"
+    source: carparts-seg
+    aliases: [left_mirror, right_mirror, mirror_left, mirror_right,
+              side_mirror, side_mirror_left, side_mirror_right]
+
+  # -- Roues --
+  - id: 16
+    en: wheel
+    fr: Roue
+    ar: "عجلة"
+    source: carparts-seg
+    aliases: [tire, tyre, rim]
+
+  # -- Façade --
+  - id: 17
+    en: grille
+    fr: Calandre
+    ar: "شبكة أمامية"
+    source: car-parts-detection-2
+    aliases: [front_grille, radiator_grille, grill]
+
+  - id: 18
+    en: license_plate
+    fr: "Plaque d'immatriculation"
+    ar: "لوحة ترقيم"
+    source: car-parts-detection-2
+    aliases: [number_plate, plate, registration_plate]
+
+# ---------------------------------------------------------------------------
+# DÉGÂTS (IDs 19–27) — 9 classes
+# Sources : CarDD (6 classes officielles) + extensions
+# ---------------------------------------------------------------------------
+damages:
+
+  # -- 6 classes CarDD officielles --
+  - id: 19
+    en: dent
+    fr: Bosse
+    ar: "خبط"
+    source: CarDD
+    aliases: [dents, deformation, deformed]
+
+  - id: 20
+    en: scratch
+    fr: Rayure
+    ar: "خدش"
+    source: CarDD
+    aliases: [scratches, scrape, abrasion]
+
+  - id: 21
+    en: crack
+    fr: Fissure
+    ar: "تشقق"
+    source: CarDD
+    aliases: [cracks, fracture, cracked]
+
+  - id: 22
+    en: glass_crack
+    fr: "Fissure de vitre"
+    ar: "تشقق زجاج"
+    source: CarDD
+    aliases: [glass_break, broken_glass, glass_damage, windshield_crack]
+
+  - id: 23
+    en: lamp_broken
+    fr: "Phare cassé"
+    ar: "مصباح مكسور"
+    source: CarDD
+    aliases: [broken_lamp, headlight_broken, light_broken, lamp_damage]
+
+  - id: 24
+    en: tire_flat
+    fr: "Pneu crevé"
+    ar: "إطار مثقوب"
+    source: CarDD
+    aliases: [flat_tire, puncture, tire_damage]
+
+  # -- Extensions --
+  - id: 25
+    en: rust
+    fr: Rouille
+    ar: "صدأ"
+    source: car-damage-f7gsv  # Roboflow
+    aliases: [corrosion, rusty, oxidation]
+
+  - id: 26
+    en: paint_damage
+    fr: "Peinture écaillée"
+    ar: "طلاء متقشر"
+    source: car-damage-f7gsv
+    aliases: [paint_chip, peeling_paint, paint_crack, paint_fading, paint_peel]
+
+  - id: 27
+    en: missing_part
+    fr: "Pièce arrachée / manquante"
+    ar: "قطعة مقتلعة أو مفقودة"
+    source: hand-picked-damage-classes
+    aliases: [detached_part, torn_part, broken_off, smash, smashed]
+
+# ---------------------------------------------------------------------------
+# Liste YOLO v2 (28 classes — à copier dans data.yaml de l'entraînement)
+# Aucun "left" ni "right" dans les noms.
+# ---------------------------------------------------------------------------
+names:
+  0:  back_bumper
+  1:  front_bumper
+  2:  hood
+  3:  roof
+  4:  trunk
+  5:  tailgate
+  6:  front_door
+  7:  back_door
+  8:  front_fender
+  9:  rear_fender
+  10: rocker_panel
+  11: front_glass
+  12: back_glass
+  13: front_light
+  14: back_light
+  15: mirror
+  16: wheel
+  17: grille
+  18: license_plate
+  19: dent
+  20: scratch
+  21: crack
+  22: glass_crack
+  23: lamp_broken
+  24: tire_flat
+  25: rust
+  26: paint_damage
+  27: missing_part

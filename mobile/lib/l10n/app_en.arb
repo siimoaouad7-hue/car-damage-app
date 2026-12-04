@@ -1,0 +1,49 @@
+{
+  "@@locale": "en",
+
+  "appBrand": "AUTOSCAN",
+
+  "splashEyebrow": "AUTOMOTIVE APPRAISAL",
+  "splashTitle": "Exceptional expertise for your vehicle.",
+  "splashSub": "A rigorous, transparent assessment, wherever you are in Morocco.",
+  "splashStart": "Get started",
+  "splashLogin": "Sign in",
+
+  "menuPreferences": "Preferences",
+  "menuClose": "Close menu",
+  "menuLanguage": "LANGUAGE",
+  "menuAppearance": "APPEARANCE",
+  "menuDark": "Dark",
+  "menuLight": "Light",
+  "langFrench": "Français",
+  "langArabic": "العربية",
+  "langEnglish": "English",
+
+  "loginTitle": "Sign In",
+  "loginSubtitle": "Access your account",
+  "loginButton": "Sign in",
+  "loginNoAccount": "Don't have an account? ",
+  "loginSignUp": "Sign up",
+
+  "registerTitle": "Sign Up",
+  "registerSubtitle": "Create your personal space",
+  "registerButton": "Create account",
+  "registerHasAccount": "Already have an account? ",
+  "registerLoginLink": "Sign in",
+  "registerPasswordHint": "• Minimum 6 characters",
+  "registerTabEmail": "Email",
+  "registerTabPhone": "Phone",
+
+  "fieldEmail": "Email address",
+  "fieldPassword": "Password",
+  "fieldName": "Full name",
+
+  "errorEmailInvalid": "Invalid email",
+  "errorPasswordMin": "Min. 6 characters",
+  "errorRequired": "Required",
+  "errorPhoneInvalid": "Invalid number",
+
+  "navEstimation": "Estimation",
+  "navChat": "AI Expert",
+  "navHistory": "History"
+}
