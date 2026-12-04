@@ -23,6 +23,7 @@ $BackendDir  = Join-Path $Root 'backend'
 $MobileDir   = Join-Path $Root 'mobile'
 $WebDir      = Join-Path $MobileDir 'build\web'
 $Python      = Join-Path $BackendDir '.venv\Scripts\python.exe'
+$ServeScript = Join-Path $PSScriptRoot 'serve_web.py'   # serveur sans cache navigateur
 $Flutter     = Join-Path $env:USERPROFILE '.puro\envs\stable\flutter\bin\flutter.bat'
 $BackendPort = 8000
 $WebPort     = 8765
@@ -63,7 +64,7 @@ if ($Rebuild -or -not (Test-Path (Join-Path $WebDir 'index.html'))) {
     Write-Step 'Construction de l''app web (1 à 2 minutes)...'
     Push-Location $MobileDir
     try {
-        & $Flutter build web --release --no-wasm-dry-run
+        & $Flutter build web --release --no-wasm-dry-run --pwa-strategy=none
         if ($LASTEXITCODE -ne 0) { Stop-WithError 'la construction de l''app web a échoué.' }
     } finally { Pop-Location }
     Write-Ok 'App web construite'
@@ -84,7 +85,7 @@ if (Test-PortInUse $WebPort) {
 } else {
     Write-Step "Démarrage de l'app web (port $WebPort)..."
     Start-Window 'AutoScan - app web' $WebDir `
-        "& '$Python' -m http.server $WebPort --bind 127.0.0.1"
+        "& '$Python' '$ServeScript' '$WebDir' $WebPort"
 }
 
 # ── 4. Attendre le backend puis ouvrir le navigateur ─────────────────────────
