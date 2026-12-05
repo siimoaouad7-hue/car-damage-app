@@ -51,3 +51,11 @@ def test_names_with_side():
     names = {"fr": "Rétroviseur", "ar": "المرآة الجانبية", "en": "Side mirror"}
     assert names_with_side(names, "right")["en"] == "Side mirror (right side)"
     assert names_with_side(names, None) == names
+
+
+def test_rotated_photo_gets_no_side():
+    # Vue arrière tournée d'un quart de tour : les deux feux sont l'un au-dessus de l'autre.
+    lights = [DetectedDamage("back_light", 0.9, bbox=[236, 531, 378, 612]),
+              DetectedDamage("back_light", 0.9, bbox=[285, 47, 428, 110])]
+    out = PartSideResolver().resolve([DetectedDamage("back_bumper", 0.9, bbox=[26, 0, 314, 617])] + lights)
+    assert all(d.side is None for d in out)

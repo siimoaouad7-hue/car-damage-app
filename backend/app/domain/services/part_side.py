@@ -31,7 +31,7 @@ class PartSideResolver:
     def resolve(self, damages: List[DetectedDamage]) -> List[DetectedDamage]:
         view = self._view(damages)
         boxes = [d.bbox for d in damages if len(d.bbox) == 4]
-        if len(boxes) < 2:
+        if len(boxes) < 2 or self._looks_rotated(damages):
             return list(damages)
         if view is None:
             side = self._profile_side(damages)
@@ -56,6 +56,23 @@ class PartSideResolver:
         if back and not front:
             return "back"
         return None
+
+    @staticmethod
+    def _looks_rotated(damages: List[DetectedDamage]) -> bool:
+        """Photo tournée d'un quart de tour : une paire (ex. deux feux) est
+        empilée verticalement au lieu d'être côte à côte. Gauche / droite n'a
+        alors plus de sens : on préfère ne rien afficher que se tromper."""
+        centers: dict = {}
+        for d in damages:
+            if d.part_label in SIDED_LABELS and len(d.bbox) == 4:
+                centers.setdefault(d.part_label, []).append(
+                    ((d.bbox[0] + d.bbox[2]) / 2, (d.bbox[1] + d.bbox[3]) / 2))
+        for pts in centers.values():
+            for i, (x1, y1) in enumerate(pts):
+                for x2, y2 in pts[i + 1:]:
+                    if abs(y2 - y1) > abs(x2 - x1):
+                        return True
+        return False
 
     @staticmethod
     def _profile_side(damages: List[DetectedDamage]) -> Optional[str]:
