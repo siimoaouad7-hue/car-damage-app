@@ -5,31 +5,43 @@ from app.domain.services.damage_detector import DamageDetector
 
 
 class YoloDamageDetector(DamageDetector):
-    """Détection réelle avec un modèle YOLOv8.
+    """Détection réelle des pièces avec un modèle YOLOv8 (13 classes v2).
 
     Le modèle est chargé UNE fois (au démarrage, voir core/container.py),
-    pas à chaque requête."""
+    puis « réchauffé » pour que la première analyse ne soit pas lente."""
 
-    def __init__(self, model_path: str):
-        from ultralytics import YOLO
+    def __init__(self, model_path: str, confidence: float = 0.35):
         import cv2
         import numpy as np
+        import torch
+        from ultralytics import YOLO
 
-        self._model = YOLO(model_path)
         self._cv2 = cv2
         self._np = np
+        self._conf = confidence
+        self.device = "cuda:0" if torch.cuda.is_available() else "cpu"
+        self._model = YOLO(model_path)
+        self._warmup()
+
+    def _warmup(self) -> None:
+        blank = self._np.zeros((640, 640, 3), dtype=self._np.uint8)
+        self._model.predict(blank, device=self.device, verbose=False)
 
     def detect(self, image_bytes: bytes) -> List[DetectedDamage]:
         buffer = self._np.frombuffer(image_bytes, self._np.uint8)
         img = self._cv2.imdecode(buffer, self._cv2.IMREAD_COLOR)
-        results = self._model(img)[0]
+        if img is None:
+            return []  # image illisible : aucune pièce détectée
+        result = self._model.predict(
+            img, conf=self._conf, device=self.device, verbose=False
+        )[0]
         damages = []
-        for box in results.boxes:
+        for box in result.boxes:
             conf = float(box.conf)
             damages.append(DetectedDamage(
-                part_label=results.names[int(box.cls)],
-                confidence=conf,
-                bbox=box.xyxy[0].tolist(),
+                part_label=result.names[int(box.cls)],
+                confidence=round(conf, 3),
+                bbox=[round(v, 1) for v in box.xyxy[0].tolist()],
                 severity=classify_severity(conf),
             ))
         return damages

@@ -5,6 +5,7 @@ from typing import Dict, Iterable, List, Optional
 
 from app.domain.entities.estimation import Estimation, EstimationLine
 from app.domain.entities.damage import DetectedDamage
+from app.domain.entities.part import names_with_side
 from app.domain.repositories.estimation_repository import AbstractEstimationRepository
 from app.infrastructure.database.part_repository import SqlPartRepository
 from app.infrastructure.database.models import EstimationModel, EstimationLineModel, PartModel
@@ -29,6 +30,7 @@ class SqlEstimationRepository(AbstractEstimationRepository):
                 part_label=line.damage.part_label,
                 confidence=line.damage.confidence,
                 severity=line.damage.severity,
+                side=line.damage.side,
                 price_new=line.price_new,
                 price_used=line.price_used,
             ))
@@ -87,10 +89,15 @@ class SqlEstimationRepository(AbstractEstimationRepository):
                     confidence=l.confidence,
                     bbox=[],
                     severity=l.severity,
+                    side=l.side,
                 ),
                 price_new=l.price_new,
                 price_used=l.price_used,
-                part_names=names.get(l.part_label, {"fr": l.part_name}),
+                part_names=(
+                    names_with_side(names[l.part_label], l.side)
+                    if l.part_label in names
+                    else {"fr": l.part_name}
+                ),
             ))
         return Estimation(
             id=m.id,

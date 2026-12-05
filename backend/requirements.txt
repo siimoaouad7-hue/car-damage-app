@@ -8,9 +8,13 @@ alembic==1.13.1
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.9
-ultralytics==8.2.0
-opencv-python-headless==4.9.0.80
-numpy==1.26.4
+# Détection des pièces (YOLOv8). PyTorch avec CUDA 12.8 (GPU NVIDIA) :
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# (sans GPU, la version CPU de l'index par défaut fonctionne aussi). numpy et
+# opencv sont installés par ultralytics dans des versions compatibles.
+torch==2.11.0
+torchvision==0.26.0
+ultralytics==8.4.226
 cloudinary==1.40.0
 anthropic==0.28.0
 python-dotenv==1.0.1

@@ -1,5 +1,11 @@
+from pathlib import Path
+from typing import List, Literal
+
 from pydantic_settings import BaseSettings
-from typing import List
+
+# Racine du dépôt (car-damage-app/) : les chemins relatifs du modèle partent d'ici,
+# quel que soit le dossier depuis lequel uvicorn est lancé.
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
@@ -16,7 +22,17 @@ class Settings(BaseSettings):
     ANTHROPIC_API_KEY: str
     CLAUDE_MODEL: str = "claude-sonnet-4-6"
 
-    YOLO_MODEL_PATH: str = "ml/models/car_damage.pt"
+    # Ancien réglage (modèle de dégâts jamais livré) : conservé pour ne pas casser
+    # un .env existant, mais plus utilisé.
+    YOLO_MODEL_PATH: str = ""
+
+    # Détecteur de pièces : "auto" = YOLO si le modèle existe, sinon mock (repli) ;
+    # "yolo" = YOLO obligatoire (erreur au démarrage s'il manque) ; "mock" = factice.
+    DAMAGE_DETECTOR: Literal["auto", "yolo", "mock"] = "auto"
+    # Modèle YOLOv8 de segmentation des pièces (13 classes), relatif à la racine du dépôt.
+    PARTS_MODEL_PATH: str = "ml/models/parts/run_v2/weights/best.pt"
+    # Seuil de confiance : en dessous, une détection est ignorée.
+    YOLO_CONFIDENCE: float = 0.35
 
     # Environnement : "development" ou "production"
     ENVIRONMENT: str = "development"
@@ -30,6 +46,11 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+        extra = "ignore"
+
+    def resolved_parts_model_path(self) -> Path:
+        path = Path(self.PARTS_MODEL_PATH)
+        return path if path.is_absolute() else REPO_ROOT / path
 
 
 settings = Settings()

@@ -11,7 +11,7 @@ from app.infrastructure.database import models  # noqa: F401 — enregistre les 
 from app.infrastructure.database.seed import (
     ensure_part_columns,
     seed_parts,
-    sync_part_translations,
+    sync_catalog,
 )
 
 
@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI):
         await ensure_part_columns(conn)
     async with AsyncSessionLocal() as session:
         await seed_parts(session)
-        await sync_part_translations(session)
+        await sync_catalog(session)
     yield
 
 
@@ -57,4 +57,5 @@ app.include_router(parts.router,      prefix="/api/v1/parts",        tags=["Part
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    # Indique quel détecteur répond réellement (yolo | mock).
+    return {"status": "ok", "detector": app.state.services.detector_name}

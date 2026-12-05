@@ -85,3 +85,23 @@ async def test_chat_cleans_and_limits_history():
     assert message == "bonjour" and ctx == "ctx"
     assert all(m["role"] in ("user", "assistant") and m["content"] for m in sent)
     assert len(sent) <= MAX_HISTORY
+
+
+async def test_analyze_adds_side_to_names_from_box_positions():
+    from app.domain.use_cases.analyze_damage import AnalyzeDamageUseCase
+
+    door = Part("p3", "Porte avant", "الباب الأمامي", "carrosserie", 4500.0, 1500.0,
+                "front_door", "Front door")
+    light = Part("p4", "Phare avant", "المصباح الأمامي", "éclairage", 2500.0, 800.0,
+                 "front_light", "Headlight")
+    detector = FakeDetector([
+        DetectedDamage("front_light", 0.9, bbox=[0, 0, 100, 100]),
+        DetectedDamage("front_door", 0.8, bbox=[300, 0, 600, 100]),
+        DetectedDamage("back_door", 0.8, bbox=[600, 0, 900, 100]),
+    ])
+    repo = FakeEstimations()
+    uc = AnalyzeDamageUseCase(detector, FakeParts([door, light]), FakeStorage(), repo)
+    est = await uc.execute("u1", b"img")
+    names = {l.damage.part_label: l.part_names for l in est.lines}
+    assert names["front_door"]["fr"] == "Porte avant (côté gauche)"
+    assert names["front_light"]["en"] == "Headlight (left side)"

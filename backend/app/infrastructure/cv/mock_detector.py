@@ -4,10 +4,10 @@ from typing import List
 from app.domain.entities.damage import DetectedDamage, classify_severity
 from app.domain.services.damage_detector import DamageDetector
 
+# Mêmes libellés que le modèle v2 (13 classes) : le catalogue les connaît tous.
 MOCK_LABELS = [
-    "front_bumper", "rear_bumper", "hood", "front_fender_left", "front_fender_right",
-    "front_door_left", "front_door_right", "headlight_left", "headlight_right",
-    "windshield", "mirror_left", "trunk",
+    "front_bumper", "back_bumper", "hood", "front_door", "back_door", "trunk",
+    "front_glass", "back_glass", "front_light", "back_light", "mirror", "wheel",
 ]
 
 

@@ -1,29 +1,35 @@
-from sqlalchemy.ext.asyncio import AsyncConnection, AsyncSession
-from sqlalchemy import inspect, select, text
-from app.infrastructure.database.models import PartModel
+"""Catalogue des pièces (prix indicatifs en MAD, neuf / bonne occasion).
+
+Une entrée par classe du modèle de détection v2 (13 classes, sans côté :
+le côté gauche / droit est déduit à l'analyse et ne change pas le prix).
+"""
 from uuid import uuid4
 
+from sqlalchemy import delete, inspect, select, text
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncSession
+
+from app.infrastructure.database.models import PartModel
+
+
+def _part(label, fr, ar, en, category, new, used):
+    return {"yolo_label": label, "name": fr, "name_ar": ar, "name_en": en,
+            "category": category, "price_new": new, "price_used": used}
+
+
 PARTS_DATA = [
-    {"name": "Pare-choc avant",       "name_ar": "البامبر الأمامي",      "category": "carrosserie", "price_new": 2500.0, "price_used": 800.0,  "yolo_label": "front_bumper", "name_en": "Front bumper"},
-    {"name": "Pare-choc arrière",      "name_ar": "البامبر الخلفي",       "category": "carrosserie", "price_new": 2200.0, "price_used": 700.0,  "yolo_label": "rear_bumper", "name_en": "Rear bumper"},
-    {"name": "Capot",                  "name_ar": "الكاباو",              "category": "carrosserie", "price_new": 3500.0, "price_used": 1200.0, "yolo_label": "hood", "name_en": "Hood"},
-    {"name": "Aile avant gauche",      "name_ar": "الجناح الأمامي الأيسر", "category": "carrosserie", "price_new": 1800.0, "price_used": 600.0,  "yolo_label": "front_fender_left", "name_en": "Front left fender"},
-    {"name": "Aile avant droite",      "name_ar": "الجناح الأمامي الأيمن", "category": "carrosserie", "price_new": 1800.0, "price_used": 600.0,  "yolo_label": "front_fender_right", "name_en": "Front right fender"},
-    {"name": "Porte avant gauche",     "name_ar": "الباب الأمامي الأيسر", "category": "carrosserie", "price_new": 4500.0, "price_used": 1500.0, "yolo_label": "front_door_left", "name_en": "Front left door"},
-    {"name": "Porte avant droite",     "name_ar": "الباب الأمامي الأيمن", "category": "carrosserie", "price_new": 4500.0, "price_used": 1500.0, "yolo_label": "front_door_right", "name_en": "Front right door"},
-    {"name": "Porte arrière gauche",   "name_ar": "الباب الخلفي الأيسر",  "category": "carrosserie", "price_new": 4000.0, "price_used": 1200.0, "yolo_label": "rear_door_left", "name_en": "Rear left door"},
-    {"name": "Porte arrière droite",   "name_ar": "الباب الخلفي الأيمن",  "category": "carrosserie", "price_new": 4000.0, "price_used": 1200.0, "yolo_label": "rear_door_right", "name_en": "Rear right door"},
-    {"name": "Coffre / Hayon",         "name_ar": "الصندوق الخلفي",       "category": "carrosserie", "price_new": 3500.0, "price_used": 1200.0, "yolo_label": "trunk", "name_en": "Trunk / Tailgate"},
-    {"name": "Toit",                   "name_ar": "السقف",                "category": "carrosserie", "price_new": 6000.0, "price_used": 2000.0, "yolo_label": "roof", "name_en": "Roof"},
-    {"name": "Pare-brise",             "name_ar": "الزجاج الأمامي",       "category": "vitrage",     "price_new": 2800.0, "price_used": 1000.0, "yolo_label": "windshield", "name_en": "Windshield"},
-    {"name": "Rétroviseur gauche",     "name_ar": "المرآة الجانبية اليسرى", "category": "accessoire",  "price_new": 800.0,  "price_used": 300.0,  "yolo_label": "mirror_left", "name_en": "Left mirror"},
-    {"name": "Rétroviseur droit",      "name_ar": "المرآة الجانبية اليمنى", "category": "accessoire",  "price_new": 800.0,  "price_used": 300.0,  "yolo_label": "mirror_right", "name_en": "Right mirror"},
-    {"name": "Phare avant gauche",     "name_ar": "المصباح الأمامي الأيسر", "category": "éclairage",  "price_new": 2500.0, "price_used": 800.0,  "yolo_label": "headlight_left", "name_en": "Left headlight"},
-    {"name": "Phare avant droit",      "name_ar": "المصباح الأمامي الأيمن", "category": "éclairage",  "price_new": 2500.0, "price_used": 800.0,  "yolo_label": "headlight_right", "name_en": "Right headlight"},
-    {"name": "Feux arrière gauche",    "name_ar": "الفانوس الخلفي الأيسر", "category": "éclairage",  "price_new": 1500.0, "price_used": 500.0,  "yolo_label": "taillight_left", "name_en": "Left taillight"},
-    {"name": "Feux arrière droit",     "name_ar": "الفانوس الخلفي الأيمن", "category": "éclairage",  "price_new": 1500.0, "price_used": 500.0,  "yolo_label": "taillight_right", "name_en": "Right taillight"},
-    {"name": "Jante avant gauche",     "name_ar": "الجنط الأمامي الأيسر",  "category": "roues",       "price_new": 1200.0, "price_used": 400.0,  "yolo_label": "wheel_front_left", "name_en": "Front left wheel"},
-    {"name": "Jante avant droite",     "name_ar": "الجنط الأمامي الأيمن",  "category": "roues",       "price_new": 1200.0, "price_used": 400.0,  "yolo_label": "wheel_front_right", "name_en": "Front right wheel"},
+    _part("front_bumper", "Pare-choc avant", "البامبر الأمامي", "Front bumper", "carrosserie", 2500.0, 800.0),
+    _part("back_bumper", "Pare-choc arrière", "البامبر الخلفي", "Rear bumper", "carrosserie", 2200.0, 700.0),
+    _part("hood", "Capot", "الكاباو", "Hood", "carrosserie", 3500.0, 1200.0),
+    _part("front_door", "Porte avant", "الباب الأمامي", "Front door", "carrosserie", 4500.0, 1500.0),
+    _part("back_door", "Porte arrière", "الباب الخلفي", "Rear door", "carrosserie", 4000.0, 1200.0),
+    _part("trunk", "Coffre", "الصندوق الخلفي", "Trunk lid", "carrosserie", 3500.0, 1200.0),
+    _part("tailgate", "Hayon", "باب الصندوق الخلفي", "Tailgate", "carrosserie", 3800.0, 1300.0),
+    _part("front_glass", "Pare-brise", "الزجاج الأمامي", "Windshield", "vitrage", 2800.0, 1000.0),
+    _part("back_glass", "Lunette arrière", "الزجاج الخلفي", "Rear window", "vitrage", 1800.0, 700.0),
+    _part("front_light", "Phare avant", "المصباح الأمامي", "Headlight", "éclairage", 2500.0, 800.0),
+    _part("back_light", "Feu arrière", "الفانوس الخلفي", "Taillight", "éclairage", 1500.0, 500.0),
+    _part("mirror", "Rétroviseur", "المرآة الجانبية", "Side mirror", "accessoire", 800.0, 300.0),
+    _part("wheel", "Jante", "الجنط", "Wheel rim", "roues", 1200.0, 400.0),
 ]
 
 
@@ -37,22 +43,41 @@ async def seed_parts(session: AsyncSession) -> None:
     await session.commit()
 
 
+async def _add_missing_column(conn: AsyncConnection, table: str, column: str) -> None:
+    def existing_columns(sync):
+        insp = inspect(sync)
+        if not insp.has_table(table):
+            return None  # table absente : create_all la créera complète
+        return {c["name"] for c in insp.get_columns(table)}
+
+    columns = await conn.run_sync(existing_columns)
+    if columns is not None and column not in columns:
+        await conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} VARCHAR"))
+
+
 async def ensure_part_columns(conn: AsyncConnection) -> None:
-    """Ajoute la colonne name_en à une base créée avant son introduction
+    """Ajoute les colonnes apparues après la création d'une base existante
     (create_all ne modifie pas une table existante). Sans perte de données."""
-    columns = await conn.run_sync(
-        lambda sync: {c["name"] for c in inspect(sync).get_columns("parts")}
-    )
-    if "name_en" not in columns:
-        await conn.execute(text("ALTER TABLE parts ADD COLUMN name_en VARCHAR"))
+    await _add_missing_column(conn, "parts", "name_en")
+    await _add_missing_column(conn, "estimation_lines", "side")
 
 
-async def sync_part_translations(session: AsyncSession) -> None:
-    """Complète les traductions manquantes du catalogue (sans toucher aux prix)."""
+async def sync_catalog(session: AsyncSession) -> None:
+    """Aligne le catalogue sur les classes du modèle :
+    - ajoute les pièces manquantes ;
+    - met à jour les noms FR / AR / EN (les prix existants sont conservés) ;
+    - retire les pièces que le modèle ne sait plus détecter.
+    Les anciennes estimations gardent leur nom enregistré."""
     by_label = {d["yolo_label"]: d for d in PARTS_DATA}
-    result = await session.execute(select(PartModel).where(PartModel.name_en.is_(None)))
-    for part in result.scalars().all():
-        data = by_label.get(part.yolo_label)
-        if data:
-            part.name_en = data["name_en"]
+    result = await session.execute(select(PartModel))
+    existing = {p.yolo_label: p for p in result.scalars().all()}
+    for label, data in by_label.items():
+        part = existing.get(label)
+        if part is None:
+            session.add(PartModel(id=str(uuid4()), **data))
+        else:
+            part.name, part.name_ar, part.name_en = data["name"], data["name_ar"], data["name_en"]
+    obsolete = set(existing) - set(by_label)
+    if obsolete:
+        await session.execute(delete(PartModel).where(PartModel.yolo_label.in_(obsolete)))
     await session.commit()

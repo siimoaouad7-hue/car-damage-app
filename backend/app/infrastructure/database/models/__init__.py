@@ -54,6 +54,7 @@ class EstimationLineModel(Base):
     part_label = Column(String, nullable=False)
     confidence = Column(Float, nullable=False)
     severity = Column(String, nullable=False)
+    side = Column(String, nullable=True)  # "left" | "right" | NULL (inconnu)
     price_new = Column(Float, nullable=False)
     price_used = Column(Float, nullable=False)
 
