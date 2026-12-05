@@ -319,4 +319,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionHidePassword => 'Hide password';
+
+  @override
+  String get homeGreeting => 'Salam!';
+
+  @override
+  String get homeGreetingSub => 'مرحبا بك';
+
+  @override
+  String get homeHeroBadge => 'In 30 seconds';
+
+  @override
+  String get homeHeroTitle => 'How much will my repair cost?';
+
+  @override
+  String get homeGallery => 'Gallery';
+
+  @override
+  String get homeQuickAdvisor => 'Advisor';
+
+  @override
+  String get homeQuickSettings => 'Settings';
+
+  @override
+  String homeLastEstimation(String date) {
+    return 'Last estimate · $date';
+  }
+
+  @override
+  String get scanPhrase1 => 'Looking at your car…';
+
+  @override
+  String get scanPhrase2 => 'Spotting each part…';
+
+  @override
+  String get scanPhrase3 => 'Pricing it in Morocco…';
+
+  @override
+  String get scanSubtitle => 'جارٍ التحليل…';
+
+  @override
+  String get resultTitle => 'Your estimate';
+
+  @override
+  String get resultTotalLabel => 'Estimated total';
+
+  @override
+  String get resultAskExpert => 'Ask the expert';
+
+  @override
+  String get resultNewPhoto => 'New photo';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get chatSuggest1 => 'New or used: which should I choose?';
+
+  @override
+  String get chatSuggest2 => 'How many days does the repair take?';
+
+  @override
+  String get chatSuggest3 => 'How do I avoid surprises at the garage?';
+
+  @override
+  String get chatTyping => 'The expert is typing…';
 }

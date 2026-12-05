@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_colors.dart';
+import '../../../../core/design_system/app_interior_colors.dart';
+import '../../../../core/design_system/app_interior_text.dart';
 import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
-import '../../../../core/design_system/widgets/widgets.dart';
+import '../../../../core/design_system/widgets/interior/interior.dart';
 import '../../../../core/format/money_format.dart';
 import '../../../estimation/domain/entities/estimation.dart';
 import 'history_detail_sheet.dart';
 
-/// Une estimation passée : date, nombre de pièces, totaux.
+/// Une estimation passée : pastille du nombre de pièces, pièces, date,
+/// total neuf et occasion. Ouvre le détail.
 class HistoryTile extends StatelessWidget {
   const HistoryTile({super.key, required this.estimation});
   final Estimation estimation;
@@ -16,31 +17,41 @@ class HistoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final c = AppColorScheme.of(context);
+    final m = AppInteriorColors.of(context);
     final date = estimation.createdAt;
     final lang = Localizations.localeOf(context).languageCode;
-    return GestureDetector(
+    return Pressable(
       onTap: () => showHistoryDetail(context, estimation),
-      child: AppCard(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+      child: InteriorCard(
         child: Row(
           children: [
+            InteriorBadge(
+              tint: m.infoTint,
+              child: Text('${estimation.lines.length}',
+                  style: AppInteriorText.badge(context, color: m.infoInk).copyWith(fontSize: 15)),
+            ),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (date != null)
-                    Text(formatShortDate(context, date).toUpperCase(),
-                        style: AppTextStyles.menuHeader(context)),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(l.historyPartsCount(estimation.lines.length),
-                      style: AppTextStyles.itemTitle(context)),
-                  const SizedBox(height: AppSpacing.xs),
                   Text(
-                    estimation.lines.map((e) => e.nameFor(lang)).join(l.listSeparator),
+                    estimation.lines.isEmpty
+                        ? l.historyPartsCount(0)
+                        : estimation.lines.map((e) => e.nameFor(lang)).join(l.listSeparator),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption(context),
+                    style: AppInteriorText.item(context),
+                  ),
+                  const SizedBox(height: AppSpacing.xxs),
+                  Text(
+                    [
+                      if (date != null) formatShortDate(context, date),
+                      l.historyPartsCount(estimation.lines.length),
+                    ].join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppInteriorText.caption(context),
                   ),
                 ],
               ),
@@ -49,11 +60,8 @@ class HistoryTile extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(formatMad(context, estimation.totalNew),
-                    style: AppTextStyles.itemTitle(context).copyWith(color: c.accentUi)),
-                const SizedBox(height: AppSpacing.xs),
-                Text(formatMad(context, estimation.totalUsed),
-                    style: AppTextStyles.caption(context)),
+                Text(formatMad(context, estimation.totalNew), style: AppInteriorText.price(context, color: m.hero)),
+                Text(formatMad(context, estimation.totalUsed), style: AppInteriorText.caption(context)),
               ],
             ),
           ],

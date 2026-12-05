@@ -34,6 +34,7 @@ import '../../features/estimation/domain/usecases/analyze_damage.dart';
 import '../../features/estimation/domain/usecases/get_my_estimations.dart';
 import '../../features/estimation/presentation/bloc/estimation_bloc.dart';
 import '../../features/history/presentation/cubit/history_cubit.dart';
+import '../../features/home/presentation/cubit/home_tab_cubit.dart';
 import '../../features/settings/data/repositories/settings_repository_impl.dart';
 import '../../features/settings/domain/repositories/settings_repository.dart';
 import '../../features/settings/presentation/cubit/settings_cubit.dart';
@@ -97,7 +98,8 @@ Future<void> setupInjection() async {
     ..registerLazySingleton(() => GetMyEstimations(getIt<EstimationRepository>()))
     ..registerFactory<EstimationBloc>(
         () => EstimationBloc(analyzeDamage: getIt<AnalyzeDamage>()))
-    ..registerFactory<HistoryCubit>(() => HistoryCubit(getIt<GetMyEstimations>()));
+    ..registerFactory<HistoryCubit>(() => HistoryCubit(getIt<GetMyEstimations>()))
+    ..registerFactory<HomeTabCubit>(HomeTabCubit.new);
 
   // ── Assistant (chat) ──────────────────────────────────────────────────────
   getIt

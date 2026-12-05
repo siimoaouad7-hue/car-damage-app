@@ -321,4 +321,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get homeGreeting => 'السلام عليكم';
+
+  @override
+  String get homeGreetingSub => 'Bienvenue';
+
+  @override
+  String get homeHeroBadge => 'في 30 ثانية';
+
+  @override
+  String get homeHeroTitle => 'كم سيكلف إصلاح سيارتي؟';
+
+  @override
+  String get homeGallery => 'المعرض';
+
+  @override
+  String get homeQuickAdvisor => 'المستشار';
+
+  @override
+  String get homeQuickSettings => 'الإعدادات';
+
+  @override
+  String homeLastEstimation(String date) {
+    return 'آخر تقدير · $date';
+  }
+
+  @override
+  String get scanPhrase1 => 'نفحص سيارتك…';
+
+  @override
+  String get scanPhrase2 => 'نحدد كل قطعة…';
+
+  @override
+  String get scanPhrase3 => 'نحسب الثمن في المغرب…';
+
+  @override
+  String get scanSubtitle => 'Analyse en cours…';
+
+  @override
+  String get resultTitle => 'تقديرك';
+
+  @override
+  String get resultTotalLabel => 'المجموع التقديري';
+
+  @override
+  String get resultAskExpert => 'اطلب نصيحة الخبير';
+
+  @override
+  String get resultNewPhoto => 'صورة جديدة';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get chatSuggest1 => 'جديد أم مستعمل: ماذا أختار؟';
+
+  @override
+  String get chatSuggest2 => 'كم يوما يستغرق الإصلاح؟';
+
+  @override
+  String get chatSuggest3 => 'كيف أتجنب المفاجآت في الكراج؟';
+
+  @override
+  String get chatTyping => 'الخبير يكتب…';
 }

@@ -128,5 +128,33 @@
     }
   },
   "actionShowPassword": "Afficher le mot de passe",
-  "actionHidePassword": "Masquer le mot de passe"
+  "actionHidePassword": "Masquer le mot de passe",
+  "homeGreeting": "Salam !",
+  "homeGreetingSub": "مرحبا بك",
+  "homeHeroBadge": "En 30 secondes",
+  "homeHeroTitle": "Combien coûte ma réparation ?",
+  "homeGallery": "Galerie",
+  "homeQuickAdvisor": "Conseiller",
+  "homeQuickSettings": "Réglages",
+  "homeLastEstimation": "Dernière expertise · {date}",
+  "@homeLastEstimation": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scanPhrase1": "On regarde votre voiture…",
+  "scanPhrase2": "On repère chaque pièce…",
+  "scanPhrase3": "On calcule le prix au Maroc…",
+  "scanSubtitle": "جارٍ التحليل…",
+  "resultTitle": "Votre estimation",
+  "resultTotalLabel": "Total estimé",
+  "resultAskExpert": "Demander conseil à l'expert",
+  "resultNewPhoto": "Nouvelle photo",
+  "settingsTitle": "Réglages",
+  "chatSuggest1": "Neuf ou occasion : que choisir ?",
+  "chatSuggest2": "Combien de jours dure la réparation ?",
+  "chatSuggest3": "Comment éviter les mauvaises surprises au garage ?",
+  "chatTyping": "L'expert écrit…"
 }

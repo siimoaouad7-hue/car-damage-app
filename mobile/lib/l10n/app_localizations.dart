@@ -687,6 +687,132 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Masquer le mot de passe'**
   String get actionHidePassword;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salam !'**
+  String get homeGreeting;
+
+  /// No description provided for @homeGreetingSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'مرحبا بك'**
+  String get homeGreetingSub;
+
+  /// No description provided for @homeHeroBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'En 30 secondes'**
+  String get homeHeroBadge;
+
+  /// No description provided for @homeHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combien coûte ma réparation ?'**
+  String get homeHeroTitle;
+
+  /// No description provided for @homeGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Galerie'**
+  String get homeGallery;
+
+  /// No description provided for @homeQuickAdvisor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseiller'**
+  String get homeQuickAdvisor;
+
+  /// No description provided for @homeQuickSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get homeQuickSettings;
+
+  /// No description provided for @homeLastEstimation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière expertise · {date}'**
+  String homeLastEstimation(String date);
+
+  /// No description provided for @scanPhrase1.
+  ///
+  /// In fr, this message translates to:
+  /// **'On regarde votre voiture…'**
+  String get scanPhrase1;
+
+  /// No description provided for @scanPhrase2.
+  ///
+  /// In fr, this message translates to:
+  /// **'On repère chaque pièce…'**
+  String get scanPhrase2;
+
+  /// No description provided for @scanPhrase3.
+  ///
+  /// In fr, this message translates to:
+  /// **'On calcule le prix au Maroc…'**
+  String get scanPhrase3;
+
+  /// No description provided for @scanSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'جارٍ التحليل…'**
+  String get scanSubtitle;
+
+  /// No description provided for @resultTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre estimation'**
+  String get resultTitle;
+
+  /// No description provided for @resultTotalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total estimé'**
+  String get resultTotalLabel;
+
+  /// No description provided for @resultAskExpert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander conseil à l\'expert'**
+  String get resultAskExpert;
+
+  /// No description provided for @resultNewPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle photo'**
+  String get resultNewPhoto;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get settingsTitle;
+
+  /// No description provided for @chatSuggest1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neuf ou occasion : que choisir ?'**
+  String get chatSuggest1;
+
+  /// No description provided for @chatSuggest2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combien de jours dure la réparation ?'**
+  String get chatSuggest2;
+
+  /// No description provided for @chatSuggest3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment éviter les mauvaises surprises au garage ?'**
+  String get chatSuggest3;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'expert écrit…'**
+  String get chatTyping;
 }
 
 class _AppLocalizationsDelegate

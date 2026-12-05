@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_colors.dart';
+import '../../../../core/design_system/app_interior_colors.dart';
+import '../../../../core/design_system/app_interior_text.dart';
 import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
+import '../../../../core/design_system/widgets/interior/interior.dart';
 
-/// Barre de saisie en pilule + bouton d'envoi rond.
+/// Barre de saisie en pilule blanche + bouton d'envoi rond safran.
 class ChatInputBar extends StatefulWidget {
   const ChatInputBar({super.key, required this.onSend});
   final ValueChanged<String> onSend;
@@ -32,18 +33,18 @@ class _ChatInputBarState extends State<ChatInputBar> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final c = AppColorScheme.of(context);
+    final m = AppInteriorColors.of(context);
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.lg),
+          AppInteriorLayout.pagePadding, AppSpacing.sm, AppInteriorLayout.pagePadding, AppSpacing.md),
       child: Row(
         children: [
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: c.panel,
+                color: m.surface,
                 borderRadius: BorderRadius.circular(AppRadius.pill),
-                border: Border.all(color: c.line),
+                boxShadow: [BoxShadow(color: m.shadow, blurRadius: AppInteriorLayout.shadowBlur)],
               ),
               child: TextField(
                 controller: _ctrl,
@@ -51,10 +52,10 @@ class _ChatInputBarState extends State<ChatInputBar> {
                 maxLines: 4,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _submit(),
-                style: AppTextStyles.formInput(context),
+                style: AppInteriorText.body(context),
                 decoration: InputDecoration(
                   hintText: l.chatHint,
-                  hintStyle: AppTextStyles.caption(context),
+                  hintStyle: AppInteriorText.caption(context).copyWith(fontSize: 15),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.xl, vertical: AppSpacing.md),
@@ -63,18 +64,15 @@ class _ChatInputBarState extends State<ChatInputBar> {
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
-          Semantics(
-            button: true,
-            label: l.chatSend,
-            child: GestureDetector(
-              onTap: _submit,
-              child: Container(
-                width: AppSpacing.buttonHeight - AppSpacing.sm,
-                height: AppSpacing.buttonHeight - AppSpacing.sm,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: c.btnBg),
-                // send_rounded a matchTextDirection : il se retourne seul en arabe.
-                child: Icon(Icons.send_rounded, color: c.btnFg, size: AppIconSize.md),
-              ),
+          Pressable(
+            onTap: _submit,
+            semanticLabel: l.chatSend,
+            child: Container(
+              width: AppInteriorLayout.iconButton,
+              height: AppInteriorLayout.iconButton,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: m.saffron),
+              // send_rounded a matchTextDirection : il se retourne seul en arabe.
+              child: Icon(Icons.send_rounded, color: m.onSaffron, size: AppIconSize.md),
             ),
           ),
         ],

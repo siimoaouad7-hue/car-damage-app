@@ -1,33 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_colors.dart';
+import '../../../../core/design_system/app_interior_colors.dart';
+import '../../../../core/design_system/app_interior_text.dart';
 import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
-import '../../../estimation/presentation/widgets/damage_line_tile.dart';
-import '../../../estimation/presentation/widgets/price_summary.dart';
+import '../../../../core/design_system/widgets/interior/interior.dart';
 import '../../../estimation/domain/entities/estimation.dart';
+import '../../../estimation/presentation/widgets/estimation_summary.dart';
 
-/// Détail d'une estimation dans une feuille du bas.
+/// Détail d'une estimation passée, dans une feuille du bas : même total
+/// animé (neuf / occasion) et mêmes cartes de pièces que le résultat.
 Future<void> showHistoryDetail(BuildContext context, Estimation e) {
-  final c = AppColorScheme.of(context);
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: c.bg,
+    backgroundColor: AppInteriorColors.of(context).canvas,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppInteriorLayout.heroRadius)),
     ),
-    builder: (ctx) => SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        padding: const EdgeInsets.all(AppSpacing.xxl),
-        children: [
-          Text(AppLocalizations.of(ctx)!.historyDetail, style: AppTextStyles.sectionTitle(ctx)),
-          const SizedBox(height: AppSpacing.lg),
-          PriceSummary(totalNew: e.totalNew, totalUsed: e.totalUsed),
-          const SizedBox(height: AppSpacing.md),
-          for (final line in e.lines) DamageLineTile(line: line),
-        ],
+    builder: (ctx) => InteriorTheme(
+      child: DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.85,
+        maxChildSize: 0.95,
+        builder: (ctx, scroll) => ListView(
+          controller: scroll,
+          padding: const EdgeInsets.all(AppInteriorLayout.pagePadding),
+          children: [
+            Text(AppLocalizations.of(ctx)!.historyDetail, style: AppInteriorText.headline(ctx)),
+            const SizedBox(height: AppInteriorLayout.gap),
+            EstimationSummary(estimation: e),
+            const SizedBox(height: AppSpacing.xxl),
+          ],
+        ),
       ),
     ),
   );

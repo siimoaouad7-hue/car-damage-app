@@ -323,4 +323,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get homeGreeting => 'Salam !';
+
+  @override
+  String get homeGreetingSub => 'مرحبا بك';
+
+  @override
+  String get homeHeroBadge => 'En 30 secondes';
+
+  @override
+  String get homeHeroTitle => 'Combien coûte ma réparation ?';
+
+  @override
+  String get homeGallery => 'Galerie';
+
+  @override
+  String get homeQuickAdvisor => 'Conseiller';
+
+  @override
+  String get homeQuickSettings => 'Réglages';
+
+  @override
+  String homeLastEstimation(String date) {
+    return 'Dernière expertise · $date';
+  }
+
+  @override
+  String get scanPhrase1 => 'On regarde votre voiture…';
+
+  @override
+  String get scanPhrase2 => 'On repère chaque pièce…';
+
+  @override
+  String get scanPhrase3 => 'On calcule le prix au Maroc…';
+
+  @override
+  String get scanSubtitle => 'جارٍ التحليل…';
+
+  @override
+  String get resultTitle => 'Votre estimation';
+
+  @override
+  String get resultTotalLabel => 'Total estimé';
+
+  @override
+  String get resultAskExpert => 'Demander conseil à l\'expert';
+
+  @override
+  String get resultNewPhoto => 'Nouvelle photo';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get chatSuggest1 => 'Neuf ou occasion : que choisir ?';
+
+  @override
+  String get chatSuggest2 => 'Combien de jours dure la réparation ?';
+
+  @override
+  String get chatSuggest3 =>
+      'Comment éviter les mauvaises surprises au garage ?';
+
+  @override
+  String get chatTyping => 'L\'expert écrit…';
 }

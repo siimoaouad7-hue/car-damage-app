@@ -1,14 +1,17 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
+import '../../../../core/design_system/app_interior_colors.dart';
+import '../../../../core/design_system/app_interior_text.dart';
 import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
-import '../../../../core/design_system/widgets/widgets.dart';
+import '../../../../core/design_system/widgets/interior/interior.dart';
+import '../../../home/presentation/cubit/home_tab_cubit.dart';
 import '../../domain/entities/estimation.dart';
-import 'damage_line_tile.dart';
-import 'price_summary.dart';
+import 'estimation_summary.dart';
 
-/// Résultat : photo, totaux neuf / occasion, détail des pièces.
+/// Résultat : retour, photo, total animé (neuf / occasion), pièces,
+/// puis « Demander conseil à l'expert » (ouvre le chat).
 class EstimationResultView extends StatelessWidget {
   const EstimationResultView({
     super.key,
@@ -24,41 +27,59 @@ class EstimationResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xxl, AppSpacing.sm, AppSpacing.xxl, AppSpacing.xxxl),
-      children: [
-        if (preview != null) ...[
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.xxl),
+    final m = AppInteriorColors.of(context);
+    return InteriorScaffold(
+      title: l.resultTitle,
+      leading: InteriorIconButton.back(onTap: onRestart, semanticLabel: l.actionBack),
+      body: ListView(
+        padding: const EdgeInsetsDirectional.fromSTEB(AppInteriorLayout.pagePadding, AppSpacing.xs,
+            AppInteriorLayout.pagePadding, AppSpacing.xxxl),
+        children: [
+          if (preview != null) ...[
+            RiseIn(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppInteriorLayout.cardRadius),
+                child: SizedBox(
+                  height: AppLayout.previewHeight - AppSpacing.h40,
+                  child: Image.memory(preview!, fit: BoxFit.cover),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppInteriorLayout.gap),
+          ],
+          EstimationSummary(estimation: estimation),
+          const SizedBox(height: AppInteriorLayout.gap * 1.5),
+          Pressable(
+            onTap: () => context.read<HomeTabCubit>().select(HomeTab.chat),
+            semanticLabel: l.resultAskExpert,
+            child: Container(
+              height: AppInteriorLayout.ctaHeight,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: m.saffron, borderRadius: BorderRadius.circular(AppRadius.pill)),
+              child: ExcludeSemantics(
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.forum_outlined, color: m.onSaffron, size: AppIconSize.md),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(l.resultAskExpert, style: AppInteriorText.button(context).copyWith(color: m.onSaffron)),
+                ]),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Pressable(
+            onTap: onRestart,
+            semanticLabel: l.resultNewPhoto,
             child: SizedBox(
-              height: AppLayout.previewHeight,
-              child: Image.memory(preview!, fit: BoxFit.cover),
+              height: AppSpacing.textButtonHeight,
+              child: Center(
+                child: ExcludeSemantics(
+                  child: Text(l.resultNewPhoto, style: AppInteriorText.button(context).copyWith(color: m.hero)),
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
         ],
-        PriceSummary(totalNew: estimation.totalNew, totalUsed: estimation.totalUsed),
-        const SizedBox(height: AppSpacing.xxl),
-        Text(l.estimationDamages, style: AppTextStyles.sectionTitle(context)),
-        const SizedBox(height: AppSpacing.md),
-        if (estimation.lines.isEmpty)
-          AppCard(child: Text(l.estimationNoDamage, style: AppTextStyles.body(context)))
-        else
-          AppCard(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Column(
-              children: [
-                for (final (i, line) in estimation.lines.indexed) ...[
-                  if (i > 0) const Divider(height: 1),
-                  DamageLineTile(line: line),
-                ],
-              ],
-            ),
-          ),
-        const SizedBox(height: AppSpacing.xxl),
-        AppPrimaryButton(label: l.estimationRestart, onTap: onRestart),
-      ],
+      ),
     );
   }
 }
