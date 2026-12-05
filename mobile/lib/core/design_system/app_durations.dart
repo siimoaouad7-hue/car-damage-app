@@ -29,3 +29,23 @@ class AppDurations {
   static const menuIn  = Duration(milliseconds: 250);
   static const bgLoop  = Duration(seconds: 14);
 }
+
+/// Animations de l'intérieur (style Majorelle) : douces, jamais en boucle
+/// rapide. Toutes coupées si l'utilisateur demande moins d'animations.
+class AppInteriorDurations {
+  AppInteriorDurations._();
+
+  static const pop     = Duration(milliseconds: 650);  // apparition avec léger rebond
+  static const rise    = Duration(milliseconds: 520);  // fondu montant
+  static const stagger = Duration(milliseconds: 80);   // décalage entre éléments
+  static const fade    = Duration(milliseconds: 300);  // changement d'écran
+  static const press   = Duration(milliseconds: 140);  // appui sur une carte
+  static const toggle  = Duration(milliseconds: 280);  // neuf / occasion, onglets
+  static const countUp = Duration(milliseconds: 900);  // compteur du total
+  static const bob     = Duration(seconds: 3);         // voiture qui flotte
+  static const drift   = Duration(seconds: 9);         // motif zellige qui glisse
+  static const scanSpin = Duration(seconds: 14);       // étoile de l'analyse
+  static const scanArc  = Duration(milliseconds: 1600); // arc de l'anneau d'analyse
+  static const phrase  = Duration(milliseconds: 1900); // phrases de l'analyse
+  static const dots    = Duration(milliseconds: 1100); // « en train d'écrire »
+}

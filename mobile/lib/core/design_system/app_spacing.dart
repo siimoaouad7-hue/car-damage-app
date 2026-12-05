@@ -106,3 +106,39 @@ class AppAuthLayout {
 abstract final class AppHeroTags {
   static const showroom = 'showroom-plateau';
 }
+
+/// Mise en page de l'intérieur (maquette Majorelle 390 × 844).
+class AppInteriorLayout {
+  AppInteriorLayout._();
+
+  static const double pagePadding   = 20;
+  static const double pageTop       = 18;
+  static const double gap           = 16;   // entre deux blocs
+  static const double gapSm         = 10;   // entre deux cartes d'une liste
+  static const double heroHeight    = 272;
+  static const double heroRadius    = 32;
+  static const double cardRadius    = 24;
+  static const double chipRadius    = 14;
+  static const double tileHeight    = 108;
+  static const double badgeSize     = 40;
+  static const double iconButton    = 48;
+  static const double actionHeight  = 52;   // boutons de la carte principale
+  static const double ctaHeight     = 58;   // bouton safran pleine largeur
+  static const double heroCarIcon   = 96;
+  static const double heroTextWidth = 230;
+  static const double zelligeCell   = 56;
+  static const double zelligeOpacity = 0.22;
+  static const double navHeight     = 64;
+  static const double navPadding    = 6;
+  static const double ringSize      = 236;
+  static const double ringStroke    = 12;
+  static const double ringPhoto     = 168;
+  static const double shadowBlur    = 18;
+  static const double shadowY       = 6;
+  static const double riseOffset    = 18;
+  static const double bobOffset     = 6;
+  static const double popFrom       = 0.85;
+  static const double pressScale    = 0.97;
+  static const double bubbleMaxRatio = 0.8;
+  static const double dotSize       = 7;
+}
