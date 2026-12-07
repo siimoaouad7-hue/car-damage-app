@@ -142,3 +142,7 @@ document.
 - **Mot de passe** : longueur minimale seulement (plus de règle lettre +
   chiffre), mais refuser les mots de passe trop courants (123456789, azerty123…).
 - Dépôt GitHub **privé** ; jamais de modèle IA ni de secrets dans git.
+- **Colonne téléphone en base** : pas maintenant. Elle sera ajoutée avec
+  Firebase (Phase 2), qui fournira le numéro déjà vérifié par SMS.
+- **Sauvegarde du modèle** : `best.pt` est dans la release privée
+  `modele-parts-v2` du dépôt (sha256 `55eebcf9…44df32`).

@@ -57,10 +57,12 @@ d'API). Ce fichier ne doit jamais être envoyé sur GitHub. Sans clé Claude ni 
 Cloudinary, le serveur utilise un assistant de démonstration et un stockage local.
 
 ### 3. Modèle IA
-Le fichier du modèle n'est pas dans le dépôt (trop lourd). Placez-le ici :
+Le fichier du modèle n'est pas dans le dépôt (trop lourd). Il est dans la
+release privée `modele-parts-v2` ; pour le récupérer (GitHub CLI connecté) :
+```powershell
+gh release download modele-parts-v2 -p best.pt -D ml/models/parts/run_v2/weights
 ```
-ml/models/parts/run_v2/weights/best.pt
-```
+Il doit se trouver ici : `ml/models/parts/run_v2/weights/best.pt`.
 Sans ce fichier, le serveur démarre avec un détecteur de démonstration.
 Pour entraîner votre propre modèle : voir [ml/README.md](ml/README.md).
 
