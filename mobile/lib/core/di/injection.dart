@@ -18,6 +18,7 @@ import '../storage/token_storage.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/get_current_user.dart';
 import '../../features/auth/domain/usecases/login_user.dart';
 import '../../features/auth/domain/usecases/logout_user.dart';
 import '../../features/auth/domain/usecases/register_user.dart';
@@ -35,6 +36,10 @@ import '../../features/estimation/domain/repositories/estimation_repository.dart
 import '../../features/estimation/domain/usecases/analyze_damage.dart';
 import '../../features/estimation/domain/usecases/get_my_estimations.dart';
 import '../../features/estimation/presentation/bloc/estimation_bloc.dart';
+import '../../features/garages/data/repositories/sample_garage_repository.dart';
+import '../../features/garages/domain/repositories/garage_repository.dart';
+import '../../features/garages/domain/usecases/get_nearby_garages.dart';
+import '../../features/garages/presentation/cubit/garages_cubit.dart';
 import '../../features/history/presentation/cubit/history_cubit.dart';
 import '../../features/home/presentation/cubit/home_tab_cubit.dart';
 import '../../features/settings/data/repositories/settings_repository_impl.dart';
@@ -83,12 +88,14 @@ Future<void> setupInjection() async {
     ..registerLazySingleton(() => LoginUser(getIt<AuthRepository>()))
     ..registerLazySingleton(() => RegisterUser(getIt<AuthRepository>()))
     ..registerLazySingleton(() => LogoutUser(getIt<AuthRepository>()))
+    ..registerLazySingleton(() => GetCurrentUser(getIt<AuthRepository>()))
     ..registerLazySingleton<PasswordStrengthEvaluator>(() => const PasswordStrengthEvaluator())
     ..registerFactory<RegisterFormCubit>(() => RegisterFormCubit(getIt<PasswordStrengthEvaluator>()))
     ..registerFactory<AuthBloc>(() => AuthBloc(
           loginUser: getIt<LoginUser>(),
           registerUser: getIt<RegisterUser>(),
           logoutUser: getIt<LogoutUser>(),
+          getCurrentUser: getIt<GetCurrentUser>(),
         ));
 
   // ── Estimation + historique ───────────────────────────────────────────────
@@ -103,6 +110,12 @@ Future<void> setupInjection() async {
         () => EstimationBloc(analyzeDamage: getIt<AnalyzeDamage>()))
     ..registerFactory<HistoryCubit>(() => HistoryCubit(getIt<GetMyEstimations>()))
     ..registerFactory<HomeTabCubit>(HomeTabCubit.new);
+
+  // ── Garagistes (exemples fictifs tant que le serveur n'en fournit pas) ─────
+  getIt
+    ..registerLazySingleton<GarageRepository>(() => const SampleGarageRepository())
+    ..registerLazySingleton(() => GetNearbyGarages(getIt<GarageRepository>()))
+    ..registerFactory<GaragesCubit>(() => GaragesCubit(getIt<GetNearbyGarages>()));
 
   // ── Assistant (chat) ──────────────────────────────────────────────────────
   getIt

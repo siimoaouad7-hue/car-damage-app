@@ -36,6 +36,13 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> logout() => _tokens.clear();
 
+  @override
+  Future<AuthUser?> currentUser() async {
+    final u = await _tokens.readUser();
+    // L'e-mail n'est pas gardé sur le téléphone : seul le nom sert à l'accueil.
+    return u == null ? null : AuthUser(id: u.id, fullName: u.fullName, email: '');
+  }
+
   Future<AuthUser> _persist(AuthSessionModel session) async {
     await _tokens.saveSession(
       token: session.accessToken,

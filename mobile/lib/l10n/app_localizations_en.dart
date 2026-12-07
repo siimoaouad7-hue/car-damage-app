@@ -82,15 +82,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Invalid Moroccan number (e.g. 06 12 34 56 78)';
 
   @override
-  String get navEstimation => 'Estimation';
-
-  @override
-  String get navChat => 'AI Expert';
-
-  @override
-  String get navHistory => 'History';
-
-  @override
   String get appTitle => 'MaScan';
 
   @override
@@ -183,9 +174,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get severitySevere => 'Severe';
-
-  @override
-  String get historyTitle => 'History';
 
   @override
   String get historySubtitle => 'Your past estimates';
@@ -288,30 +276,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionHidePassword => 'Hide password';
 
   @override
-  String get homeGreeting => 'Salam!';
-
-  @override
-  String get homeGreetingSub => 'مرحبا بك';
-
-  @override
-  String get homeHeroBadge => 'In 30 seconds';
-
-  @override
-  String get homeHeroTitle => 'How much will my repair cost?';
-
-  @override
   String get homeGallery => 'Gallery';
 
   @override
-  String get homeQuickAdvisor => 'Advisor';
-
-  @override
   String get homeQuickSettings => 'Settings';
-
-  @override
-  String homeLastEstimation(String date) {
-    return 'Last estimate · $date';
-  }
 
   @override
   String get scanPhrase1 => 'Looking at your car…';
@@ -444,4 +412,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifyResendSoon => 'Resending the link is coming soon.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navScans => 'My scans';
+
+  @override
+  String get navGarages => 'Garages';
+
+  @override
+  String get navAssistant => 'Assistant';
+
+  @override
+  String homeHello(String name) {
+    return 'Hello $name';
+  }
+
+  @override
+  String get homeHelloAnon => 'Hello';
+
+  @override
+  String get homeQuestion => 'What happened?';
+
+  @override
+  String get homeScanTitle => 'Snap the damage, AI estimates the repair.';
+
+  @override
+  String get homeScan => 'Scan';
+
+  @override
+  String get homeNearbyGarages => 'Open garages near you';
+
+  @override
+  String get garageOpen => 'Open';
+
+  @override
+  String get garageClosed => 'Closed';
+
+  @override
+  String garageDistance(String km) {
+    return '$km km';
+  }
 }

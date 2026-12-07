@@ -15,4 +15,7 @@ abstract interface class AuthRepository {
   });
 
   Future<void> logout();
+
+  /// Utilisateur de la session enregistrée (null si déconnecté).
+  Future<AuthUser?> currentUser();
 }

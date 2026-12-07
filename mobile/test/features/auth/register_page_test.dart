@@ -1,6 +1,7 @@
 import 'package:car_damage_app/core/design_system/ms_theme.dart';
 import 'package:car_damage_app/core/di/injection.dart';
 import 'package:car_damage_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:car_damage_app/features/auth/domain/usecases/get_current_user.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/login_user.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/logout_user.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/register_user.dart';
@@ -27,7 +28,7 @@ void main() {
     addTearDown(getIt.reset);
     final r = _Repo();
     await t.pumpWidget(BlocProvider(
-      create: (_) => AuthBloc(loginUser: LoginUser(r), registerUser: RegisterUser(r), logoutUser: LogoutUser(r)),
+      create: (_) => AuthBloc(loginUser: LoginUser(r), registerUser: RegisterUser(r), logoutUser: LogoutUser(r), getCurrentUser: GetCurrentUser(r)),
       child: MaterialApp(
         theme: MsTheme.light,
         locale: const Locale('fr'),

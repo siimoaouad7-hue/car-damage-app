@@ -82,15 +82,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorPhoneInvalid => 'رقم مغربي غير صالح (مثال: 06 12 34 56 78)';
 
   @override
-  String get navEstimation => 'التقدير';
-
-  @override
-  String get navChat => 'خبير الذكاء الاصطناعي';
-
-  @override
-  String get navHistory => 'السجل';
-
-  @override
   String get appTitle => 'MaScan';
 
   @override
@@ -183,9 +174,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get severitySevere => 'كبير';
-
-  @override
-  String get historyTitle => 'السجل';
 
   @override
   String get historySubtitle => 'تقديراتك السابقة';
@@ -291,30 +279,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionHidePassword => 'إخفاء كلمة المرور';
 
   @override
-  String get homeGreeting => 'السلام عليكم';
-
-  @override
-  String get homeGreetingSub => 'Bienvenue';
-
-  @override
-  String get homeHeroBadge => 'في 30 ثانية';
-
-  @override
-  String get homeHeroTitle => 'كم سيكلف إصلاح سيارتي؟';
-
-  @override
   String get homeGallery => 'المعرض';
 
   @override
-  String get homeQuickAdvisor => 'المستشار';
-
-  @override
   String get homeQuickSettings => 'الإعدادات';
-
-  @override
-  String homeLastEstimation(String date) {
-    return 'آخر تقدير · $date';
-  }
 
   @override
   String get scanPhrase1 => 'نفحص سيارتك…';
@@ -445,4 +413,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get verifyResendSoon => 'إعادة إرسال الرابط ستتوفر قريبًا.';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navScans => 'فحوصاتي';
+
+  @override
+  String get navGarages => 'الميكانيكيون';
+
+  @override
+  String get navAssistant => 'المساعد';
+
+  @override
+  String homeHello(String name) {
+    return 'مرحبا $name';
+  }
+
+  @override
+  String get homeHelloAnon => 'مرحبا';
+
+  @override
+  String get homeQuestion => 'ماذا حدث؟';
+
+  @override
+  String get homeScanTitle => 'صوّر الضرر، والذكاء الاصطناعي يقدّر الإصلاح.';
+
+  @override
+  String get homeScan => 'مسح';
+
+  @override
+  String get homeNearbyGarages => 'ميكانيكيون مفتوحون بالقرب منك';
+
+  @override
+  String get garageOpen => 'مفتوح';
+
+  @override
+  String get garageClosed => 'مغلق';
+
+  @override
+  String garageDistance(String km) {
+    return '$km كم';
+  }
 }

@@ -26,5 +26,14 @@ class SecureTokenStorage implements TokenStorage {
   Future<String?> readToken() => _storage.read(key: _kToken);
 
   @override
+  Future<({String id, String fullName})?> readUser() async {
+    if (await readToken() == null) return null;
+    return (
+      id: await _storage.read(key: _kUserId) ?? '',
+      fullName: await _storage.read(key: _kUserName) ?? '',
+    );
+  }
+
+  @override
   Future<void> clear() => _storage.deleteAll();
 }

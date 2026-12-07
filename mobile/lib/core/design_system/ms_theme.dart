@@ -33,6 +33,7 @@ abstract final class MsSize {
   static const logoBox = 26.0;
   static const iconTile = 88.0; // carré noir à icône (vérification e-mail)
   static const iconLarge = 36.0;
+  static const scanCardHeight = 236.0; // carte noire « Scanner / Galerie » de l'accueil
 
   static const scanLineHeight = 2.0;
   static const scanGlow = 14.0;

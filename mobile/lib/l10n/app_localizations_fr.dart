@@ -82,15 +82,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Numéro marocain invalide (ex. 06 12 34 56 78)';
 
   @override
-  String get navEstimation => 'Estimation';
-
-  @override
-  String get navChat => 'Expert IA';
-
-  @override
-  String get navHistory => 'Historique';
-
-  @override
   String get appTitle => 'MaScan';
 
   @override
@@ -183,9 +174,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get severitySevere => 'Important';
-
-  @override
-  String get historyTitle => 'Historique';
 
   @override
   String get historySubtitle => 'Vos estimations précédentes';
@@ -292,30 +280,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionHidePassword => 'Masquer le mot de passe';
 
   @override
-  String get homeGreeting => 'Salam !';
-
-  @override
-  String get homeGreetingSub => 'مرحبا بك';
-
-  @override
-  String get homeHeroBadge => 'En 30 secondes';
-
-  @override
-  String get homeHeroTitle => 'Combien coûte ma réparation ?';
-
-  @override
   String get homeGallery => 'Galerie';
 
   @override
-  String get homeQuickAdvisor => 'Conseiller';
-
-  @override
   String get homeQuickSettings => 'Réglages';
-
-  @override
-  String homeLastEstimation(String date) {
-    return 'Dernière expertise · $date';
-  }
 
   @override
   String get scanPhrase1 => 'On regarde votre voiture…';
@@ -450,4 +418,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get verifyResendSoon => 'Le renvoi du lien arrive bientôt.';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navScans => 'Mes scans';
+
+  @override
+  String get navGarages => 'Garagistes';
+
+  @override
+  String get navAssistant => 'Assistant';
+
+  @override
+  String homeHello(String name) {
+    return 'Bonjour $name';
+  }
+
+  @override
+  String get homeHelloAnon => 'Bonjour';
+
+  @override
+  String get homeQuestion => 'Que s\'est-il passé ?';
+
+  @override
+  String get homeScanTitle =>
+      'Photographiez le dégât, l\'IA estime la réparation.';
+
+  @override
+  String get homeScan => 'Scanner';
+
+  @override
+  String get homeNearbyGarages => 'Garagistes ouverts près de vous';
+
+  @override
+  String get garageOpen => 'Ouvert';
+
+  @override
+  String get garageClosed => 'Fermé';
+
+  @override
+  String garageDistance(String km) {
+    return '$km km';
+  }
 }

@@ -6,6 +6,7 @@ import 'package:car_damage_app/l10n/app_localizations.dart';
 import 'core/design_system/ms_theme.dart';
 import 'core/di/injection.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/auth/presentation/bloc/auth_event.dart';
 import 'features/settings/presentation/cubit/settings_cubit.dart';
 import 'features/settings/presentation/cubit/settings_state.dart';
 
@@ -24,7 +25,7 @@ class CarDamageApp extends StatelessWidget {
       providers: [
         BlocProvider<SettingsCubit>(create: (_) => getIt<SettingsCubit>()..load()),
         // Un seul AuthBloc pour toute l'app.
-        BlocProvider<AuthBloc>(create: (_) => getIt<AuthBloc>()),
+        BlocProvider<AuthBloc>(create: (_) => getIt<AuthBloc>()..add(AuthStarted())),
       ],
       child: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (_, settings) => MaterialApp.router(

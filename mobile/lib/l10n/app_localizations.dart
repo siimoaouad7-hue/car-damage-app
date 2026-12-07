@@ -244,24 +244,6 @@ abstract class AppLocalizations {
   /// **'Numéro marocain invalide (ex. 06 12 34 56 78)'**
   String get errorPhoneInvalid;
 
-  /// No description provided for @navEstimation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Estimation'**
-  String get navEstimation;
-
-  /// No description provided for @navChat.
-  ///
-  /// In fr, this message translates to:
-  /// **'Expert IA'**
-  String get navChat;
-
-  /// No description provided for @navHistory.
-  ///
-  /// In fr, this message translates to:
-  /// **'Historique'**
-  String get navHistory;
-
   /// No description provided for @appTitle.
   ///
   /// In fr, this message translates to:
@@ -442,12 +424,6 @@ abstract class AppLocalizations {
   /// **'Important'**
   String get severitySevere;
 
-  /// No description provided for @historyTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Historique'**
-  String get historyTitle;
-
   /// No description provided for @historySubtitle.
   ///
   /// In fr, this message translates to:
@@ -622,53 +598,17 @@ abstract class AppLocalizations {
   /// **'Masquer le mot de passe'**
   String get actionHidePassword;
 
-  /// No description provided for @homeGreeting.
-  ///
-  /// In fr, this message translates to:
-  /// **'Salam !'**
-  String get homeGreeting;
-
-  /// No description provided for @homeGreetingSub.
-  ///
-  /// In fr, this message translates to:
-  /// **'مرحبا بك'**
-  String get homeGreetingSub;
-
-  /// No description provided for @homeHeroBadge.
-  ///
-  /// In fr, this message translates to:
-  /// **'En 30 secondes'**
-  String get homeHeroBadge;
-
-  /// No description provided for @homeHeroTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Combien coûte ma réparation ?'**
-  String get homeHeroTitle;
-
   /// No description provided for @homeGallery.
   ///
   /// In fr, this message translates to:
   /// **'Galerie'**
   String get homeGallery;
 
-  /// No description provided for @homeQuickAdvisor.
-  ///
-  /// In fr, this message translates to:
-  /// **'Conseiller'**
-  String get homeQuickAdvisor;
-
   /// No description provided for @homeQuickSettings.
   ///
   /// In fr, this message translates to:
   /// **'Réglages'**
   String get homeQuickSettings;
-
-  /// No description provided for @homeLastEstimation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dernière expertise · {date}'**
-  String homeLastEstimation(String date);
 
   /// No description provided for @scanPhrase1.
   ///
@@ -915,6 +855,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le renvoi du lien arrive bientôt.'**
   String get verifyResendSoon;
+
+  /// No description provided for @navHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get navHome;
+
+  /// No description provided for @navScans.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes scans'**
+  String get navScans;
+
+  /// No description provided for @navGarages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garagistes'**
+  String get navGarages;
+
+  /// No description provided for @navAssistant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assistant'**
+  String get navAssistant;
+
+  /// No description provided for @homeHello.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour {name}'**
+  String homeHello(String name);
+
+  /// No description provided for @homeHelloAnon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour'**
+  String get homeHelloAnon;
+
+  /// No description provided for @homeQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que s\'est-il passé ?'**
+  String get homeQuestion;
+
+  /// No description provided for @homeScanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographiez le dégât, l\'IA estime la réparation.'**
+  String get homeScanTitle;
+
+  /// No description provided for @homeScan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner'**
+  String get homeScan;
+
+  /// No description provided for @homeNearbyGarages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garagistes ouverts près de vous'**
+  String get homeNearbyGarages;
+
+  /// No description provided for @garageOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvert'**
+  String get garageOpen;
+
+  /// No description provided for @garageClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermé'**
+  String get garageClosed;
+
+  /// No description provided for @garageDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'{km} km'**
+  String garageDistance(String km);
 }
 
 class _AppLocalizationsDelegate

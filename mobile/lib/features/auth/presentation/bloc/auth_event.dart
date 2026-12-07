@@ -27,3 +27,6 @@ class RegisterRequested extends AuthEvent {
 }
 
 class LogoutRequested extends AuthEvent {}
+
+/// Démarrage de l'app : reprend la session enregistrée, s'il y en a une.
+class AuthStarted extends AuthEvent {}

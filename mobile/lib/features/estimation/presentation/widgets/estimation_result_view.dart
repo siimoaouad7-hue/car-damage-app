@@ -50,7 +50,7 @@ class EstimationResultView extends StatelessWidget {
           EstimationSummary(estimation: estimation),
           const SizedBox(height: AppInteriorLayout.gap * 1.5),
           Pressable(
-            onTap: () => context.read<HomeTabCubit>().select(HomeTab.chat),
+            onTap: () => context.read<HomeTabCubit>().select(HomeTab.assistant),
             semanticLabel: l.resultAskExpert,
             child: Container(
               height: AppInteriorLayout.ctaHeight,

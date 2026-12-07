@@ -11,5 +11,8 @@ abstract interface class TokenStorage {
 
   Future<String?> readToken();
 
+  /// Identité enregistrée avec le jeton (null si pas de session).
+  Future<({String id, String fullName})?> readUser();
+
   Future<void> clear();
 }

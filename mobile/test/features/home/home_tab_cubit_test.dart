@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('commence sur l\'estimation et change d\'onglet', () {
     final cubit = HomeTabCubit();
-    expect(cubit.state, HomeTab.estimation);
-    cubit.select(HomeTab.chat);
-    expect(cubit.state, HomeTab.chat);
+    expect(cubit.state, HomeTab.home);
+    cubit.select(HomeTab.assistant);
+    expect(cubit.state, HomeTab.assistant);
     cubit.close();
   });
 }

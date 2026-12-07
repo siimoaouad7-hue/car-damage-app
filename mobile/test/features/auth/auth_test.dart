@@ -3,6 +3,7 @@ import 'package:car_damage_app/core/storage/token_storage.dart';
 import 'package:car_damage_app/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:car_damage_app/features/auth/data/models/auth_session_model.dart';
 import 'package:car_damage_app/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:car_damage_app/features/auth/domain/usecases/get_current_user.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/login_user.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/logout_user.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/register_user.dart';
@@ -18,6 +19,8 @@ class _MemoryTokens implements TokenStorage {
       this.token = token;
   @override
   Future<String?> readToken() async => token;
+  @override
+  Future<({String id, String fullName})?> readUser() async => token == null ? null : (id: 'u1', fullName: 'Test');
   @override
   Future<void> clear() async => token = null;
 }
@@ -55,6 +58,7 @@ void main() {
       loginUser: LoginUser(repo),
       registerUser: RegisterUser(repo),
       logoutUser: LogoutUser(repo),
+      getCurrentUser: GetCurrentUser(repo),
     );
   });
 
@@ -96,5 +100,12 @@ void main() {
     bloc.add(LogoutRequested());
     await expectLater(bloc.stream, emits(isA<AuthInitial>()));
     expect(tokens.token, isNull);
+  });
+
+  test('démarrage avec une session enregistrée : AuthSuccess avec le nom', () async {
+    tokens.token = 'tok';
+    bloc.add(AuthStarted());
+    await expectLater(
+        bloc.stream, emits(isA<AuthSuccess>().having((s) => s.user.fullName, 'nom', 'Test')));
   });
 }

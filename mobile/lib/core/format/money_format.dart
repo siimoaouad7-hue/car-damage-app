@@ -23,3 +23,12 @@ String formatShortDate(BuildContext context, DateTime date) {
   final locale = Localizations.localeOf(context).languageCode;
   return (DateFormat.yMMMd(locale)..useNativeDigits = false).format(date);
 }
+
+/// Distance localisée à une décimale (1.2 → « 1,2 » en français).
+String formatKm(BuildContext context, double km) {
+  final locale = Localizations.localeOf(context).languageCode;
+  final number = NumberFormat.decimalPattern(locale)
+    ..minimumFractionDigits = 1
+    ..maximumFractionDigits = 1;
+  return AppLocalizations.of(context)!.garageDistance(number.format(km));
+}

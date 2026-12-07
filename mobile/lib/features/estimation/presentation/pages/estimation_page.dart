@@ -8,11 +8,11 @@ import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/media/photo_picker.dart';
 import '../../../history/presentation/cubit/history_cubit.dart';
+import '../../../home/presentation/widgets/home_dashboard.dart';
 import '../bloc/estimation_bloc.dart';
 import '../bloc/estimation_event.dart';
 import '../bloc/estimation_state.dart';
 import '../widgets/estimation_failure_text.dart';
-import '../widgets/estimation_home_view.dart';
 import '../widgets/estimation_result_view.dart';
 import '../widgets/scan_view.dart';
 
@@ -82,7 +82,7 @@ class _EstimationViewState extends State<_EstimationView> {
                   onAction: _reset,
                 ),
               ),
-            EstimationInitial() => EstimationHomeView(
+            EstimationInitial() => HomeDashboard(
                 onCamera: () => _pick(PhotoSource.camera),
                 onGallery: () => _pick(PhotoSource.gallery),
               ),

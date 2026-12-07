@@ -24,9 +24,6 @@
   "errorPasswordMin": "8 caractères minimum",
   "errorRequired": "Requis",
   "errorPhoneInvalid": "Numéro marocain invalide (ex. 06 12 34 56 78)",
-  "navEstimation": "Estimation",
-  "navChat": "Expert IA",
-  "navHistory": "Historique",
   "appTitle": "MaScan",
   "actionBack": "Retour",
   "actionRetry": "Réessayer",
@@ -64,7 +61,6 @@
   "severityLight": "Léger",
   "severityModerate": "Modéré",
   "severitySevere": "Important",
-  "historyTitle": "Historique",
   "historySubtitle": "Vos estimations précédentes",
   "historyEmpty": "Aucune estimation pour l'instant. Prenez une photo pour commencer.",
   "historyDetail": "Détail de l'estimation",
@@ -118,21 +114,8 @@
   },
   "actionShowPassword": "Afficher le mot de passe",
   "actionHidePassword": "Masquer le mot de passe",
-  "homeGreeting": "Salam !",
-  "homeGreetingSub": "مرحبا بك",
-  "homeHeroBadge": "En 30 secondes",
-  "homeHeroTitle": "Combien coûte ma réparation ?",
   "homeGallery": "Galerie",
-  "homeQuickAdvisor": "Conseiller",
   "homeQuickSettings": "Réglages",
-  "homeLastEstimation": "Dernière expertise · {date}",
-  "@homeLastEstimation": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "scanPhrase1": "On regarde votre voiture…",
   "scanPhrase2": "On repère chaque pièce…",
   "scanPhrase3": "On calcule le prix au Maroc…",
@@ -180,5 +163,32 @@
     }
   },
   "verifyResend": "Renvoyer le lien",
-  "verifyResendSoon": "Le renvoi du lien arrive bientôt."
+  "verifyResendSoon": "Le renvoi du lien arrive bientôt.",
+  "navHome": "Accueil",
+  "navScans": "Mes scans",
+  "navGarages": "Garagistes",
+  "navAssistant": "Assistant",
+  "homeHello": "Bonjour {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHelloAnon": "Bonjour",
+  "homeQuestion": "Que s'est-il passé ?",
+  "homeScanTitle": "Photographiez le dégât, l'IA estime la réparation.",
+  "homeScan": "Scanner",
+  "homeNearbyGarages": "Garagistes ouverts près de vous",
+  "garageOpen": "Ouvert",
+  "garageClosed": "Fermé",
+  "garageDistance": "{km} km",
+  "@garageDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  }
 }
