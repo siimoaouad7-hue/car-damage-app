@@ -487,16 +487,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guestSheetTitle => 'أنشئ حسابك المجاني';
 
   @override
-  String get analysisTitle => 'تحليل صورتك';
+  String get analysisTitle => 'جارٍ التحليل';
 
   @override
-  String get analysisStep1 => 'تم استلام الصورة';
+  String get analysisStep1 => 'تم التحقق من الصور';
 
   @override
-  String get analysisStep2 => 'تحديد القطع المتضررة';
+  String get analysisStep2 => 'تم تحديد المناطق المتضررة';
 
   @override
-  String get analysisStep3 => 'تقييم الأضرار';
+  String get analysisStep3 => 'مقارنة مع أسعار السوق';
 
   @override
   String get analysisReady => 'التقدير جاهز';

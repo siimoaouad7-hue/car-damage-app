@@ -991,25 +991,25 @@ abstract class AppLocalizations {
   /// No description provided for @analysisTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Analyse de votre photo'**
+  /// **'Analyse en cours'**
   String get analysisTitle;
 
   /// No description provided for @analysisStep1.
   ///
   /// In fr, this message translates to:
-  /// **'Photo reçue'**
+  /// **'Photos vérifiées'**
   String get analysisStep1;
 
   /// No description provided for @analysisStep2.
   ///
   /// In fr, this message translates to:
-  /// **'Repérage des pièces touchées'**
+  /// **'Zones abîmées repérées'**
   String get analysisStep2;
 
   /// No description provided for @analysisStep3.
   ///
   /// In fr, this message translates to:
-  /// **'Évaluation des dégâts'**
+  /// **'Comparaison avec les prix du marché'**
   String get analysisStep3;
 
   /// No description provided for @analysisReady.

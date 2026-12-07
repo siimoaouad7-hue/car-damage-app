@@ -494,16 +494,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guestSheetTitle => 'Créez votre compte gratuit';
 
   @override
-  String get analysisTitle => 'Analyse de votre photo';
+  String get analysisTitle => 'Analyse en cours';
 
   @override
-  String get analysisStep1 => 'Photo reçue';
+  String get analysisStep1 => 'Photos vérifiées';
 
   @override
-  String get analysisStep2 => 'Repérage des pièces touchées';
+  String get analysisStep2 => 'Zones abîmées repérées';
 
   @override
-  String get analysisStep3 => 'Évaluation des dégâts';
+  String get analysisStep3 => 'Comparaison avec les prix du marché';
 
   @override
   String get analysisReady => 'Estimation prête';

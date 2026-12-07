@@ -148,9 +148,9 @@
   "scanShutter": "Take the photo",
   "scanUnavailable": "Camera unavailable. Import a photo from the gallery.",
   "guestSheetTitle": "Create your free account",
-  "analysisTitle": "Analysing your photo",
-  "analysisStep1": "Photo received",
-  "analysisStep2": "Spotting the damaged parts",
-  "analysisStep3": "Assessing the damage",
+  "analysisTitle": "Analysis in progress",
+  "analysisStep1": "Photos checked",
+  "analysisStep2": "Damaged areas spotted",
+  "analysisStep3": "Comparing with market prices",
   "analysisReady": "Estimate ready"
 }

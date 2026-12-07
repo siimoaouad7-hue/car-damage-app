@@ -210,9 +210,9 @@
   "scanShutter": "Prendre la photo",
   "scanUnavailable": "Caméra indisponible. Importez une photo depuis la galerie.",
   "guestSheetTitle": "Créez votre compte gratuit",
-  "analysisTitle": "Analyse de votre photo",
-  "analysisStep1": "Photo reçue",
-  "analysisStep2": "Repérage des pièces touchées",
-  "analysisStep3": "Évaluation des dégâts",
+  "analysisTitle": "Analyse en cours",
+  "analysisStep1": "Photos vérifiées",
+  "analysisStep2": "Zones abîmées repérées",
+  "analysisStep3": "Comparaison avec les prix du marché",
   "analysisReady": "Estimation prête"
 }

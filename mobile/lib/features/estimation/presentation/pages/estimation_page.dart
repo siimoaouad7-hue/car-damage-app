@@ -6,6 +6,7 @@ import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/widgets/interior/interior.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/media/photo_picker.dart';
 import '../../../../core/router/app_router.dart';
@@ -14,7 +15,7 @@ import '../../../home/presentation/widgets/home_dashboard.dart';
 import '../bloc/estimation_bloc.dart';
 import '../bloc/estimation_event.dart';
 import '../bloc/estimation_state.dart';
-import '../widgets/analysis_view.dart';
+import '../widgets/analysis_route.dart';
 import '../widgets/estimation_failure_text.dart';
 import '../widgets/estimation_result_view.dart';
 
@@ -40,7 +41,6 @@ class _EstimationView extends StatefulWidget {
 
 class _EstimationViewState extends State<_EstimationView> {
   Uint8List? _preview;
-  bool _resultShown = false; // « Estimation prête » a été vue
 
   Future<void> _pick(PhotoSource source) async {
     final photo = await widget.picker.pick(source);
@@ -48,13 +48,12 @@ class _EstimationViewState extends State<_EstimationView> {
   }
 
   void _analyze(PickedPhoto photo) {
-    setState(() {
-      _preview = Uint8List.fromList(photo.bytes);
-      _resultShown = false;
-    });
+    final preview = Uint8List.fromList(photo.bytes);
+    setState(() => _preview = preview);
     context
         .read<EstimationBloc>()
         .add(AnalyzeImageRequested(bytes: photo.bytes, filename: photo.filename));
+    openAnalysis(context, preview);
   }
 
   /// Scanner (écran 6) : il rend la photo prise, analysée ici.
@@ -79,17 +78,10 @@ class _EstimationViewState extends State<_EstimationView> {
       builder: (context, state) => AnimatedSwitcher(
         duration: motionEnabled(context) ? AppInteriorDurations.fade : Duration.zero,
         child: KeyedSubtree(
-          // Même clé pendant l'analyse et « Estimation prête » : pas de fondu entre les deux.
-          key: ValueKey(state is EstimationLoading || (state is EstimationSuccess && !_resultShown)
-              ? EstimationLoading
-              : state.runtimeType),
+          key: ValueKey(state.runtimeType),
           child: switch (state) {
-            EstimationLoading() => AnalysisView(preview: _preview),
-            EstimationSuccess() when !_resultShown => AnalysisView(
-                preview: _preview,
-                ready: true,
-                onReadyShown: () => setState(() => _resultShown = true),
-              ),
+            // L'analyse s'affiche en plein écran par-dessus (openAnalysis).
+            EstimationLoading() => const ColoredBox(color: MsColors.black),
             EstimationSuccess(:final estimation) => EstimationResultView(
                 estimation: estimation,
                 preview: _preview,

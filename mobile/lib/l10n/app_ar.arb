@@ -148,9 +148,9 @@
   "scanShutter": "التقاط الصورة",
   "scanUnavailable": "الكاميرا غير متاحة. استورد صورة من المعرض.",
   "guestSheetTitle": "أنشئ حسابك المجاني",
-  "analysisTitle": "تحليل صورتك",
-  "analysisStep1": "تم استلام الصورة",
-  "analysisStep2": "تحديد القطع المتضررة",
-  "analysisStep3": "تقييم الأضرار",
+  "analysisTitle": "جارٍ التحليل",
+  "analysisStep1": "تم التحقق من الصور",
+  "analysisStep2": "تم تحديد المناطق المتضررة",
+  "analysisStep3": "مقارنة مع أسعار السوق",
   "analysisReady": "التقدير جاهز"
 }
