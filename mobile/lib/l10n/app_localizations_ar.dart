@@ -407,4 +407,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introStart => 'ابدأ';
+
+  @override
+  String get welcomeBadge => 'ميكانيكيون موثوقون بالقرب منك';
+
+  @override
+  String get welcomeTitle => 'في أيدٍ أمينة، من أول صورة';
+
+  @override
+  String get welcomeCreateAccount => 'إنشاء حساب';
+
+  @override
+  String get welcomeLogin => 'تسجيل الدخول';
+
+  @override
+  String get welcomeTryGuest => 'جرّب بدون حساب';
+
+  @override
+  String get guestNotice => 'سيُطلب منك حساب مجاني لتلقي التقدير';
 }

@@ -123,5 +123,11 @@
   "errorNoPartDetected": "لم يتم التعرف على أي قطعة من هيكل السيارة. أعد التقاط الصورة مع تأطير السيارة جيدًا.",
   "introTitle": "السعر المناسب، الكراج المناسب",
   "introScanDone": "اكتمل الفحص",
-  "introStart": "ابدأ"
+  "introStart": "ابدأ",
+  "welcomeBadge": "ميكانيكيون موثوقون بالقرب منك",
+  "welcomeTitle": "في أيدٍ أمينة، من أول صورة",
+  "welcomeCreateAccount": "إنشاء حساب",
+  "welcomeLogin": "تسجيل الدخول",
+  "welcomeTryGuest": "جرّب بدون حساب",
+  "guestNotice": "سيُطلب منك حساب مجاني لتلقي التقدير"
 }

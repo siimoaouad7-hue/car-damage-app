@@ -35,7 +35,7 @@ class SplashPage extends StatelessWidget {
                 MsButton(
                   label: l.introStart,
                   tone: MsButtonTone.gold,
-                  onTap: () => context.go(AppRoutes.register),
+                  onTap: () => context.go(AppRoutes.welcome),
                 ),
               ],
             ),

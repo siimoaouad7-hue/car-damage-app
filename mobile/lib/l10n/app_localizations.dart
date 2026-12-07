@@ -843,6 +843,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Commencer'**
   String get introStart;
+
+  /// No description provided for @welcomeBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garagistes vérifiés près de chez vous'**
+  String get welcomeBadge;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre de bonnes mains, dès la première photo'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeCreateAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get welcomeCreateAccount;
+
+  /// No description provided for @welcomeLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get welcomeLogin;
+
+  /// No description provided for @welcomeTryGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayer sans compte'**
+  String get welcomeTryGuest;
+
+  /// No description provided for @guestNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte gratuit sera demandé pour recevoir l\'estimation'**
+  String get guestNotice;
 }
 
 class _AppLocalizationsDelegate

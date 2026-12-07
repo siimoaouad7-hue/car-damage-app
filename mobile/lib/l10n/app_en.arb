@@ -123,5 +123,11 @@
   "errorNoPartDetected": "No body part recognised. Retake the photo with the car well framed.",
   "introTitle": "The right price, the right garage",
   "introScanDone": "Scan complete",
-  "introStart": "Get started"
+  "introStart": "Get started",
+  "welcomeBadge": "Verified garages near you",
+  "welcomeTitle": "In good hands, from the very first photo",
+  "welcomeCreateAccount": "Create an account",
+  "welcomeLogin": "Log in",
+  "welcomeTryGuest": "Try without an account",
+  "guestNotice": "A free account will be required to receive the estimate"
 }

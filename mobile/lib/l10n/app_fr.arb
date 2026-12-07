@@ -161,5 +161,11 @@
   "errorNoPartDetected": "Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.",
   "introTitle": "Le bon prix, le bon garage",
   "introScanDone": "Scan terminé",
-  "introStart": "Commencer"
+  "introStart": "Commencer",
+  "welcomeBadge": "Garagistes vérifiés près de chez vous",
+  "welcomeTitle": "Entre de bonnes mains, dès la première photo",
+  "welcomeCreateAccount": "Créer un compte",
+  "welcomeLogin": "Se connecter",
+  "welcomeTryGuest": "Essayer sans compte",
+  "guestNotice": "Un compte gratuit sera demandé pour recevoir l'estimation"
 }

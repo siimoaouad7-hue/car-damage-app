@@ -411,4 +411,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get introStart => 'Commencer';
+
+  @override
+  String get welcomeBadge => 'Garagistes vérifiés près de chez vous';
+
+  @override
+  String get welcomeTitle => 'Entre de bonnes mains, dès la première photo';
+
+  @override
+  String get welcomeCreateAccount => 'Créer un compte';
+
+  @override
+  String get welcomeLogin => 'Se connecter';
+
+  @override
+  String get welcomeTryGuest => 'Essayer sans compte';
+
+  @override
+  String get guestNotice =>
+      'Un compte gratuit sera demandé pour recevoir l\'estimation';
 }

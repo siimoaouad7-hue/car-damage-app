@@ -405,4 +405,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introStart => 'Get started';
+
+  @override
+  String get welcomeBadge => 'Verified garages near you';
+
+  @override
+  String get welcomeTitle => 'In good hands, from the very first photo';
+
+  @override
+  String get welcomeCreateAccount => 'Create an account';
+
+  @override
+  String get welcomeLogin => 'Log in';
+
+  @override
+  String get welcomeTryGuest => 'Try without an account';
+
+  @override
+  String get guestNotice =>
+      'A free account will be required to receive the estimate';
 }
