@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "appBrand": "AUTOSCAN",
+  "appBrand": "MaScan",
   "splashEyebrow": "EXPERTISE AUTOMOBILE",
   "splashTitle": "Une expertise d'exception pour votre véhicule.",
   "splashSub": "Une évaluation rigoureuse et transparente, où que vous soyez au Maroc.",
@@ -37,7 +37,7 @@
   "navEstimation": "Estimation",
   "navChat": "Expert IA",
   "navHistory": "Historique",
-  "appTitle": "AutoScan",
+  "appTitle": "MaScan",
   "actionBack": "Retour",
   "actionRetry": "Réessayer",
   "actionRefresh": "Actualiser",

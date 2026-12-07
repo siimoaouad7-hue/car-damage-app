@@ -1,11 +1,11 @@
 ﻿<#
-  Démarre AutoScan en local : backend FastAPI (127.0.0.1:8000) + app web
+  Démarre MaScan en local : backend FastAPI (127.0.0.1:8000) + app web
   (http://localhost:8765), puis ouvre le navigateur.
 
   - Ne lance rien en double : si un port est déjà occupé, le service est
     considéré comme déjà démarré.
   - Construit l'app web si mobile/build/web n'existe pas (ou avec -Rebuild).
-  - Pour tout arrêter : fermer les deux fenêtres « AutoScan - ... ».
+  - Pour tout arrêter : fermer les deux fenêtres « MaScan - ... ».
 
   Usage : double-clic sur start_autoscan.bat (à la racine du projet),
           ou  powershell -ExecutionPolicy Bypass -File scripts\start_autoscan.ps1 [-Rebuild] [-NoBrowser]
@@ -51,7 +51,7 @@ function Start-Window([string]$Title, [string]$WorkDir, [string]$Command) {
 }
 
 Write-Host ''
-Write-Host '  AUTOSCAN - démarrage local' -ForegroundColor White
+Write-Host '  MASCAN - démarrage local' -ForegroundColor White
 Write-Host ''
 
 if (-not (Test-Path $Python)) {
@@ -75,7 +75,7 @@ if (Test-PortInUse $BackendPort) {
     Write-Ok "Backend déjà démarré (port $BackendPort)"
 } else {
     Write-Step "Démarrage du backend (port $BackendPort)..."
-    Start-Window 'AutoScan - backend' $BackendDir `
+    Start-Window 'MaScan - backend' $BackendDir `
         "& '$Python' -m uvicorn app.main:app --host 127.0.0.1 --port $BackendPort"
 }
 
@@ -84,7 +84,7 @@ if (Test-PortInUse $WebPort) {
     Write-Ok "App web déjà servie (port $WebPort)"
 } else {
     Write-Step "Démarrage de l'app web (port $WebPort)..."
-    Start-Window 'AutoScan - app web' $WebDir `
+    Start-Window 'MaScan - app web' $WebDir `
         "& '$Python' '$ServeScript' '$WebDir' $WebPort"
 }
 
@@ -99,7 +99,7 @@ for ($i = 0; $i -lt 60; $i++) {
     } catch { Start-Sleep -Seconds 1 }
 }
 if ($ready) { Write-Ok 'Backend prêt' }
-else { Write-Host '  ! Le backend ne répond pas encore : regarde la fenêtre « AutoScan - backend ».' -ForegroundColor Yellow }
+else { Write-Host '  ! Le backend ne répond pas encore : regarde la fenêtre « MaScan - backend ».' -ForegroundColor Yellow }
 
 if (-not $NoBrowser) {
     Start-Process $AppUrl
@@ -108,5 +108,5 @@ if (-not $NoBrowser) {
     Write-Ok "App disponible sur $AppUrl"
 }
 Write-Host ''
-Write-Host '  Pour arrêter : ferme les fenêtres « AutoScan - backend » et « AutoScan - app web ».'
+Write-Host '  Pour arrêter : ferme les fenêtres « MaScan - backend » et « MaScan - app web ».'
 Start-Sleep -Seconds 4

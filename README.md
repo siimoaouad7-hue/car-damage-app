@@ -1,4 +1,4 @@
-# AutoScan
+# MaScan
 
 Application mobile qui estime le prix de réparation d'une voiture à partir d'une
 photo, en dirhams (MAD), pour le marché marocain.

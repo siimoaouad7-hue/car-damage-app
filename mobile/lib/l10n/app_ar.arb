@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appBrand": "AUTOSCAN",
+  "appBrand": "MaScan",
   "splashEyebrow": "الخبرة الفنية للسيارات",
   "splashTitle": "خبرة استثنائية لسيارتك.",
   "splashSub": "تقييم دقيق وشفاف، أينما كنت في المغرب.",
@@ -37,7 +37,7 @@
   "navEstimation": "التقدير",
   "navChat": "خبير الذكاء الاصطناعي",
   "navHistory": "السجل",
-  "appTitle": "AutoScan",
+  "appTitle": "MaScan",
   "actionBack": "رجوع",
   "actionRetry": "إعادة المحاولة",
   "actionRefresh": "تحديث",

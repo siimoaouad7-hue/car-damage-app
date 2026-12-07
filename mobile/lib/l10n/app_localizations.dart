@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appBrand.
   ///
   /// In fr, this message translates to:
-  /// **'AUTOSCAN'**
+  /// **'MaScan'**
   String get appBrand;
 
   /// No description provided for @splashEyebrow.
@@ -325,7 +325,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In fr, this message translates to:
-  /// **'AutoScan'**
+  /// **'MaScan'**
   String get appTitle;
 
   /// No description provided for @actionBack.

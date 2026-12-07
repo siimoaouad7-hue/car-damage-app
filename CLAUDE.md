@@ -35,57 +35,48 @@ Cible finale : téléphone (Android / iOS). Flutter Web sert seulement à tester
   (app_fr.arb, app_ar.arb, app_en.arb). Français = langue de secours.
 - Arabe = RTL : ne jamais utiliser left/right en dur. Utiliser EdgeInsetsDirectional,
   AlignmentDirectional, start/end, pour que l'écran se retourne automatiquement.
-- Polices (fichiers locaux dans mobile/assets/fonts/) : Inter (texte : 400/500/600), Inter Tight (titres : 300/400/500), IBM Plex Sans Arabic (arabe : 400/500/600). Poppins et Cairo ne sont plus utilisées.
+- Polices (fichiers locaux dans mobile/assets/fonts/) : Manrope (latin, licence OFL) et
+  IBM Plex Sans Arabic (arabe), poids 400/500/600.
 - Montants : toujours formatés en MAD avec intl (NumberFormat), jamais en dur.
 
-## 3. Design (VALIDÉ — style « Majorelle » sur toute l'app)
-Références : design/welcome_reference.html (structure, tailles, durées et textes FR/AR/EN
-de l'accueil) et la maquette « Intérieur E · Majorelle » (canvas de design AutoScan) pour
-l'intérieur. Les couleurs de welcome_reference.html sont remplacées par la palette ci-dessous.
+## 3. Design (VALIDÉ le 7 décembre 2026 — charte « MaScan » noir et or)
+Nom visible de l'app : **MaScan** (le dépôt et start_autoscan.bat gardent leur nom).
 
-- Style : chaleureux et marocain, mais professionnel : bleu Majorelle, safran, motif zellige
-  discret, cartes très arrondies, animations douces. AUCUNE photo de voiture, AUCUN dessin
-  façon dessin animé (voiture en tracé fin ou icône simple).
-- Palette unique « Majorelle » (core/design_system/app_colors.dart + app_interior_colors.dart).
-  Thème CLAIR par défaut, thème sombre disponible.
-  | Rôle              | Clair    | Sombre   |
-  |-------------------|----------|----------|
-  | fond (crème)      | #F6F1E7  | #0F1130  |
-  | texte (encre)     | #16194A  | #F6F1E7  |
-  | texte doux        | #4B4F7A  | #B3B5D6  |
-  | ligne             | #E8E1D3  | #2A2E5C  |
-  | panneau / carte   | #FFFFFF  | #1A1D47  |
-  | bleu Majorelle    | #2B3FD1  | #3A4FE0  |
-  | safran            | #F2B634  | #F2B634  |
-  | terracotta        | #C8553D  | #D9694F  |
-  | bouton fond       | #2B3FD1  | #F2B634  |
-  | bouton texte      | #FFFFFF  | #16194A  |
-  | repères du plateau| #E0A21E  | #F2B634  |
-  Le rouge vif reste réservé aux erreurs. Gravité des pièces : pastilles teintées
-  (grave / modéré / léger) définies dans AppInteriorColors.
-- Intérieur : carte principale bleu Majorelle avec motif zellige qui glisse et deux boutons
-  « Prendre une photo » / « Galerie » ; analyse sur fond bleu avec anneau safran ; total
-  sur carte encre qui compte jusqu'à sa valeur ; barre de navigation flottante en pilule.
-- Boutons : principal en forme de pilule (rayon 999), hauteur 54 ; secondaire texte seul.
-- Typo : accueil et connexion : titres Inter Tight 30 px poids 400, interlettrage -0,02em ;
-  surtitre 11 px majuscules interlettrage 0,22em ; texte 15 px interligne 1,6. Intérieur :
-  AppInteriorText (Inter). En arabe : IBM Plex Sans Arabic, interlettrage 0 (jamais
-  d'espacement de lettres en arabe), interligne 1,4. Readex Pro (maquette Majorelle) n'est
-  pas encore autorisée : ne l'ajouter qu'après accord explicite (AppFonts, un seul endroit).
-- Page d'accueil (feature splash) :
-  - Plateau tournant de showroom : 2 cercles fins, disque zellige discret au centre, cadran
-    gradué (60 graduations + 4 repères safran) qui tourne en 90 s, voiture vue de dessus (tracé fin) qui se dessine en 1,8 s puis
-    tourne lentement sur elle-même en 40 s. Léger reflet de lumière en haut à gauche.
-  - Textes en fondu montant (décalés de 150 ms, à partir de 1,2 s).
-  - Menu « ⋯ » en haut à droite : Langue (Français / العربية / English) et Apparence
-    (Sombre / Clair), choix mémorisés.
-- Textes de l'accueil : niveau marque, sobres. NE PAS parler d'IA, de dégâts, de prix, de
-  dirhams ni de neuf/occasion sur l'accueil (ces détails viennent dans les écrans suivants).
-  FR : « EXPERTISE AUTOMOBILE » / « Une expertise d'exception pour votre véhicule. » /
-  « Une évaluation rigoureuse et transparente, où que vous soyez au Maroc. » /
-  boutons « Commencer » et « Se connecter ». AR et EN : voir le fichier de référence.
-- Animations : douces, jamais fatigantes ; respecter MediaQuery.disableAnimations.
+- Thème : un seul fichier central `core/design_system/ms_theme.dart` (tailles, rayons,
+  durées, styles de texte, ThemeData) + la classe de couleurs `ms_colors.dart` (MsColors).
+  | Rôle                          | Couleur  |
+  |-------------------------------|----------|
+  | noir                          | #0B0B0C  |
+  | or (accent sur fond sombre)   | #D4AF37  |
+  | or foncé (texte sur fond clair)| #8A6D1A |
+  | fond clair                    | #F6F6F4  |
+  | cartes                        | #FFFFFF  |
+  | texte secondaire              | #55534E  |
+  | texte discret                 | #77746D  |
+  | bordures                      | noir à 9 % |
+  | vert « ouvert »               | #1E7A4C  |
+  | rouge « dégât » / fond        | #9A2C14 / #FBE7E1 |
+- Polices : Manrope (latin) + IBM Plex Sans Arabic (arabe), poids 400 / 500 / 600.
+  Jamais d'espacement de lettres en arabe.
+- Boutons en pilule de 54 de haut. Cartes arrondies de 18 à 24.
+- Écrans SOMBRES : intro, scanner, analyse. Écrans CLAIRS : tout le reste.
+  Pas de choix clair / sombre pour l'utilisateur ; seul le choix de la langue reste.
+- Signature : le widget « 4 coins de cadrage or » (GoldCorners) pour le logo, le scan et
+  l'estimation. Ligne or qui balaie (ScanLine) pour les scans.
+- Écrans clairs : les blocs apparaissent en cascade (fondu + léger glissement vers le haut).
+- Photos autorisées : mobile/assets/images/ (intro-atelier, bienvenue-mecanicien,
+  garage-entree, degat-parechoc). Logos de marques masqués.
+- Animations douces ; si « réduire les animations » est activé, tout s'affiche sans animation.
 - AUCUNE couleur, taille ou durée en dur dans une page : tout vient de core/design_system/.
+
+### Parcours (écrans dans l'ordre)
+1. Intro (sombre) — 2. Bienvenue — 3. Inscription / connexion — 4. Vérification e-mail
+(branchée avec Firebase) — 5. Accueil + barre Accueil / Mes scans / Garagistes / Assistant —
+6. Scanner (sombre) — 7. Analyse (sombre) — 8. Estimation — 9. Garagistes —
+10. Fiche garage — 11. Assistant.
+Données pas encore fournies par le serveur : garagistes (exemples fictifs derrière
+GarageRepository), mode « Essayer sans compte » (compte demandé avant l'analyse),
+indicateurs Distance / Netteté (conseils fixes), micro (bientôt).
 
 ## 4. Architecture : Clean Architecture + SOLID
 Règle d'or : les dépendances pointent vers le domain. Le domain ne connaît ni Flutter,

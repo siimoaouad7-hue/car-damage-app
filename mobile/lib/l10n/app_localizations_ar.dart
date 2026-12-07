@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appBrand => 'AUTOSCAN';
+  String get appBrand => 'MaScan';
 
   @override
   String get splashEyebrow => 'الخبرة الفنية للسيارات';
@@ -121,7 +121,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navHistory => 'السجل';
 
   @override
-  String get appTitle => 'AutoScan';
+  String get appTitle => 'MaScan';
 
   @override
   String get actionBack => 'رجوع';

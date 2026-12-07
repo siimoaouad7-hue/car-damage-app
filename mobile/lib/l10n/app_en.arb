@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appBrand": "AUTOSCAN",
+  "appBrand": "MaScan",
   "splashEyebrow": "AUTOMOTIVE APPRAISAL",
   "splashTitle": "Exceptional expertise for your vehicle.",
   "splashSub": "A rigorous, transparent assessment, wherever you are in Morocco.",
@@ -37,7 +37,7 @@
   "navEstimation": "Estimation",
   "navChat": "AI Expert",
   "navHistory": "History",
-  "appTitle": "AutoScan",
+  "appTitle": "MaScan",
   "actionBack": "Back",
   "actionRetry": "Try again",
   "actionRefresh": "Refresh",

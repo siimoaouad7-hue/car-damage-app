@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appBrand => 'AUTOSCAN';
+  String get appBrand => 'MaScan';
 
   @override
   String get splashEyebrow => 'AUTOMOTIVE APPRAISAL';
@@ -122,7 +122,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navHistory => 'History';
 
   @override
-  String get appTitle => 'AutoScan';
+  String get appTitle => 'MaScan';
 
   @override
   String get actionBack => 'Back';

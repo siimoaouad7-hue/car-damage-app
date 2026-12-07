@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import 'core/design_system/app_theme.dart';
+import 'core/design_system/ms_theme.dart';
 import 'core/di/injection.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/settings/presentation/cubit/settings_cubit.dart';
@@ -30,9 +30,7 @@ class CarDamageApp extends StatelessWidget {
         builder: (_, settings) => MaterialApp.router(
           onGenerateTitle: (ctx) => AppLocalizations.of(ctx)!.appTitle,
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.light,
-          darkTheme: AppTheme.dark,
-          themeMode: settings.themeMode,
+          theme: MsTheme.light,
           locale: settings.locale,
           routerConfig: getIt<GoRouter>(),
           localizationsDelegates: const [
