@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'auth_field_error.dart';
 import 'moroccan_phone.dart';
 
@@ -14,6 +16,9 @@ abstract final class AuthValidators {
   static const nameMaxLength = 50;
   static const passwordMinLength = 8;
   static const passwordMaxLength = 64;
+  /// Limite du hachage bcrypt du serveur : 64 lettres arabes (2 octets
+  /// chacune) la dépasseraient.
+  static const passwordMaxBytes = 72;
   static const otpLength = 6;
 
   // Partie locale « atome » RFC 5322 (sans guillemets) : pas de point au
@@ -69,7 +74,9 @@ abstract final class AuthValidators {
     if (v.isEmpty) return AuthFieldError.required;
     if (v.trim() != v) return AuthFieldError.passwordEdgeSpaces;
     if (v.length < passwordMinLength) return AuthFieldError.passwordTooShort;
-    if (v.length > passwordMaxLength) return AuthFieldError.passwordTooLong;
+    if (v.length > passwordMaxLength || utf8.encode(v).length > passwordMaxBytes) {
+      return AuthFieldError.passwordTooLong;
+    }
     return (_letter.hasMatch(v) && _digit.hasMatch(v))
         ? null
         : AuthFieldError.passwordNeedsLetterAndDigit;

@@ -63,6 +63,9 @@ void main() {
       expect(AuthValidators.password('a1${'b' * 62}'), isNull);
       expect(AuthValidators.password('a1${'b' * 63}'), AuthFieldError.passwordTooLong);
     });
+    test('72 octets max (bcrypt) : 40 lettres arabes refusées', () {
+      expect(AuthValidators.password('${'ب' * 40}1'), AuthFieldError.passwordTooLong);
+    });
     test('connexion : seulement non vide', () {
       expect(AuthValidators.loginPassword(''), AuthFieldError.required);
       expect(AuthValidators.loginPassword('123456'), isNull);
