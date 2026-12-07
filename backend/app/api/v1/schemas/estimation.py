@@ -9,6 +9,7 @@ class DamageOut(BaseModel):
     part_label: str
     confidence: float
     bbox: List[float]
+    bbox_norm: List[float] = []  # même zone de 0 à 1 : l'écran la place quelle que soit sa taille
     severity: str
 
 

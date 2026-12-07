@@ -44,3 +44,13 @@ def test_health_reports_active_detector():
     # Sans « with » : le lifespan (base, modèle) n'est pas lancé.
     r = TestClient(app).get("/health")
     assert r.json() == {"status": "ok", "detector": "yolo"}
+
+
+def test_damage_zone_is_also_sent_from_0_to_1():
+    from app.api.v1.schemas.estimation import DamageOut
+    from app.infrastructure.cv.mock_detector import MockDamageDetector
+
+    d = MockDamageDetector().detect(b"")[0]
+    out = DamageOut.model_validate(d).model_dump()
+    assert len(out["bbox_norm"]) == 4 and all(0 <= v <= 1 for v in out["bbox_norm"])
+    assert out["bbox"] == d.bbox  # l'ancien champ en pixels reste

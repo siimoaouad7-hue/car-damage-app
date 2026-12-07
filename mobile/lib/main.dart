@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import 'core/design_system/ms_theme.dart';
+import 'core/design_system/widgets/ms/phone_column.dart';
 import 'core/di/injection.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/bloc/auth_event.dart';
@@ -34,6 +35,7 @@ class CarDamageApp extends StatelessWidget {
           theme: MsTheme.light,
           locale: settings.locale,
           routerConfig: getIt<GoRouter>(),
+          builder: (_, child) => PhoneColumn(child: child!),
           localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,

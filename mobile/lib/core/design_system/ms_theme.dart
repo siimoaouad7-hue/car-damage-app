@@ -36,6 +36,7 @@ abstract final class MsSize {
   static const shutterRing = 3.0;
   static const analysisPhoto = 280.0; // photo de l'écran d'analyse
   static const estimationPhoto = 300.0; // photo annotée de l'estimation
+  static const appMaxWidth = 480.0; // grand écran : l'app reste une colonne de téléphone
   static const toggleHeight = 44.0; // choix pièces neuves / occasion
   static const headerPhoto = 220.0; // photo en tête des Garagistes
   static const otpLetterSpacing = 8.0; // chiffres du code SMS bien espacés

@@ -5,14 +5,21 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../domain/entities/estimation.dart';
 
-/// Rectangle d'une zone [x1, y1, x2, y2] (pixels de la photo) une fois la
-/// photo de taille [image] posée en entier (« contain ») dans [box].
-Rect fitBbox(Size image, Size box, List<double> bbox) {
+/// Rectangle où la photo de taille [image] s'affiche en entier
+/// (« contain », centrée) dans [box].
+Rect containRect(Size image, Size box) {
   final s = math.min(box.width / image.width, box.height / image.height);
-  final ox = (box.width - image.width * s) / 2;
-  final oy = (box.height - image.height * s) / 2;
-  return Rect.fromLTRB(ox + bbox[0] * s, oy + bbox[1] * s, ox + bbox[2] * s, oy + bbox[3] * s);
+  final w = image.width * s, h = image.height * s;
+  return Rect.fromLTWH((box.width - w) / 2, (box.height - h) / 2, w, h);
 }
+
+/// Zone [x1, y1, x2, y2] de 0 à 1 posée sur la photo affichée dans [photo].
+Rect zoneRect(Rect photo, List<double> box) => Rect.fromLTRB(
+      photo.left + box[0] * photo.width,
+      photo.top + box[1] * photo.height,
+      photo.left + box[2] * photo.width,
+      photo.top + box[3] * photo.height,
+    );
 
 /// Photo du client avec chaque zone abîmée entourée de 4 coins or et numérotée.
 class DamagePhoto extends StatefulWidget {
@@ -34,22 +41,26 @@ class _DamagePhotoState extends State<DamagePhoto> {
         child: FutureBuilder<ui.Image>(
           future: _image,
           builder: (_, snap) {
-            final photo = Image.memory(widget.bytes, fit: BoxFit.contain, excludeFromSemantics: true);
             final img = snap.data;
-            if (img == null) return photo;
+            if (img == null) return const SizedBox.shrink();
             final size = Size(img.width.toDouble(), img.height.toDouble());
-            return LayoutBuilder(
-              builder: (_, box) => Stack(children: [
-                Positioned.fill(child: photo),
+            return LayoutBuilder(builder: (_, box) {
+              // Un seul cadrage pour la photo ET les zones : elles restent alignées à toute taille.
+              final photo = containRect(size, box.biggest);
+              return Stack(children: [
+                Positioned.fromRect(
+                  rect: photo,
+                  child: Image.memory(widget.bytes, fit: BoxFit.fill, excludeFromSemantics: true),
+                ),
                 for (final (i, line) in widget.lines.indexed)
-                  if (line.damage.bbox.length == 4)
+                  if (line.damage.box.length == 4)
                     // Coordonnées de l'image : gauche / haut absolus, même en arabe.
                     Positioned.fromRect(
-                      rect: fitBbox(size, box.biggest, line.damage.bbox),
+                      rect: zoneRect(photo, line.damage.box),
                       child: GoldCorners(child: Center(child: _Number(i + 1))),
                     ),
-              ]),
-            );
+              ]);
+            });
           },
         ),
       );

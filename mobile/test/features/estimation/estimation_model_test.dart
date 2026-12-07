@@ -46,17 +46,17 @@ void main() {
     expect(DamageSeverity.parse('???'), DamageSeverity.moderate);
   });
 
-  test('la zone abîmée (bbox) est lue, vide si absente', () {
+  test('la zone abîmée (bbox_norm, de 0 à 1) est lue, vide si absente', () {
     Map<String, dynamic> json(Object? bbox) => {
           'id': 'e', 'total_new': 1, 'total_used': 1,
           'lines': [
             {
               'part_name': 'Capot', 'price_new': 1, 'price_used': 1,
-              'damage': {'part_label': 'hood', 'confidence': 0.5, 'severity': 'light', 'bbox': bbox},
+              'damage': {'part_label': 'hood', 'confidence': 0.5, 'severity': 'light', 'bbox_norm': bbox},
             },
           ],
         };
-    expect(EstimationModel.fromJson(json([10, 20.5, 30, 40])).lines.single.damage.bbox, [10, 20.5, 30, 40]);
-    expect(EstimationModel.fromJson(json(null)).lines.single.damage.bbox, isEmpty);
+    expect(EstimationModel.fromJson(json([0.1, 0.25, 0.5, 1])).lines.single.damage.box, [0.1, 0.25, 0.5, 1]);
+    expect(EstimationModel.fromJson(json(null)).lines.single.damage.box, isEmpty);
   });
 }

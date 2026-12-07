@@ -23,7 +23,7 @@ abstract final class EstimationModel {
         partLabel: d['part_label'] as String,
         confidence: (d['confidence'] as num).toDouble(),
         severity: DamageSeverity.parse(d['severity'] as String),
-        bbox: (d['bbox'] as List<dynamic>? ?? const []).map((v) => (v as num).toDouble()).toList(),
+        box: (d['bbox_norm'] as List<dynamic>? ?? const []).map((v) => (v as num).toDouble()).toList(),
       ),
       priceNew: (json['price_new'] as num).toDouble(),
       priceUsed: (json['price_used'] as num).toDouble(),

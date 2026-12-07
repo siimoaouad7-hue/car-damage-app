@@ -6,3 +6,4 @@ export 'ms_logo.dart';
 export 'ms_motion.dart';
 export 'scan_line.dart';
 export 'ms_back_button.dart';
+export 'phone_column.dart';

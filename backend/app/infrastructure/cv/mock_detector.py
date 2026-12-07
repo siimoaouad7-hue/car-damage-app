@@ -26,6 +26,7 @@ class MockDamageDetector(DamageDetector):
                 part_label=label,
                 confidence=conf,
                 bbox=[50.0, 50.0, 300.0, 300.0],
+                bbox_norm=[0.1, 0.1, 0.6, 0.6],
                 severity=classify_severity(conf),
             ))
         return damages

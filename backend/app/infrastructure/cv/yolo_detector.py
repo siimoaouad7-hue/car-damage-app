@@ -49,6 +49,7 @@ class YoloDamageDetector(DamageDetector):
                 part_label=result.names[int(box.cls)],
                 confidence=round(conf, 3),
                 bbox=[round(v, 1) for v in box.xyxy[0].tolist()],
+                bbox_norm=[round(v, 4) for v in box.xyxyn[0].tolist()],
                 severity=classify_severity(conf),
             ))
         return damages
