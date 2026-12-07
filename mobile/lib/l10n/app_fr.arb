@@ -190,5 +190,28 @@
         "type": "String"
       }
     }
-  }
+  },
+  "scanPhotoCount": "Photo {current} sur {total}",
+  "@scanPhotoCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scanHint": "Cadrez la zone endommagée entre les coins",
+  "scanLight": "Lumière",
+  "scanLightGood": "Bonne",
+  "scanLightLow": "Trop sombre",
+  "scanLightTip": "Plein jour",
+  "scanDistance": "Distance",
+  "scanDistanceTip": "Environ 1 m",
+  "scanSharpness": "Netteté",
+  "scanSharpnessTip": "Restez stable",
+  "scanShutter": "Prendre la photo",
+  "scanUnavailable": "Caméra indisponible. Importez une photo depuis la galerie.",
+  "guestSheetTitle": "Créez votre compte gratuit"
 }

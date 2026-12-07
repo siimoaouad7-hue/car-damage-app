@@ -1,12 +1,14 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/widgets/interior/interior.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/media/photo_picker.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../history/presentation/cubit/history_cubit.dart';
 import '../../../home/presentation/widgets/home_dashboard.dart';
 import '../bloc/estimation_bloc.dart';
@@ -41,11 +43,20 @@ class _EstimationViewState extends State<_EstimationView> {
 
   Future<void> _pick(PhotoSource source) async {
     final photo = await widget.picker.pick(source);
-    if (photo == null || !mounted) return;
+    if (photo != null && mounted) _analyze(photo);
+  }
+
+  void _analyze(PickedPhoto photo) {
     setState(() => _preview = Uint8List.fromList(photo.bytes));
     context
         .read<EstimationBloc>()
         .add(AnalyzeImageRequested(bytes: photo.bytes, filename: photo.filename));
+  }
+
+  /// Scanner (écran 6) : il rend la photo prise, analysée ici.
+  Future<void> _scan() async {
+    final photo = await context.push<PickedPhoto>(AppRoutes.scan);
+    if (photo != null && mounted) _analyze(photo);
   }
 
   void _reset() {
@@ -83,7 +94,7 @@ class _EstimationViewState extends State<_EstimationView> {
                 ),
               ),
             EstimationInitial() => HomeDashboard(
-                onCamera: () => _pick(PhotoSource.camera),
+                onCamera: _scan,
                 onGallery: () => _pick(PhotoSource.gallery),
               ),
           },

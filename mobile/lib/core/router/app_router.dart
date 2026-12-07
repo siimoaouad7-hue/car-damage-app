@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
+import '../../features/capture/presentation/pages/scanner_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/onboarding/presentation/pages/welcome_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
@@ -14,6 +15,8 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const register = '/register';
   static const home = '/home';
+  // Ouvert à tous : connecté (photo rendue à l'accueil) ou invité (« Essayer sans compte »).
+  static const scan = '/scan';
   // Branché sur le parcours avec Firebase (Phase 2) ; ?email=… affiche l'adresse.
   static const verifyEmail = '/verify-email';
 }
@@ -27,6 +30,7 @@ GoRouter createAppRouter(TokenStorage tokens) {
     initialLocation: AppRoutes.splash,
     redirect: (context, state) async {
       final loggedIn = await tokens.readToken() != null;
+      if (state.matchedLocation == AppRoutes.scan) return null;
       final isPublic = publicRoutes.contains(state.matchedLocation);
       if (!loggedIn && !isPublic) return AppRoutes.splash;
       if (loggedIn && isPublic) return AppRoutes.home;
@@ -42,6 +46,7 @@ GoRouter createAppRouter(TokenStorage tokens) {
         builder: (_, s) => VerifyEmailPage(email: s.uri.queryParameters['email'] ?? ''),
       ),
       GoRoute(path: AppRoutes.home, builder: (_, __) => const HomePage()),
+      GoRoute(path: AppRoutes.scan, builder: (_, __) => const ScannerPage()),
     ],
   );
 }

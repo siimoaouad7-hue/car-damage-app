@@ -455,4 +455,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String garageDistance(String km) {
     return '$km km';
   }
+
+  @override
+  String scanPhotoCount(int current, int total) {
+    return 'Photo $current of $total';
+  }
+
+  @override
+  String get scanHint => 'Frame the damaged area within the corners';
+
+  @override
+  String get scanLight => 'Light';
+
+  @override
+  String get scanLightGood => 'Good';
+
+  @override
+  String get scanLightLow => 'Too dark';
+
+  @override
+  String get scanLightTip => 'Daylight';
+
+  @override
+  String get scanDistance => 'Distance';
+
+  @override
+  String get scanDistanceTip => 'About 1 m';
+
+  @override
+  String get scanSharpness => 'Sharpness';
+
+  @override
+  String get scanSharpnessTip => 'Hold steady';
+
+  @override
+  String get scanShutter => 'Take the photo';
+
+  @override
+  String get scanUnavailable =>
+      'Camera unavailable. Import a photo from the gallery.';
+
+  @override
+  String get guestSheetTitle => 'Create your free account';
 }

@@ -138,5 +138,18 @@
   "homeNearbyGarages": "ميكانيكيون مفتوحون بالقرب منك",
   "garageOpen": "مفتوح",
   "garageClosed": "مغلق",
-  "garageDistance": "{km} كم"
+  "garageDistance": "{km} كم",
+  "scanPhotoCount": "صورة {current} من {total}",
+  "scanHint": "ضع المنطقة المتضررة داخل الزوايا",
+  "scanLight": "الإضاءة",
+  "scanLightGood": "جيدة",
+  "scanLightLow": "مظلمة جدًا",
+  "scanLightTip": "ضوء النهار",
+  "scanDistance": "المسافة",
+  "scanDistanceTip": "حوالي 1 م",
+  "scanSharpness": "الوضوح",
+  "scanSharpnessTip": "ثبّت الهاتف",
+  "scanShutter": "التقاط الصورة",
+  "scanUnavailable": "الكاميرا غير متاحة. استورد صورة من المعرض.",
+  "guestSheetTitle": "أنشئ حسابك المجاني"
 }

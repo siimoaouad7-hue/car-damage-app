@@ -75,8 +75,7 @@ class _WelcomeSheet extends StatelessWidget {
             onTap: () => context.go(AppRoutes.login),
           ),
           const SizedBox(height: MsSize.sm),
-          // shortcut: mène à l'inscription tant que l'écran Scanner (6) n'existe pas.
-          MsLink(label: l.welcomeTryGuest, onTap: () => context.go(AppRoutes.register)),
+          MsLink(label: l.welcomeTryGuest, onTap: () => context.push(AppRoutes.scan)),
           Text(l.guestNotice, textAlign: TextAlign.center, style: MsText.caption(context)),
         ]),
       ),

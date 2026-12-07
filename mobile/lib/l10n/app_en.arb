@@ -138,5 +138,18 @@
   "homeNearbyGarages": "Open garages near you",
   "garageOpen": "Open",
   "garageClosed": "Closed",
-  "garageDistance": "{km} km"
+  "garageDistance": "{km} km",
+  "scanPhotoCount": "Photo {current} of {total}",
+  "scanHint": "Frame the damaged area within the corners",
+  "scanLight": "Light",
+  "scanLightGood": "Good",
+  "scanLightLow": "Too dark",
+  "scanLightTip": "Daylight",
+  "scanDistance": "Distance",
+  "scanDistanceTip": "About 1 m",
+  "scanSharpness": "Sharpness",
+  "scanSharpnessTip": "Hold steady",
+  "scanShutter": "Take the photo",
+  "scanUnavailable": "Camera unavailable. Import a photo from the gallery.",
+  "guestSheetTitle": "Create your free account"
 }

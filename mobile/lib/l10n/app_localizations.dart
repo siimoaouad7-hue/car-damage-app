@@ -933,6 +933,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{km} km'**
   String garageDistance(String km);
+
+  /// No description provided for @scanPhotoCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {current} sur {total}'**
+  String scanPhotoCount(int current, int total);
+
+  /// No description provided for @scanHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cadrez la zone endommagée entre les coins'**
+  String get scanHint;
+
+  /// No description provided for @scanLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lumière'**
+  String get scanLight;
+
+  /// No description provided for @scanLightGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne'**
+  String get scanLightGood;
+
+  /// No description provided for @scanLightLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop sombre'**
+  String get scanLightLow;
+
+  /// No description provided for @scanLightTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plein jour'**
+  String get scanLightTip;
+
+  /// No description provided for @scanDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Distance'**
+  String get scanDistance;
+
+  /// No description provided for @scanDistanceTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Environ 1 m'**
+  String get scanDistanceTip;
+
+  /// No description provided for @scanSharpness.
+  ///
+  /// In fr, this message translates to:
+  /// **'Netteté'**
+  String get scanSharpness;
+
+  /// No description provided for @scanSharpnessTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restez stable'**
+  String get scanSharpnessTip;
+
+  /// No description provided for @scanShutter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre la photo'**
+  String get scanShutter;
+
+  /// No description provided for @scanUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caméra indisponible. Importez une photo depuis la galerie.'**
+  String get scanUnavailable;
+
+  /// No description provided for @guestSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte gratuit'**
+  String get guestSheetTitle;
 }
 
 class _AppLocalizationsDelegate

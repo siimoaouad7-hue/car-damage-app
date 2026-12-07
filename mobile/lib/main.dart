@@ -25,7 +25,7 @@ class CarDamageApp extends StatelessWidget {
       providers: [
         BlocProvider<SettingsCubit>(create: (_) => getIt<SettingsCubit>()..load()),
         // Un seul AuthBloc pour toute l'app.
-        BlocProvider<AuthBloc>(create: (_) => getIt<AuthBloc>()..add(AuthStarted())),
+        BlocProvider<AuthBloc>(lazy: false, create: (_) => getIt<AuthBloc>()..add(AuthStarted())),
       ],
       child: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (_, settings) => MaterialApp.router(
