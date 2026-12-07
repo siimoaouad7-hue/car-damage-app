@@ -45,7 +45,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerSubtitle => 'أنشئ فضاءك الشخصي';
 
   @override
-  String get registerButton => 'إنشاء حساب';
+  String get registerButton => 'إنشاء حسابي';
 
   @override
   String get registerHasAccount => 'لديك حساب؟ ';
@@ -251,9 +251,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldPhone => 'رقم الهاتف المحمول';
-
-  @override
-  String get fieldConfirmPassword => 'تأكيد كلمة المرور';
 
   @override
   String get errorPasswordMismatch => 'كلمتا المرور غير متطابقتين';

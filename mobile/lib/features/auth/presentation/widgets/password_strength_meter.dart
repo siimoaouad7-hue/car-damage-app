@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_colors.dart';
-import '../../../../core/design_system/app_durations.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../domain/validation/password_strength.dart';
 
 /// Jauge discrète à 4 segments + libellé (« Robustesse : Bon »).
@@ -24,12 +21,11 @@ class PasswordStrengthMeter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = AppColorScheme.of(context);
     final l = AppLocalizations.of(context)!;
     final label = l.passwordStrengthLabel(_label(l));
     // Replié tant que le champ est vide : pas d'espace vide dans le formulaire.
     return AnimatedSize(
-      duration: AppDurations.focus,
+      duration: MsDurations.fast,
       alignment: AlignmentDirectional.topStart,
       child: strength == PasswordStrength.none
           ? const SizedBox(width: double.infinity)
@@ -37,24 +33,24 @@ class PasswordStrengthMeter extends StatelessWidget {
               label: label,
               child: ExcludeSemantics(
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.only(top: AppSpacing.sm),
+                  padding: const EdgeInsetsDirectional.only(top: MsSize.sm),
                   child: Row(
                     children: [
                       for (var i = 0; i < _segmentCount; i++) ...[
-                        if (i > 0) const SizedBox(width: AppAuthLayout.strengthBarGap),
+                        if (i > 0) const SizedBox(width: MsSize.xs),
                         Expanded(
                           child: AnimatedContainer(
-                            duration: AppDurations.switchAnim,
-                            height: AppAuthLayout.strengthBarHeight,
+                            duration: MsDurations.medium,
+                            height: MsSize.xs,
                             decoration: BoxDecoration(
-                              color: i < strength.segments ? c.accentUi : c.line,
-                              borderRadius: BorderRadius.circular(AppRadius.pill),
+                              color: i < strength.segments ? MsColors.gold : MsColors.border,
+                              borderRadius: BorderRadius.circular(MsSize.pill),
                             ),
                           ),
                         ),
                       ],
-                      const SizedBox(width: AppSpacing.md),
-                      Text(label, style: AppTextStyles.hint(context)),
+                      const SizedBox(width: MsSize.md),
+                      Text(label, style: MsText.caption(context)),
                     ],
                   ),
                 ),

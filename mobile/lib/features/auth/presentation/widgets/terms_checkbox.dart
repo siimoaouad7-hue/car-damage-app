@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../../core/design_system/app_colors.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 
 /// Case « J'accepte les conditions d'utilisation » intégrée au Form :
 /// son erreur s'affiche dessous, comme pour les champs texte.
@@ -40,7 +38,6 @@ class _TermsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = AppColorScheme.of(context);
     final checked = field.value ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,24 +45,24 @@ class _TermsRow extends StatelessWidget {
         MergeSemantics(
           child: InkWell(
             onTap: () => onChanged(!checked),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
+            borderRadius: BorderRadius.circular(MsSize.sm),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppAuthLayout.minTapTarget),
+              constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
               child: Row(
                 children: [
                   Checkbox(
                     value: checked,
                     onChanged: (v) => onChanged(v ?? false),
-                    activeColor: c.accentUi,
-                    checkColor: c.btnFg,
-                    side: BorderSide(color: field.hasError ? AppColorScheme.errorText : c.soft),
+                    activeColor: MsColors.black,
+                    checkColor: MsColors.gold,
+                    side: BorderSide(color: field.hasError ? MsColors.damage : MsColors.textMuted),
                   ),
                   Expanded(
                     child: Text.rich(TextSpan(
-                      style: AppTextStyles.caption(context),
+                      style: MsText.label(context),
                       children: [
                         TextSpan(text: prefix),
-                        TextSpan(text: link, style: AppTextStyles.captionLink(context)),
+                        TextSpan(text: link, style: MsText.label(context, color: MsColors.goldDark)),
                       ],
                     )),
                   ),
@@ -76,8 +73,8 @@ class _TermsRow extends StatelessWidget {
         ),
         if (field.hasError)
           Padding(
-            padding: const EdgeInsetsDirectional.only(start: AppAuthLayout.minTapTarget),
-            child: Text(field.errorText!, style: AppTextStyles.fieldError(context)),
+            padding: const EdgeInsetsDirectional.only(start: kMinInteractiveDimension),
+            child: Text(field.errorText!, style: MsText.caption(context, color: MsColors.damage)),
           ),
       ],
     );

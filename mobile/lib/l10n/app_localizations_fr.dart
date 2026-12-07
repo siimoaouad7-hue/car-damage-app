@@ -45,7 +45,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get registerSubtitle => 'Créez votre espace personnel';
 
   @override
-  String get registerButton => 'Créer un compte';
+  String get registerButton => 'Créer mon compte';
 
   @override
   String get registerHasAccount => 'Déjà un compte ? ';
@@ -251,9 +251,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fieldPhone => 'Numéro de mobile';
-
-  @override
-  String get fieldConfirmPassword => 'Confirmer le mot de passe';
 
   @override
   String get errorPasswordMismatch => 'Les mots de passe ne correspondent pas';

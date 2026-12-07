@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_colors.dart';
-import '../../../../core/design_system/app_spacing.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 import 'auth_input_formatters.dart';
 import 'auth_text_field.dart';
 
@@ -37,7 +36,6 @@ class _PasswordFieldState extends State<PasswordField> {
 
   @override
   Widget build(BuildContext context) {
-    final c = AppColorScheme.of(context);
     final l = AppLocalizations.of(context)!;
     return AuthTextField(
       controller: widget.controller,
@@ -54,13 +52,11 @@ class _PasswordFieldState extends State<PasswordField> {
       inputFormatters: AuthInputFormatters.password,
       suffix: IconButton(
         tooltip: _obscure ? l.actionShowPassword : l.actionHidePassword,
-        constraints: const BoxConstraints.tightFor(
-            width: AppAuthLayout.minTapTarget, height: AppAuthLayout.minTapTarget),
         onPressed: () => setState(() => _obscure = !_obscure),
         icon: Icon(
           _obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-          color: c.soft,
-          size: AppIconSize.md,
+          color: MsColors.textMuted,
+          size: MsSize.icon,
         ),
       ),
     );

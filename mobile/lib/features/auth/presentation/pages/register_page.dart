@@ -3,8 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/widgets/widgets.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/router/app_router.dart';
 import '../../domain/validation/auth_validators.dart';
@@ -77,7 +76,6 @@ class _RegisterViewState extends State<_RegisterView> {
         eyebrow: l.authEyebrowRegister,
         title: l.registerTitle,
         subtitle: l.registerSubtitle,
-        plateauSize: AppAuthLayout.plateauSizeCompact,
         children: [
           AutofillGroup(
             child: Form(
@@ -97,7 +95,7 @@ class _RegisterViewState extends State<_RegisterView> {
                     validator: localizedValidator(l, AuthValidators.name),
                     onSubmitted: (_) => _f.emailFocus.requestFocus(),
                   ),
-                  const SizedBox(height: AppAuthLayout.fieldGap),
+                  const SizedBox(height: MsSize.md),
                   AuthTextField(
                     controller: _f.email,
                     focusNode: _f.emailFocus,
@@ -109,7 +107,7 @@ class _RegisterViewState extends State<_RegisterView> {
                     validator: localizedValidator(l, AuthValidators.email),
                     onSubmitted: (_) => _f.passwordFocus.requestFocus(),
                   ),
-                  const SizedBox(height: AppAuthLayout.fieldGap),
+                  const SizedBox(height: MsSize.md),
                   PasswordField(
                     controller: _f.password,
                     focusNode: _f.passwordFocus,
@@ -117,21 +115,11 @@ class _RegisterViewState extends State<_RegisterView> {
                     autofillHints: const [AutofillHints.newPassword],
                     validator: localizedValidator(l, AuthValidators.password),
                     onChanged: form.passwordChanged,
-                    onSubmitted: (_) => _f.confirmFocus.requestFocus(),
-                  ),
-                  PasswordStrengthMeter(strength: s.strength),
-                  const SizedBox(height: AppAuthLayout.fieldGap),
-                  PasswordField(
-                    controller: _f.confirm,
-                    focusNode: _f.confirmFocus,
-                    label: l.fieldConfirmPassword,
-                    autofillHints: const [AutofillHints.newPassword],
                     textInputAction: TextInputAction.done,
-                    validator: localizedValidator(
-                        l, (v) => AuthValidators.confirmPassword(v, _f.password.text)),
                     onSubmitted: (_) => _submit(),
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  PasswordStrengthMeter(strength: s.strength),
+                  const SizedBox(height: MsSize.md),
                   TermsCheckbox(
                     value: s.termsAccepted,
                     onChanged: form.setTermsAccepted,
@@ -143,11 +131,11 @@ class _RegisterViewState extends State<_RegisterView> {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.xl),
+          const SizedBox(height: MsSize.xl),
           ListenableBuilder(
             listenable: _f.changes,
             builder: (_, __) => BlocBuilder<AuthBloc, AuthState>(
-              builder: (_, state) => AppPrimaryButton(
+              builder: (_, state) => MsButton(
                 label: l.registerButton,
                 loading: state is AuthLoading,
                 ready: _ready(s),
@@ -155,7 +143,7 @@ class _RegisterViewState extends State<_RegisterView> {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: MsSize.lg),
           AuthFooterLink(
             text: l.registerHasAccount,
             linkText: l.registerLoginLink,

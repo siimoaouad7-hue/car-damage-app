@@ -3,8 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/router/app_router.dart';
 import '../../domain/validation/auth_validators.dart';
@@ -87,7 +86,7 @@ class _LoginPageState extends State<LoginPage> {
                     validator: localizedValidator(l, AuthValidators.email),
                     onSubmitted: (_) => _passFocus.requestFocus(),
                   ),
-                  const SizedBox(height: AppAuthLayout.fieldGap),
+                  const SizedBox(height: MsSize.md),
                   PasswordField(
                     controller: _passCtrl,
                     focusNode: _passFocus,
@@ -104,17 +103,14 @@ class _LoginPageState extends State<LoginPage> {
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () => showAppInfo(context, l.loginForgotSoon),
-              style: TextButton.styleFrom(
-                minimumSize: const Size(0, AppAuthLayout.minTapTarget),
-              ),
-              child: Text(l.loginForgotPassword, style: AppTextStyles.captionLink(context)),
+              child: Text(l.loginForgotPassword, style: MsText.label(context, color: MsColors.goldDark)),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: MsSize.lg),
           ListenableBuilder(
             listenable: Listenable.merge([_emailCtrl, _passCtrl]),
             builder: (_, __) => BlocBuilder<AuthBloc, AuthState>(
-              builder: (_, state) => AppPrimaryButton(
+              builder: (_, state) => MsButton(
                 label: l.loginButton,
                 loading: state is AuthLoading,
                 ready: _checks.allValid,
@@ -122,7 +118,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: MsSize.lg),
           AuthFooterLink(
             text: l.loginNoAccount,
             linkText: l.loginSignUp,

@@ -9,11 +9,10 @@ class RegisterFormFields {
   final name = TextEditingController();
   final email = TextEditingController();
   final password = TextEditingController();
-  final confirm = TextEditingController();
   final nameFocus = FocusNode(), emailFocus = FocusNode();
-  final passwordFocus = FocusNode(), confirmFocus = FocusNode();
+  final passwordFocus = FocusNode();
 
-  List<TextEditingController> get _controllers => [name, email, password, confirm];
+  List<TextEditingController> get _controllers => [name, email, password];
 
   /// Se met à jour à chaque frappe (pour l'état « prêt » du bouton).
   Listenable get changes => Listenable.merge(_controllers);
@@ -23,8 +22,6 @@ class RegisterFormFields {
         FormFieldCheck(nameFocus, () => AuthValidators.name(name.text) == null),
         FormFieldCheck(emailFocus, () => AuthValidators.email(email.text) == null),
         FormFieldCheck(passwordFocus, () => AuthValidators.password(password.text) == null),
-        FormFieldCheck(confirmFocus,
-            () => AuthValidators.confirmPassword(confirm.text, password.text) == null),
       ];
 
   String get normalizedName => AuthValidators.normalizeName(name.text);
@@ -35,7 +32,7 @@ class RegisterFormFields {
     for (final c in _controllers) {
       c.dispose();
     }
-    for (final f in [nameFocus, emailFocus, passwordFocus, confirmFocus]) {
+    for (final f in [nameFocus, emailFocus, passwordFocus]) {
       f.dispose();
     }
   }

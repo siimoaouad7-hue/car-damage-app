@@ -175,7 +175,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerButton.
   ///
   /// In fr, this message translates to:
-  /// **'Créer un compte'**
+  /// **'Créer mon compte'**
   String get registerButton;
 
   /// No description provided for @registerHasAccount.
@@ -549,12 +549,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Numéro de mobile'**
   String get fieldPhone;
-
-  /// No description provided for @fieldConfirmPassword.
-  ///
-  /// In fr, this message translates to:
-  /// **'Confirmer le mot de passe'**
-  String get fieldConfirmPassword;
 
   /// No description provided for @errorPasswordMismatch.
   ///

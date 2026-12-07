@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../../core/design_system/app_colors.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 
-/// Champ « ligne fine » premium : label flottant, icône fine, trait qui
-/// passe à la couleur d’accent au focus (animé par Flutter), erreur sous le champ,
-/// validation au fil de la saisie après la première interaction.
+/// Champ blanc arrondi : label flottant, icône, contour or foncé au focus,
+/// erreur sous le champ, validation au fil de la saisie après la première
+/// interaction.
 class AuthTextField extends StatelessWidget {
   const AuthTextField({
     super.key,
@@ -47,16 +45,16 @@ class AuthTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = AppColorScheme.of(context);
-    UnderlineInputBorder line(Color color, double width) => UnderlineInputBorder(
+    OutlineInputBorder border(Color color, [double width = 1]) => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(MsSize.radiusSm),
           borderSide: BorderSide(color: color, width: width),
         );
-    // Couleur selon l'état : accent au focus, rouge si erreur, sinon doux.
-    Color tint(Set<WidgetState> s, Color idle) => s.contains(WidgetState.error)
-        ? AppColorScheme.errorText
+    // Couleur selon l'état : rouge si erreur, or foncé au focus, sinon discret.
+    Color tint(Set<WidgetState> s) => s.contains(WidgetState.error)
+        ? MsColors.damage
         : s.contains(WidgetState.focused)
-            ? c.accentUi
-            : idle;
+            ? MsColors.goldDark
+            : MsColors.textMuted;
 
     return TextFormField(
       controller: controller,
@@ -73,28 +71,26 @@ class AuthTextField extends StatelessWidget {
       enableSuggestions: !obscure,
       autocorrect: false,
       inputFormatters: inputFormatters,
-      cursorColor: c.accentUi,
-      style: AppTextStyles.formInput(context).copyWith(letterSpacing: letterSpacing),
+      cursorColor: MsColors.goldDark,
+      style: MsText.body(context, color: MsColors.black).copyWith(letterSpacing: letterSpacing),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: AppTextStyles.formLabel(context).copyWith(color: c.muted),
-        floatingLabelStyle: WidgetStateTextStyle.resolveWith((s) =>
-            AppTextStyles.formLabel(context).copyWith(color: tint(s, c.muted))),
-        prefixIcon: Icon(icon, size: AppIconSize.md),
-        prefixIconColor: WidgetStateColor.resolveWith((s) => tint(s, c.soft)),
+        labelStyle: MsText.body(context, color: MsColors.textMuted),
+        floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+            (s) => MsText.label(context, color: tint(s))),
+        prefixIcon: Icon(icon, size: MsSize.icon),
+        prefixIconColor: WidgetStateColor.resolveWith(tint),
         prefixText: prefixText,
-        prefixStyle: AppTextStyles.formInput(context).copyWith(color: c.muted),
+        prefixStyle: MsText.body(context, color: MsColors.textMuted),
         suffixIcon: suffix,
-        isDense: true,
-        filled: false,
-        contentPadding: const EdgeInsetsDirectional.symmetric(
-            vertical: AppAuthLayout.fieldPaddingV),
-        enabledBorder: line(c.line, AppAuthLayout.underline),
-        focusedBorder: line(c.accentUi, AppAuthLayout.underlineFocused),
-        errorBorder: line(AppColorScheme.errorText, AppAuthLayout.underline),
-        focusedErrorBorder:
-            line(AppColorScheme.errorText, AppAuthLayout.underlineFocused),
-        errorStyle: AppTextStyles.fieldError(context),
+        filled: true,
+        fillColor: MsColors.card,
+        contentPadding: const EdgeInsetsDirectional.symmetric(vertical: MsSize.lg),
+        enabledBorder: border(MsColors.border),
+        focusedBorder: border(MsColors.goldDark, 1.5),
+        errorBorder: border(MsColors.damage),
+        focusedErrorBorder: border(MsColors.damage, 1.5),
+        errorStyle: MsText.caption(context, color: MsColors.damage),
         errorMaxLines: 2,
       ),
     );

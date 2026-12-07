@@ -1,32 +1,21 @@
 import 'package:flutter/material.dart';
-import '../app_colors.dart';
-import '../app_spacing.dart';
-import '../app_text_styles.dart';
+import 'ms/ms.dart';
 
-/// Affiche un message d'erreur flottant (rouge réservé aux erreurs).
-void showAppError(BuildContext context, String message) {
+/// Affiche un message d'erreur flottant (rouge « dégât » réservé aux erreurs).
+void showAppError(BuildContext context, String message) =>
+    _show(context, message, MsColors.damage, MsColors.white);
+
+/// Affiche une information neutre (noir de la charte).
+void showAppInfo(BuildContext context, String message) =>
+    _show(context, message, MsColors.black, MsColors.white);
+
+void _show(BuildContext context, String message, Color bg, Color fg) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
-      content: Text(
-        message,
-        style: AppTextStyles.caption(context).copyWith(color: AppColorScheme.errorBg),
-      ),
-      backgroundColor: AppColorScheme.errorText,
+      content: Text(message, style: MsText.label(context, color: fg)),
+      backgroundColor: bg,
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
-    ));
-}
-
-/// Affiche une information neutre (palette de l'app, pas de rouge).
-void showAppInfo(BuildContext context, String message) {
-  final c = AppColorScheme.of(context);
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(message, style: AppTextStyles.caption(context).copyWith(color: c.btnFg)),
-      backgroundColor: c.btnBg,
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MsSize.radiusSm)),
     ));
 }

@@ -45,7 +45,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerSubtitle => 'Create your personal space';
 
   @override
-  String get registerButton => 'Create account';
+  String get registerButton => 'Create my account';
 
   @override
   String get registerHasAccount => 'Already have an account? ';
@@ -248,9 +248,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldPhone => 'Mobile number';
-
-  @override
-  String get fieldConfirmPassword => 'Confirm password';
 
   @override
   String get errorPasswordMismatch => 'Passwords do not match';
