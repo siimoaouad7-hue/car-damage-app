@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'package:car_damage_app/core/design_system/ms_theme.dart';
 import 'package:car_damage_app/core/error/failures.dart';
+import 'package:car_damage_app/features/estimation/domain/entities/error_report.dart';
 import 'package:car_damage_app/features/estimation/domain/entities/estimation.dart';
 import 'package:car_damage_app/features/estimation/domain/repositories/estimation_repository.dart';
 import 'package:car_damage_app/features/estimation/domain/usecases/analyze_damage.dart';
@@ -22,6 +23,8 @@ class _Repo implements EstimationRepository {
   Future<Estimation> analyze({required List<int> imageBytes, required String filename}) => answer.future;
   @override
   Future<List<Estimation>> myEstimations() async => const [];
+  @override
+  Future<void> report(ErrorReport report) async {}
 }
 
 Future<_Repo> _open(WidgetTester t) async {

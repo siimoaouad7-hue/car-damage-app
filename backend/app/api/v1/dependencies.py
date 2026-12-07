@@ -17,6 +17,8 @@ from app.domain.use_cases.auth import LoginUserUseCase, RegisterUserUseCase
 from app.domain.use_cases.chat import ChatWithAssistantUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase, GetUserEstimationsUseCase
 from app.domain.use_cases.parts import GetPartUseCase, ListPartsUseCase
+from app.domain.use_cases.report_error import ReportEstimationErrorUseCase
+from app.infrastructure.database.error_report_repository import SqlErrorReportRepository
 from app.infrastructure.database.estimation_repository import SqlEstimationRepository
 from app.infrastructure.database.part_repository import SqlPartRepository
 from app.infrastructure.database.user_repository import SqlUserRepository
@@ -68,6 +70,12 @@ def get_user_estimations_use_case(db: AsyncSession = Depends(get_db)) -> GetUser
 
 def get_estimation_use_case(db: AsyncSession = Depends(get_db)) -> GetEstimationUseCase:
     return GetEstimationUseCase(SqlEstimationRepository(db))
+
+
+def get_report_error_use_case(db: AsyncSession = Depends(get_db)) -> ReportEstimationErrorUseCase:
+    return ReportEstimationErrorUseCase(
+        GetEstimationUseCase(SqlEstimationRepository(db)), SqlErrorReportRepository(db)
+    )
 
 
 # ── Pièces ────────────────────────────────────────────────────────────────────

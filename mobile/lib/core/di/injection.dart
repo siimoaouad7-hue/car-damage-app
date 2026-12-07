@@ -38,6 +38,8 @@ import '../../features/estimation/data/repositories/estimation_repository_impl.d
 import '../../features/estimation/domain/repositories/estimation_repository.dart';
 import '../../features/estimation/domain/usecases/analyze_damage.dart';
 import '../../features/estimation/domain/usecases/get_my_estimations.dart';
+import '../../features/estimation/domain/usecases/report_estimation_error.dart';
+import '../../features/estimation/presentation/cubit/report_error_cubit.dart';
 import '../../features/estimation/presentation/bloc/estimation_bloc.dart';
 import '../../features/garages/data/repositories/sample_garage_repository.dart';
 import '../../features/garages/domain/repositories/garage_repository.dart';
@@ -111,6 +113,8 @@ Future<void> setupInjection() async {
         () => EstimationRepositoryImpl(getIt<EstimationRemoteDataSource>()))
     ..registerLazySingleton(() => AnalyzeDamage(getIt<EstimationRepository>()))
     ..registerLazySingleton(() => GetMyEstimations(getIt<EstimationRepository>()))
+    ..registerLazySingleton(() => ReportEstimationError(getIt<EstimationRepository>()))
+    ..registerFactory<ReportErrorCubit>(() => ReportErrorCubit(getIt<ReportEstimationError>()))
     ..registerFactory<EstimationBloc>(
         () => EstimationBloc(analyzeDamage: getIt<AnalyzeDamage>()))
     ..registerFactory<HistoryCubit>(() => HistoryCubit(getIt<GetMyEstimations>()))

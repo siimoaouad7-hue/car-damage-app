@@ -28,3 +28,15 @@ class InvalidImageError(DomainError):
     def __init__(self, code: str):
         super().__init__(code)
         self.code = code
+
+
+class AlreadyReportedError(DomainError):
+    """Un signalement existe déjà pour cette estimation (un seul autorisé)."""
+
+
+class InvalidReportError(DomainError):
+    """Signalement refusé. `code` : report_kind_required."""
+
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code

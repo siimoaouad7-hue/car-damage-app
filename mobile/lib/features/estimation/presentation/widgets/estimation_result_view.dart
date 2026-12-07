@@ -7,6 +7,7 @@ import '../../../home/presentation/cubit/home_tab_cubit.dart';
 import '../../domain/entities/estimation.dart';
 import 'damage_photo.dart';
 import 'estimation_summary.dart';
+import 'report_error_sheet.dart';
 
 /// Écran 8 — Estimation : photo annotée sur fond noir, puis une feuille
 /// claire avec le résumé et les boutons « Une question » / « Garagistes ».
@@ -77,6 +78,13 @@ class EstimationResultView extends StatelessWidget {
             ]),
             const SizedBox(height: MsSize.sm),
             Center(child: MsLink(label: l.resultNewPhoto, onTap: onRestart)),
+            Center(
+              child: MsLink(
+                label: l.reportOpen,
+                color: MsColors.textSecondary,
+                onTap: () => showReportErrorSheet(context, estimation.id, preview),
+              ),
+            ),
           ]),
         ),
       ),

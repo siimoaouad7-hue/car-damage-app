@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Float, Boolean, DateTime, ForeignKey, Integer
+from sqlalchemy import JSON, Column, String, Float, Boolean, DateTime, ForeignKey, Integer
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from uuid import uuid4
@@ -59,3 +59,18 @@ class EstimationLineModel(Base):
     price_used = Column(Float, nullable=False)
 
     estimation = relationship("EstimationModel", back_populates="lines")
+
+
+class ErrorReportModel(Base):
+    """Signalement « Ce n'est pas correct » : un seul par estimation (unique)."""
+    __tablename__ = "error_reports"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    estimation_id = Column(String, ForeignKey("estimations.id"), nullable=False, unique=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False)
+    kinds = Column(JSON, nullable=False)           # ["false_damage", …]
+    points = Column(JSON, nullable=False)          # [[x, y], …] de 0 à 1
+    comment = Column(String, nullable=False, default="")
+    photo_url = Column(String, nullable=True)      # seulement avec l'accord de l'utilisateur
+    status = Column(String, nullable=False, default="pending")  # vérification humaine
+    created_at = Column(DateTime, default=datetime.utcnow)

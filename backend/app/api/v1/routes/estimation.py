@@ -6,11 +6,13 @@ from app.api.v1.dependencies import (
     get_analyze_use_case,
     get_current_user,
     get_estimation_use_case,
+    get_report_error_use_case,
     get_user_estimations_use_case,
 )
-from app.api.v1.schemas.estimation import EstimationOut
+from app.api.v1.schemas.estimation import ErrorReportIn, ErrorReportOut, EstimationOut
 from app.domain.use_cases.analyze_damage import MAX_IMAGE_BYTES, AnalyzeDamageUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase, GetUserEstimationsUseCase
+from app.domain.use_cases.report_error import ReportEstimationErrorUseCase
 
 router = APIRouter()
 
@@ -42,3 +44,20 @@ async def get_estimation(
     use_case: GetEstimationUseCase = Depends(get_estimation_use_case),
 ):
     return await use_case.execute(user_id, estimation_id)
+
+
+@router.post("/{estimation_id}/reports", response_model=ErrorReportOut, status_code=201)
+async def report_error(
+    estimation_id: str,
+    body: ErrorReportIn,
+    user_id: str = Depends(get_current_user),
+    use_case: ReportEstimationErrorUseCase = Depends(get_report_error_use_case),
+):
+    return await use_case.execute(
+        user_id=user_id,
+        estimation_id=estimation_id,
+        kinds=list(body.kinds),
+        points=body.points,
+        comment=body.comment,
+        photo_consent=body.photo_consent,
+    )

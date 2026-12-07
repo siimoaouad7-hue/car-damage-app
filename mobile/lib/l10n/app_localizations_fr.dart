@@ -544,4 +544,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatMicSoon => 'Le micro arrive bientôt.';
+
+  @override
+  String get reportOpen => 'Ce n\'est pas correct ?';
+
+  @override
+  String get reportTitle => 'Qu\'est-ce qui ne va pas ?';
+
+  @override
+  String get reportFalseDamage => 'Ce dégât n\'existe pas';
+
+  @override
+  String get reportMissingDamage => 'Il manque un dégât';
+
+  @override
+  String get reportWrongPart => 'Mauvaise pièce';
+
+  @override
+  String get reportTapHint =>
+      'Touchez la photo pour montrer le dégât oublié (5 points au maximum).';
+
+  @override
+  String get reportComment => 'Commentaire (facultatif)';
+
+  @override
+  String get reportConsent =>
+      'J\'accepte que ma photo serve à améliorer MaScan';
+
+  @override
+  String get reportSend => 'Envoyer';
+
+  @override
+  String get reportThanks => 'Merci, votre signalement a été envoyé.';
+
+  @override
+  String get reportAlreadySent => 'Vous avez déjà signalé cette estimation.';
 }

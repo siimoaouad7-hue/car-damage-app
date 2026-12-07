@@ -10,10 +10,12 @@ from fastapi.responses import JSONResponse
 
 from app.core.validation import RULE_CODES
 from app.domain.exceptions import (
+    AlreadyReportedError,
     DomainError,
     EmailAlreadyUsedError,
     InvalidCredentialsError,
     InvalidImageError,
+    InvalidReportError,
     InvalidTokenError,
     NotFoundError,
 )
@@ -23,6 +25,7 @@ _STATUS = {
     InvalidCredentialsError: (401, "Email ou mot de passe incorrect"),
     InvalidTokenError: (401, "Token invalide"),
     NotFoundError: (404, "Ressource introuvable"),
+    AlreadyReportedError: (409, "Estimation déjà signalée"),
 }
 
 
@@ -31,6 +34,10 @@ async def _domain_error_handler(_: Request, exc: DomainError) -> JSONResponse:
         # Même format que les autres refus 422 : l'app traduit le code.
         return JSONResponse(status_code=422, content={
             "detail": "Photo refusée", "errors": [{"field": "file", "code": exc.code}],
+        })
+    if isinstance(exc, InvalidReportError):
+        return JSONResponse(status_code=422, content={
+            "detail": "Signalement refusé", "errors": [{"field": "kinds", "code": exc.code}],
         })
     status, detail = _STATUS.get(type(exc), (400, "Requête invalide"))
     headers = {"WWW-Authenticate": "Bearer"} if isinstance(exc, InvalidTokenError) else None

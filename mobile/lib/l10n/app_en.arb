@@ -161,5 +161,16 @@
   "garageSendTip": "Send your estimate to the garage before you come.",
   "chatLastEstimation": "Your latest estimate",
   "chatMic": "Voice message",
-  "chatMicSoon": "Voice input is coming soon."
+  "chatMicSoon": "Voice input is coming soon.",
+  "reportOpen": "Is this not right?",
+  "reportTitle": "What is wrong?",
+  "reportFalseDamage": "This damage doesn't exist",
+  "reportMissingDamage": "A damage is missing",
+  "reportWrongPart": "Wrong part",
+  "reportTapHint": "Tap the photo to show the missed damage (up to 5 points).",
+  "reportComment": "Comment (optional)",
+  "reportConsent": "I agree that my photo may be used to improve MaScan",
+  "reportSend": "Send",
+  "reportThanks": "Thank you, your report has been sent.",
+  "reportAlreadySent": "You have already reported this estimate."
 }

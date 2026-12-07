@@ -161,5 +161,16 @@
   "garageSendTip": "أرسل تقديرك إلى الورشة قبل القدوم.",
   "chatLastEstimation": "آخر تقدير لك",
   "chatMic": "رسالة صوتية",
-  "chatMicSoon": "الميكروفون قريبًا."
+  "chatMicSoon": "الميكروفون قريبًا.",
+  "reportOpen": "هل هذا غير صحيح؟",
+  "reportTitle": "ما المشكلة؟",
+  "reportFalseDamage": "هذا الضرر غير موجود",
+  "reportMissingDamage": "هناك ضرر ناقص",
+  "reportWrongPart": "قطعة خاطئة",
+  "reportTapHint": "المس الصورة لتحديد الضرر المنسي (5 نقاط كحد أقصى).",
+  "reportComment": "تعليق (اختياري)",
+  "reportConsent": "أوافق على استخدام صورتي لتحسين MaScan",
+  "reportSend": "إرسال",
+  "reportThanks": "شكرًا، تم إرسال بلاغك.",
+  "reportAlreadySent": "لقد أبلغت عن هذا التقدير من قبل."
 }

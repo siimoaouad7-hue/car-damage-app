@@ -537,4 +537,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatMicSoon => 'Voice input is coming soon.';
+
+  @override
+  String get reportOpen => 'Is this not right?';
+
+  @override
+  String get reportTitle => 'What is wrong?';
+
+  @override
+  String get reportFalseDamage => 'This damage doesn\'t exist';
+
+  @override
+  String get reportMissingDamage => 'A damage is missing';
+
+  @override
+  String get reportWrongPart => 'Wrong part';
+
+  @override
+  String get reportTapHint =>
+      'Tap the photo to show the missed damage (up to 5 points).';
+
+  @override
+  String get reportComment => 'Comment (optional)';
+
+  @override
+  String get reportConsent =>
+      'I agree that my photo may be used to improve MaScan';
+
+  @override
+  String get reportSend => 'Send';
+
+  @override
+  String get reportThanks => 'Thank you, your report has been sent.';
+
+  @override
+  String get reportAlreadySent => 'You have already reported this estimate.';
 }

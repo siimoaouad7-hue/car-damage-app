@@ -63,6 +63,10 @@ Côté serveur : un signalement lié à l'estimation (type d'erreur, points touc
 commentaire, accord oui/non). La photo n'entre dans la file d'entraînement que si
 l'accord est coché, **après vérification par un humain**, plaque et visages floutés.
 
+Règles ajoutées le 7/12/2026 : sans accord, la photo n'est **pas** rattachée au
+signalement (seulement les cases, les points et le commentaire) ; **un seul
+signalement par estimation**, pour éviter les abus.
+
 Architecture : un nouveau use case (`ReportEstimationErrorUseCase`) derrière une
 interface de repository, comme les autres ; textes dans les 3 fichiers ARB.
 

@@ -1,3 +1,4 @@
+import '../../domain/entities/error_report.dart';
 import '../../domain/entities/estimation.dart';
 import '../../domain/repositories/estimation_repository.dart';
 import '../datasources/estimation_remote_data_source.dart';
@@ -12,4 +13,7 @@ class EstimationRepositoryImpl implements EstimationRepository {
 
   @override
   Future<List<Estimation>> myEstimations() => _remote.myEstimations();
+
+  @override
+  Future<void> report(ErrorReport report) => _remote.report(report);
 }

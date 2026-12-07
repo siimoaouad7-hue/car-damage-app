@@ -230,5 +230,16 @@
   "garageSendTip": "Envoyez votre estimation au garage avant de venir.",
   "chatLastEstimation": "Votre dernière estimation",
   "chatMic": "Message vocal",
-  "chatMicSoon": "Le micro arrive bientôt."
+  "chatMicSoon": "Le micro arrive bientôt.",
+  "reportOpen": "Ce n'est pas correct ?",
+  "reportTitle": "Qu'est-ce qui ne va pas ?",
+  "reportFalseDamage": "Ce dégât n'existe pas",
+  "reportMissingDamage": "Il manque un dégât",
+  "reportWrongPart": "Mauvaise pièce",
+  "reportTapHint": "Touchez la photo pour montrer le dégât oublié (5 points au maximum).",
+  "reportComment": "Commentaire (facultatif)",
+  "reportConsent": "J'accepte que ma photo serve à améliorer MaScan",
+  "reportSend": "Envoyer",
+  "reportThanks": "Merci, votre signalement a été envoyé.",
+  "reportAlreadySent": "Vous avez déjà signalé cette estimation."
 }

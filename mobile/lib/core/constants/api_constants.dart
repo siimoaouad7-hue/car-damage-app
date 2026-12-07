@@ -12,6 +12,7 @@ abstract final class ApiConstants {
   static const authRegister = '/auth/register';
   static const estimationAnalyze = '/estimations/analyze';
   static const myEstimations = '/estimations/user/me';
+  static String estimationReports(String id) => '/estimations/$id/reports';
   static const chat = '/chat/';
   static const parts = '/parts/';
 }

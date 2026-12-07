@@ -1071,6 +1071,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le micro arrive bientôt.'**
   String get chatMicSoon;
+
+  /// No description provided for @reportOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce n\'est pas correct ?'**
+  String get reportOpen;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu\'est-ce qui ne va pas ?'**
+  String get reportTitle;
+
+  /// No description provided for @reportFalseDamage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce dégât n\'existe pas'**
+  String get reportFalseDamage;
+
+  /// No description provided for @reportMissingDamage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il manque un dégât'**
+  String get reportMissingDamage;
+
+  /// No description provided for @reportWrongPart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mauvaise pièce'**
+  String get reportWrongPart;
+
+  /// No description provided for @reportTapHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez la photo pour montrer le dégât oublié (5 points au maximum).'**
+  String get reportTapHint;
+
+  /// No description provided for @reportComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaire (facultatif)'**
+  String get reportComment;
+
+  /// No description provided for @reportConsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte que ma photo serve à améliorer MaScan'**
+  String get reportConsent;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get reportSend;
+
+  /// No description provided for @reportThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, votre signalement a été envoyé.'**
+  String get reportThanks;
+
+  /// No description provided for @reportAlreadySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà signalé cette estimation.'**
+  String get reportAlreadySent;
 }
 
 class _AppLocalizationsDelegate

@@ -540,4 +540,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatMicSoon => 'الميكروفون قريبًا.';
+
+  @override
+  String get reportOpen => 'هل هذا غير صحيح؟';
+
+  @override
+  String get reportTitle => 'ما المشكلة؟';
+
+  @override
+  String get reportFalseDamage => 'هذا الضرر غير موجود';
+
+  @override
+  String get reportMissingDamage => 'هناك ضرر ناقص';
+
+  @override
+  String get reportWrongPart => 'قطعة خاطئة';
+
+  @override
+  String get reportTapHint =>
+      'المس الصورة لتحديد الضرر المنسي (5 نقاط كحد أقصى).';
+
+  @override
+  String get reportComment => 'تعليق (اختياري)';
+
+  @override
+  String get reportConsent => 'أوافق على استخدام صورتي لتحسين MaScan';
+
+  @override
+  String get reportSend => 'إرسال';
+
+  @override
+  String get reportThanks => 'شكرًا، تم إرسال بلاغك.';
+
+  @override
+  String get reportAlreadySent => 'لقد أبلغت عن هذا التقدير من قبل.';
 }

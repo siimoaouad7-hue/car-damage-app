@@ -2,6 +2,8 @@
 
 Grâce à l'inversion des dépendances, les use cases se testent sans base de
 données, sans YOLO, sans Cloudinary et sans Claude."""
+from app.domain.entities.error_report import ErrorReport
+from app.domain.repositories.error_report_repository import AbstractErrorReportRepository
 from datetime import datetime
 from typing import Dict, List, Optional
 
@@ -115,3 +117,15 @@ class FakeAssistant(ChatAssistant):
     async def reply(self, user_message, history, estimation_context=""):
         self.calls.append((user_message, history, estimation_context))
         return "ok"
+
+
+class FakeReports(AbstractErrorReportRepository):
+    def __init__(self):
+        self.saved: List[ErrorReport] = []
+
+    async def save(self, report):
+        self.saved.append(report)
+        return report
+
+    async def exists_for_estimation(self, estimation_id):
+        return any(r.estimation_id == estimation_id for r in self.saved)
