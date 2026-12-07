@@ -396,10 +396,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorPasswordMax => '64 حرفًا كحد أقصى';
 
   @override
-  String get errorPasswordLetterDigit => 'حرف واحد ورقم واحد على الأقل';
+  String get errorPasswordCommon => 'كلمة المرور شائعة جدًا، اختر كلمة أخرى';
 
   @override
-  String get errorPasswordEdgeSpaces => 'بدون مسافة في البداية أو النهاية';
+  String get errorPasswordEdgeSpaces =>
+      'يجب ألا تبدأ كلمة المرور أو تنتهي بمسافة';
 
   @override
   String get errorNameLong => '50 حرفًا كحد أقصى';

@@ -394,10 +394,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorPasswordMax => '64 characters maximum';
 
   @override
-  String get errorPasswordLetterDigit => 'At least one letter and one digit';
+  String get errorPasswordCommon =>
+      'Password too common, please choose another one';
 
   @override
-  String get errorPasswordEdgeSpaces => 'No space at the start or end';
+  String get errorPasswordEdgeSpaces =>
+      'The password can\'t start or end with a space';
 
   @override
   String get errorNameLong => '50 characters maximum';

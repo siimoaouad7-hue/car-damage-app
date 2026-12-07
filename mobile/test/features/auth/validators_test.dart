@@ -49,11 +49,16 @@ void main() {
   group('mot de passe (inscription)', () {
     test('vide', () => expect(AuthValidators.password(''), AuthFieldError.required));
     test('trop court', () => expect(AuthValidators.password('abc1234'), AuthFieldError.passwordTooShort));
-    test('8 caractères lettre + chiffre', () => expect(AuthValidators.password('abcdefg1'), isNull));
-    test('sans chiffre', () =>
-        expect(AuthValidators.password('abcdefgh'), AuthFieldError.passwordNeedsLetterAndDigit));
-    test('sans lettre', () =>
-        expect(AuthValidators.password('12345678'), AuthFieldError.passwordNeedsLetterAndDigit));
+    test('8 caractères suffisent', () => expect(AuthValidators.password('abcdefg1'), isNull));
+    test('lettres seules ou chiffres seuls permis', () {
+      expect(AuthValidators.password('tigrebleu'), isNull);
+      expect(AuthValidators.password('93710582'), isNull);
+    });
+    test('mot de passe trop courant refusé, majuscules ou non', () {
+      expect(AuthValidators.password('123456789'), AuthFieldError.passwordCommon);
+      expect(AuthValidators.password('Azerty123'), AuthFieldError.passwordCommon);
+      expect(AuthValidators.password('motdepasse'), AuthFieldError.passwordCommon);
+    });
     test('espaces aux bords', () {
       expect(AuthValidators.password(' abcdefg1'), AuthFieldError.passwordEdgeSpaces);
       expect(AuthValidators.password('abcdefg1 '), AuthFieldError.passwordEdgeSpaces);
@@ -92,7 +97,7 @@ void main() {
 
   test('codes partagés avec le serveur', () {
     expect(AuthFieldError.fromCode('email_invalid'), AuthFieldError.emailInvalid);
-    expect(AuthFieldError.fromCode('password_letter_digit'), AuthFieldError.passwordNeedsLetterAndDigit);
+    expect(AuthFieldError.fromCode('password_common'), AuthFieldError.passwordCommon);
     expect(AuthFieldError.fromCode('inconnu'), isNull);
     expect(AuthFieldError.values.map((e) => e.code).toSet().length, AuthFieldError.values.length);
   });

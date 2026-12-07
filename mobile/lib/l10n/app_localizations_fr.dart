@@ -399,10 +399,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get errorPasswordMax => '64 caractères maximum';
 
   @override
-  String get errorPasswordLetterDigit => 'Au moins une lettre et un chiffre';
+  String get errorPasswordCommon =>
+      'Mot de passe trop courant, choisissez-en un autre';
 
   @override
-  String get errorPasswordEdgeSpaces => 'Pas d\'espace au début ni à la fin';
+  String get errorPasswordEdgeSpaces =>
+      'Le mot de passe ne doit pas commencer ni finir par un espace';
 
   @override
   String get errorNameLong => '50 caractères maximum';

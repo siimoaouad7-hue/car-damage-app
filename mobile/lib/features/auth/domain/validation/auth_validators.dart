@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'auth_field_error.dart';
+import 'common_passwords.dart';
 import 'moroccan_phone.dart';
 
 /// Validateurs purs (sans Flutter) : faciles à tester et réutilisables
@@ -34,7 +35,6 @@ abstract final class AuthValidators {
   static final nameAllowedChars = RegExp(r"[\p{L}\p{M} '’-]", unicode: true);
   static final _nameOnlyAllowed = RegExp(r"^[\p{L}\p{M} '’-]+$", unicode: true);
   static final _letter = RegExp(r'\p{L}', unicode: true);
-  static final _digit = RegExp(r'\d');
   static final _spaces = RegExp(r'\s+');
   static final _otp = RegExp(r'^\d{6}$');
 
@@ -77,9 +77,7 @@ abstract final class AuthValidators {
     if (v.length > passwordMaxLength || utf8.encode(v).length > passwordMaxBytes) {
       return AuthFieldError.passwordTooLong;
     }
-    return (_letter.hasMatch(v) && _digit.hasMatch(v))
-        ? null
-        : AuthFieldError.passwordNeedsLetterAndDigit;
+    return commonPasswords.contains(v.toLowerCase()) ? AuthFieldError.passwordCommon : null;
   }
 
   /// Mot de passe à la CONNEXION : seulement « non vide ». Les comptes

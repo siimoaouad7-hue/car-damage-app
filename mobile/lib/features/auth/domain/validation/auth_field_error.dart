@@ -10,7 +10,7 @@ enum AuthFieldError {
   phoneInvalid('phone_invalid'),
   passwordTooShort('password_too_short'),
   passwordTooLong('password_too_long'),
-  passwordNeedsLetterAndDigit('password_letter_digit'),
+  passwordCommon('password_common'),
   passwordEdgeSpaces('password_edge_spaces'),
   passwordMismatch('password_mismatch'),
   nameTooShort('name_too_short'),

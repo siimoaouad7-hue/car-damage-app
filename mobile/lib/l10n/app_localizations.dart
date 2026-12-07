@@ -826,16 +826,16 @@ abstract class AppLocalizations {
   /// **'64 caractères maximum'**
   String get errorPasswordMax;
 
-  /// No description provided for @errorPasswordLetterDigit.
+  /// No description provided for @errorPasswordCommon.
   ///
   /// In fr, this message translates to:
-  /// **'Au moins une lettre et un chiffre'**
-  String get errorPasswordLetterDigit;
+  /// **'Mot de passe trop courant, choisissez-en un autre'**
+  String get errorPasswordCommon;
 
   /// No description provided for @errorPasswordEdgeSpaces.
   ///
   /// In fr, this message translates to:
-  /// **'Pas d\'espace au début ni à la fin'**
+  /// **'Le mot de passe ne doit pas commencer ni finir par un espace'**
   String get errorPasswordEdgeSpaces;
 
   /// No description provided for @errorNameLong.

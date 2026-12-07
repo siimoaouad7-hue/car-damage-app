@@ -10,7 +10,7 @@ extension AuthFieldErrorText on AuthFieldError {
         AuthFieldError.phoneInvalid => l.errorPhoneInvalid,
         AuthFieldError.passwordTooShort => l.errorPasswordMin,
         AuthFieldError.passwordTooLong => l.errorPasswordMax,
-        AuthFieldError.passwordNeedsLetterAndDigit => l.errorPasswordLetterDigit,
+        AuthFieldError.passwordCommon => l.errorPasswordCommon,
         AuthFieldError.passwordEdgeSpaces => l.errorPasswordEdgeSpaces,
         AuthFieldError.passwordMismatch => l.errorPasswordMismatch,
         AuthFieldError.nameTooShort => l.errorNameShort,
