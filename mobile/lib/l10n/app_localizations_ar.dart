@@ -131,25 +131,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get estimationEyebrow => 'خبرة جديدة';
-
-  @override
-  String get estimationTitle => 'التقدير';
-
-  @override
-  String get estimationSubtitle => 'صوّر الأضرار الظاهرة على سيارتك';
-
-  @override
-  String get estimationPlaceholder => 'التقط أو اختر صورة للسيارة المتضررة';
-
-  @override
   String get estimationTakePhoto => 'التقاط صورة';
-
-  @override
-  String get estimationFromGallery => 'الاختيار من المعرض';
-
-  @override
-  String get estimationAnalyzing => 'جارٍ التحليل…';
 
   @override
   String get estimationNewParts => 'قطع جديدة';
@@ -162,9 +144,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get estimationNoDamage => 'لم يُكتشف أي ضرر في هذه الصورة.';
-
-  @override
-  String get estimationRestart => 'تقدير جديد';
 
   @override
   String get severityLight => 'خفيف';
@@ -183,9 +162,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get historyDetail => 'تفاصيل التقدير';
-
-  @override
-  String get historyTotal => 'المجموع';
 
   @override
   String get chatTitle => 'المساعد';
@@ -218,11 +194,6 @@ class AppLocalizationsAr extends AppLocalizations {
       zero: 'لا توجد قطع',
     );
     return '$_temp0';
-  }
-
-  @override
-  String estimationConfidence(String value) {
-    return 'الثقة $value';
   }
 
   @override
@@ -280,9 +251,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeGallery => 'المعرض';
-
-  @override
-  String get homeQuickSettings => 'الإعدادات';
 
   @override
   String get resultTitle => 'تقديرك';

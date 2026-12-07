@@ -83,7 +83,7 @@ Règle d'or : les dépendances pointent vers le domain. Le domain ne connaît ni
 ni FastAPI, ni SQLAlchemy, ni Firebase, ni YOLO, ni Cloudinary.
 
 ### Mobile (mobile/lib/)
-- core/design_system/ : AppColors, AppTextStyles, AppSpacing, AppDurations, AppTheme, widgets/
+- core/design_system/ : MsColors (ms_colors.dart), ms_theme.dart (MsSize, MsDurations, MsText, MsTheme, MsImages), widgets/ms/
 - core/di/ : injection de dépendances get_it (seul endroit où on instancie les services)
 - core/network/ : client Dio + intercepteur du token
 - core/storage/ : interface + implémentation du stockage sécurisé

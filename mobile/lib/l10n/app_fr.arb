@@ -46,25 +46,17 @@
       }
     }
   },
-  "estimationEyebrow": "NOUVELLE EXPERTISE",
-  "estimationTitle": "Estimation",
-  "estimationSubtitle": "Photographiez les dégâts de votre véhicule",
-  "estimationPlaceholder": "Prenez ou choisissez une photo du véhicule endommagé",
   "estimationTakePhoto": "Prendre une photo",
-  "estimationFromGallery": "Choisir depuis la galerie",
-  "estimationAnalyzing": "Analyse en cours…",
   "estimationNewParts": "Pièces neuves",
   "estimationUsedParts": "Bonne occasion",
   "estimationDamages": "Dégâts détectés",
   "estimationNoDamage": "Aucun dégât détecté sur cette photo.",
-  "estimationRestart": "Nouvelle estimation",
   "severityLight": "Léger",
   "severityModerate": "Modéré",
   "severitySevere": "Important",
   "historySubtitle": "Vos estimations précédentes",
   "historyEmpty": "Aucune estimation pour l'instant. Prenez une photo pour commencer.",
   "historyDetail": "Détail de l'estimation",
-  "historyTotal": "Total",
   "chatTitle": "Assistant",
   "chatSubtitle": "Votre expert carrosserie",
   "chatEmpty": "Posez vos questions sur la carrosserie et le prix des pièces au Maroc.",
@@ -79,14 +71,6 @@
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "estimationConfidence": "Confiance {value}",
-  "@estimationConfidence": {
-    "placeholders": {
-      "value": {
-        "type": "String"
       }
     }
   },
@@ -115,7 +99,6 @@
   "actionShowPassword": "Afficher le mot de passe",
   "actionHidePassword": "Masquer le mot de passe",
   "homeGallery": "Galerie",
-  "homeQuickSettings": "Réglages",
   "resultTitle": "Votre estimation",
   "resultTotalLabel": "Total estimé",
   "resultNewPhoto": "Nouvelle photo",

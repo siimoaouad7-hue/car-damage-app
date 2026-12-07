@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import '../app_colors.dart';
-import '../app_spacing.dart';
-import '../app_text_styles.dart';
-import 'app_button.dart';
+import 'ms/ms.dart';
 
-/// Message centré (vide, erreur, chargement) avec icône fine et action.
+/// Message centré (vide, erreur, chargement) avec icône et action.
 class AppStateMessage extends StatelessWidget {
   const AppStateMessage({
     super.key,
@@ -28,30 +25,24 @@ class AppStateMessage extends StatelessWidget {
   final bool loading;
 
   @override
-  Widget build(BuildContext context) {
-    final c = AppColorScheme.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xxxl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+  Widget build(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(MsSize.xxl),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
             if (loading)
-              SizedBox.square(
-                dimension: AppIconSize.lg,
-                child: CircularProgressIndicator(strokeWidth: 1.5, color: c.accentUi),
+              const SizedBox.square(
+                dimension: MsSize.xl,
+                child: CircularProgressIndicator(strokeWidth: 2, color: MsColors.goldDark),
               )
             else if (icon != null)
-              Icon(icon, size: AppIconSize.xl, color: c.soft),
-            const SizedBox(height: AppSpacing.lg),
-            if (message.isNotEmpty) Text(message, textAlign: TextAlign.center, style: AppTextStyles.body(context)),
+              Icon(icon, size: MsSize.iconLarge, color: MsColors.textMuted),
+            const SizedBox(height: MsSize.lg),
+            if (message.isNotEmpty) Text(message, textAlign: TextAlign.center, style: MsText.body(context)),
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: AppSpacing.lg),
-              AppTextButton(label: actionLabel!, onTap: onAction!),
+              const SizedBox(height: MsSize.sm),
+              MsLink(label: actionLabel!, onTap: onAction),
             ],
-          ],
+          ]),
         ),
-      ),
-    );
-  }
+      );
 }

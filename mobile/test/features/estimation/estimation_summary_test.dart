@@ -1,14 +1,14 @@
-import 'package:car_damage_app/core/design_system/app_theme.dart';
-import 'package:car_damage_app/core/design_system/widgets/interior/interior.dart';
+import 'package:car_damage_app/core/design_system/ms_theme.dart';
 import 'package:car_damage_app/features/estimation/domain/entities/estimation.dart';
 import 'package:car_damage_app/features/estimation/presentation/widgets/estimation_summary.dart';
+import 'package:car_damage_app/features/home/presentation/widgets/home_nav_bar.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _app(Widget child, {String lang = 'fr', bool reduceMotion = false}) => MaterialApp(
       locale: Locale(lang),
-      theme: AppTheme.light,
+      theme: MsTheme.light,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
@@ -58,13 +58,6 @@ void main() {
     expect(_amount('2 700 DH'), findsOneWidget); // total occasion, compteur terminé
   });
 
-  testWidgets('avec « réduire les animations », tout est visible tout de suite', (tester) async {
-    await tester.pumpWidget(_app(const RiseIn(child: Text('Bonjour')), reduceMotion: true));
-    final opacity = tester.widget<Opacity>(
-        find.ancestor(of: find.text('Bonjour'), matching: find.byType(Opacity)));
-    expect(opacity.opacity, 1);
-  });
-
   testWidgets('en arabe : nom arabe de la pièce et mise en page de droite à gauche', (tester) async {
     await tester.pumpWidget(_app(const EstimationSummary(estimation: _estimation), lang: 'ar'));
     await tester.pumpAndSettle();
@@ -75,16 +68,13 @@ void main() {
 
   testWidgets('la barre de navigation ne prend que sa hauteur', (tester) async {
     await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.light,
+      theme: MsTheme.light,
       home: Scaffold(
         body: const SizedBox.expand(key: Key('contenu')),
-        bottomNavigationBar: InteriorNavBar(
+        bottomNavigationBar: HomeNavBar(
           index: 0,
           onSelected: (_) {},
-          items: const [
-            InteriorNavItem(icon: Icons.photo_camera_rounded, label: 'Estimation'),
-            InteriorNavItem(icon: Icons.history_rounded, label: 'Historique'),
-          ],
+          items: const [(Icons.home_outlined, 'Accueil'), (Icons.document_scanner_outlined, 'Mes scans')],
         ),
       ),
     ));

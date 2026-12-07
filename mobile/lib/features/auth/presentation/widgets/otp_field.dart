@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/design_system/app_spacing.dart';
+import '../../../../core/design_system/ms_theme.dart';
 import 'auth_input_formatters.dart';
 import 'auth_text_field.dart';
 
@@ -36,7 +36,7 @@ class OtpField extends StatelessWidget {
         textInputAction: TextInputAction.done,
         autofillHints: const [AutofillHints.oneTimeCode],
         inputFormatters: AuthInputFormatters.otp,
-        letterSpacing: AppAuthLayout.otpLetterSpacing,
+        letterSpacing: MsSize.otpLetterSpacing,
         validator: validator,
         onSubmitted: onSubmitted,
       ),

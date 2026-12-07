@@ -130,26 +130,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get estimationEyebrow => 'NOUVELLE EXPERTISE';
-
-  @override
-  String get estimationTitle => 'Estimation';
-
-  @override
-  String get estimationSubtitle => 'Photographiez les dégâts de votre véhicule';
-
-  @override
-  String get estimationPlaceholder =>
-      'Prenez ou choisissez une photo du véhicule endommagé';
-
-  @override
   String get estimationTakePhoto => 'Prendre une photo';
-
-  @override
-  String get estimationFromGallery => 'Choisir depuis la galerie';
-
-  @override
-  String get estimationAnalyzing => 'Analyse en cours…';
 
   @override
   String get estimationNewParts => 'Pièces neuves';
@@ -162,9 +143,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get estimationNoDamage => 'Aucun dégât détecté sur cette photo.';
-
-  @override
-  String get estimationRestart => 'Nouvelle estimation';
 
   @override
   String get severityLight => 'Léger';
@@ -184,9 +162,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get historyDetail => 'Détail de l\'estimation';
-
-  @override
-  String get historyTotal => 'Total';
 
   @override
   String get chatTitle => 'Assistant';
@@ -217,11 +192,6 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'Aucune pièce',
     );
     return '$_temp0';
-  }
-
-  @override
-  String estimationConfidence(String value) {
-    return 'Confiance $value';
   }
 
   @override
@@ -281,9 +251,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeGallery => 'Galerie';
-
-  @override
-  String get homeQuickSettings => 'Réglages';
 
   @override
   String get resultTitle => 'Votre estimation';

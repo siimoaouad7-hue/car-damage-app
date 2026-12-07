@@ -4,7 +4,7 @@ import 'package:car_damage_app/features/auth/presentation/widgets/otp_field.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:car_damage_app/core/design_system/app_theme.dart';
+import 'package:car_damage_app/core/design_system/ms_theme.dart';
 
 /// Applique une chaîne de filtres comme le ferait le champ à une frappe.
 String _type(List<TextInputFormatter> fs, String before, String after) {
@@ -65,7 +65,7 @@ void main() {
   testWidgets('OtpField : clavier numérique, bloqué à 6 chiffres', (tester) async {
     final ctrl = TextEditingController();
     await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.light,
+      theme: MsTheme.light,
       home: Scaffold(
         body: OtpField(controller: ctrl, label: 'Code', validator: (_) => null),
       ),

@@ -334,47 +334,11 @@ abstract class AppLocalizations {
   /// **'{amount} DH'**
   String amountMad(String amount);
 
-  /// No description provided for @estimationEyebrow.
-  ///
-  /// In fr, this message translates to:
-  /// **'NOUVELLE EXPERTISE'**
-  String get estimationEyebrow;
-
-  /// No description provided for @estimationTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Estimation'**
-  String get estimationTitle;
-
-  /// No description provided for @estimationSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Photographiez les dégâts de votre véhicule'**
-  String get estimationSubtitle;
-
-  /// No description provided for @estimationPlaceholder.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prenez ou choisissez une photo du véhicule endommagé'**
-  String get estimationPlaceholder;
-
   /// No description provided for @estimationTakePhoto.
   ///
   /// In fr, this message translates to:
   /// **'Prendre une photo'**
   String get estimationTakePhoto;
-
-  /// No description provided for @estimationFromGallery.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisir depuis la galerie'**
-  String get estimationFromGallery;
-
-  /// No description provided for @estimationAnalyzing.
-  ///
-  /// In fr, this message translates to:
-  /// **'Analyse en cours…'**
-  String get estimationAnalyzing;
 
   /// No description provided for @estimationNewParts.
   ///
@@ -399,12 +363,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun dégât détecté sur cette photo.'**
   String get estimationNoDamage;
-
-  /// No description provided for @estimationRestart.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouvelle estimation'**
-  String get estimationRestart;
 
   /// No description provided for @severityLight.
   ///
@@ -441,12 +399,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Détail de l\'estimation'**
   String get historyDetail;
-
-  /// No description provided for @historyTotal.
-  ///
-  /// In fr, this message translates to:
-  /// **'Total'**
-  String get historyTotal;
 
   /// No description provided for @chatTitle.
   ///
@@ -489,12 +441,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =0{Aucune pièce} =1{1 pièce endommagée} other{{count} pièces endommagées}}'**
   String historyPartsCount(int count);
-
-  /// No description provided for @estimationConfidence.
-  ///
-  /// In fr, this message translates to:
-  /// **'Confiance {value}'**
-  String estimationConfidence(String value);
 
   /// No description provided for @authEyebrowLogin.
   ///
@@ -603,12 +549,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Galerie'**
   String get homeGallery;
-
-  /// No description provided for @homeQuickSettings.
-  ///
-  /// In fr, this message translates to:
-  /// **'Réglages'**
-  String get homeQuickSettings;
 
   /// No description provided for @resultTitle.
   ///

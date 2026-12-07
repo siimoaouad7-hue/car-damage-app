@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
-import 'app_interior_colors.dart';
 import 'ms_colors.dart';
 
 /// Fichier central de la charte MaScan : polices, tailles, rayons, durées,
@@ -40,6 +38,7 @@ abstract final class MsSize {
   static const estimationPhoto = 300.0; // photo annotée de l'estimation
   static const toggleHeight = 44.0; // choix pièces neuves / occasion
   static const headerPhoto = 220.0; // photo en tête des Garagistes
+  static const otpLetterSpacing = 8.0; // chiffres du code SMS bien espacés
 
   static const scanLineHeight = 2.0;
   static const scanGlow = 14.0;
@@ -148,9 +147,6 @@ abstract final class MsTheme {
       selectionColor: MsColors.gold.withValues(alpha: 0.3),
       selectionHandleColor: MsColors.goldDark,
     ),
-    // shortcut: palettes Majorelle gardées le temps de migrer les écrans un
-    // par un ; retirées quand plus aucun écran ne les lit.
-    extensions: const [AppColorScheme.light, AppInteriorColors.light],
   );
 }
 
