@@ -1,17 +1,7 @@
 {
   "@@locale": "ar",
   "appBrand": "MaScan",
-  "splashEyebrow": "الخبرة الفنية للسيارات",
-  "splashTitle": "خبرة استثنائية لسيارتك.",
-  "splashSub": "تقييم دقيق وشفاف، أينما كنت في المغرب.",
-  "splashStart": "ابدأ الآن",
-  "splashLogin": "تسجيل الدخول",
-  "menuPreferences": "التفضيلات",
-  "menuClose": "إغلاق القائمة",
   "menuLanguage": "اللغة",
-  "menuAppearance": "المظهر",
-  "menuDark": "داكن",
-  "menuLight": "فاتح",
   "langFrench": "Français",
   "langArabic": "العربية",
   "langEnglish": "English",
@@ -130,5 +120,8 @@
   "errorImageTooLarge": "الصورة كبيرة جدًا (10 ميغابايت كحد أقصى).",
   "errorImageType": "صيغة غير مقبولة: أرسل صورة JPEG أو PNG أو WebP.",
   "errorImageUnreadable": "تعذّرت قراءة هذه الصورة. أعد التقاط الصورة.",
-  "errorNoPartDetected": "لم يتم التعرف على أي قطعة من هيكل السيارة. أعد التقاط الصورة مع تأطير السيارة جيدًا."
+  "errorNoPartDetected": "لم يتم التعرف على أي قطعة من هيكل السيارة. أعد التقاط الصورة مع تأطير السيارة جيدًا.",
+  "introTitle": "السعر المناسب، الكراج المناسب",
+  "introScanDone": "اكتمل الفحص",
+  "introStart": "ابدأ"
 }

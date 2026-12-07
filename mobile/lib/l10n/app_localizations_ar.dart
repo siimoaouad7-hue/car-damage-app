@@ -12,37 +12,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appBrand => 'MaScan';
 
   @override
-  String get splashEyebrow => 'الخبرة الفنية للسيارات';
-
-  @override
-  String get splashTitle => 'خبرة استثنائية لسيارتك.';
-
-  @override
-  String get splashSub => 'تقييم دقيق وشفاف، أينما كنت في المغرب.';
-
-  @override
-  String get splashStart => 'ابدأ الآن';
-
-  @override
-  String get splashLogin => 'تسجيل الدخول';
-
-  @override
-  String get menuPreferences => 'التفضيلات';
-
-  @override
-  String get menuClose => 'إغلاق القائمة';
-
-  @override
   String get menuLanguage => 'اللغة';
-
-  @override
-  String get menuAppearance => 'المظهر';
-
-  @override
-  String get menuDark => 'داكن';
-
-  @override
-  String get menuLight => 'فاتح';
 
   @override
   String get langFrench => 'Français';
@@ -428,4 +398,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorNoPartDetected =>
       'لم يتم التعرف على أي قطعة من هيكل السيارة. أعد التقاط الصورة مع تأطير السيارة جيدًا.';
+
+  @override
+  String get introTitle => 'السعر المناسب، الكراج المناسب';
+
+  @override
+  String get introScanDone => 'اكتمل الفحص';
+
+  @override
+  String get introStart => 'ابدأ';
 }

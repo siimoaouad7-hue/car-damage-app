@@ -57,15 +57,6 @@ class _SettingsBody extends StatelessWidget {
                     onTap: () => cubit.setLocale(Locale(code)),
                   ),
               ]),
-              const SizedBox(height: AppInteriorLayout.gap),
-              Text(l.menuAppearance, style: AppInteriorText.caption(context)),
-              const SizedBox(height: AppSpacing.sm),
-              Wrap(spacing: AppSpacing.sm, children: [
-                _Choice(label: l.menuLight, selected: s.themeMode != ThemeMode.dark,
-                    onTap: () => cubit.setThemeMode(ThemeMode.light)),
-                _Choice(label: l.menuDark, selected: s.themeMode == ThemeMode.dark,
-                    onTap: () => cubit.setThemeMode(ThemeMode.dark)),
-              ]),
               const SizedBox(height: AppInteriorLayout.gap * 1.5),
               Pressable(
                 onTap: () {

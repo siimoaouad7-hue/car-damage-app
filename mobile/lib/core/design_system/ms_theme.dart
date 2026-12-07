@@ -52,6 +52,7 @@ abstract final class MsDurations {
   static const underline = Duration(milliseconds: 900);
   static const cornersClose = Duration(milliseconds: 700);
   static const countUp = Duration(milliseconds: 1100);
+  static const introCornersDelay = Duration(milliseconds: 2400);
 }
 
 /// Vrai si l'utilisateur n'a pas demandé moins d'animations.

@@ -106,71 +106,11 @@ abstract class AppLocalizations {
   /// **'MaScan'**
   String get appBrand;
 
-  /// No description provided for @splashEyebrow.
-  ///
-  /// In fr, this message translates to:
-  /// **'EXPERTISE AUTOMOBILE'**
-  String get splashEyebrow;
-
-  /// No description provided for @splashTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Une expertise d\'exception pour votre véhicule.'**
-  String get splashTitle;
-
-  /// No description provided for @splashSub.
-  ///
-  /// In fr, this message translates to:
-  /// **'Une évaluation rigoureuse et transparente, où que vous soyez au Maroc.'**
-  String get splashSub;
-
-  /// No description provided for @splashStart.
-  ///
-  /// In fr, this message translates to:
-  /// **'Commencer'**
-  String get splashStart;
-
-  /// No description provided for @splashLogin.
-  ///
-  /// In fr, this message translates to:
-  /// **'Se connecter'**
-  String get splashLogin;
-
-  /// No description provided for @menuPreferences.
-  ///
-  /// In fr, this message translates to:
-  /// **'Préférences'**
-  String get menuPreferences;
-
-  /// No description provided for @menuClose.
-  ///
-  /// In fr, this message translates to:
-  /// **'Fermer le menu'**
-  String get menuClose;
-
   /// No description provided for @menuLanguage.
   ///
   /// In fr, this message translates to:
   /// **'LANGUE'**
   String get menuLanguage;
-
-  /// No description provided for @menuAppearance.
-  ///
-  /// In fr, this message translates to:
-  /// **'APPARENCE'**
-  String get menuAppearance;
-
-  /// No description provided for @menuDark.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sombre'**
-  String get menuDark;
-
-  /// No description provided for @menuLight.
-  ///
-  /// In fr, this message translates to:
-  /// **'Clair'**
-  String get menuLight;
 
   /// No description provided for @langFrench.
   ///
@@ -885,6 +825,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.'**
   String get errorNoPartDetected;
+
+  /// No description provided for @introTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le bon prix, le bon garage'**
+  String get introTitle;
+
+  /// No description provided for @introScanDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scan terminé'**
+  String get introScanDone;
+
+  /// No description provided for @introStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get introStart;
 }
 
 class _AppLocalizationsDelegate

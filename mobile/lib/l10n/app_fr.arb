@@ -1,17 +1,7 @@
 {
   "@@locale": "fr",
   "appBrand": "MaScan",
-  "splashEyebrow": "EXPERTISE AUTOMOBILE",
-  "splashTitle": "Une expertise d'exception pour votre véhicule.",
-  "splashSub": "Une évaluation rigoureuse et transparente, où que vous soyez au Maroc.",
-  "splashStart": "Commencer",
-  "splashLogin": "Se connecter",
-  "menuPreferences": "Préférences",
-  "menuClose": "Fermer le menu",
   "menuLanguage": "LANGUE",
-  "menuAppearance": "APPARENCE",
-  "menuDark": "Sombre",
-  "menuLight": "Clair",
   "langFrench": "Français",
   "langArabic": "العربية",
   "langEnglish": "English",
@@ -168,5 +158,8 @@
   "errorImageTooLarge": "Photo trop lourde (10 Mo maximum).",
   "errorImageType": "Format non accepté : envoyez une photo JPEG, PNG ou WebP.",
   "errorImageUnreadable": "Cette image est illisible ou abîmée. Reprenez la photo.",
-  "errorNoPartDetected": "Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture."
+  "errorNoPartDetected": "Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.",
+  "introTitle": "Le bon prix, le bon garage",
+  "introScanDone": "Scan terminé",
+  "introStart": "Commencer"
 }

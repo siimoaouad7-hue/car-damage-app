@@ -12,38 +12,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appBrand => 'MaScan';
 
   @override
-  String get splashEyebrow => 'EXPERTISE AUTOMOBILE';
-
-  @override
-  String get splashTitle => 'Une expertise d\'exception pour votre véhicule.';
-
-  @override
-  String get splashSub =>
-      'Une évaluation rigoureuse et transparente, où que vous soyez au Maroc.';
-
-  @override
-  String get splashStart => 'Commencer';
-
-  @override
-  String get splashLogin => 'Se connecter';
-
-  @override
-  String get menuPreferences => 'Préférences';
-
-  @override
-  String get menuClose => 'Fermer le menu';
-
-  @override
   String get menuLanguage => 'LANGUE';
-
-  @override
-  String get menuAppearance => 'APPARENCE';
-
-  @override
-  String get menuDark => 'Sombre';
-
-  @override
-  String get menuLight => 'Clair';
 
   @override
   String get langFrench => 'Français';
@@ -433,4 +402,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorNoPartDetected =>
       'Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.';
+
+  @override
+  String get introTitle => 'Le bon prix, le bon garage';
+
+  @override
+  String get introScanDone => 'Scan terminé';
+
+  @override
+  String get introStart => 'Commencer';
 }

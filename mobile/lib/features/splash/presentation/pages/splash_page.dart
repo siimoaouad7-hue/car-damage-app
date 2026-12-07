@@ -1,138 +1,92 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_colors.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/app_text_styles.dart';
-import '../widgets/splash_showroom.dart';
-import '../widgets/splash_content.dart';
-import '../widgets/splash_menu.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
+import '../../../../core/router/app_router.dart';
+import '../../../settings/presentation/widgets/language_switch.dart';
+import '../widgets/intro_scan_zone.dart';
 
-class SplashPage extends StatefulWidget {
+/// Écran 1 — Intro (sombre) : photo de l'atelier qui zoome lentement, scan
+/// de la voiture, titre avec un trait or qui se trace, bouton « Commencer ».
+class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
 
   @override
-  State<SplashPage> createState() => _SplashPageState();
-}
-
-class _SplashPageState extends State<SplashPage> {
-  bool _menuOpen = false;
-
-  @override
   Widget build(BuildContext context) {
-    final c = AppColorScheme.of(context);
     final l = AppLocalizations.of(context)!;
-    final size = MediaQuery.of(context).size;
-
-    // Taille du plateau : 77 % de la largeur, max 300 (prototype : 300 / 390)
-    final platSize = math.min(
-      size.width * AppSplashLayout.plateauWidthRatio,
-      AppSplashLayout.plateauMaxSize,
-    );
-    // Plateau centré horizontalement (prototype : left 45 sur 390 = centré)
-    final platStart = (size.width - platSize) / 2;
-    final platTop = size.height * AppSplashLayout.plateauTopRatio;
-
     return Scaffold(
-      backgroundColor: c.bg,
-      body: Stack(
-        children: [
-          // ── Plateau showroom ───────────────────────────────────────────────
-          PositionedDirectional(
-            start: platStart,
-            top: platTop,
-            width: platSize,
-            height: platSize,
-            child: const SplashShowroom(),
-          ),
-
-          // ── En-tête : logo + bouton menu ──────────────────────────────────
-          PositionedDirectional(
-            top: AppSplashLayout.headerTop,
-            start: AppSpacing.xxl,
-            end: AppSpacing.lg,
-            child: Row(
+      backgroundColor: MsColors.black,
+      body: Stack(fit: StackFit.expand, children: [
+        IntroScanZone(doneLabel: l.introScanDone),
+        const _Shade(top: true),
+        const _Shade(top: false),
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(MsSize.screenPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l.appBrand, style: AppTextStyles.logo.copyWith(color: c.fg)),
+                const Row(children: [MsLogo(), Spacer(), LanguageSwitch()]),
                 const Spacer(),
-                _MenuButton(
-                  colors: c,
-                  label: l.menuPreferences,
-                  onTap: () => setState(() => _menuOpen = true),
+                Text(l.introTitle, style: MsText.display(context, color: MsColors.white)),
+                const SizedBox(height: MsSize.md),
+                const _GoldUnderline(),
+                const SizedBox(height: MsSize.xl),
+                MsButton(
+                  label: l.introStart,
+                  tone: MsButtonTone.gold,
+                  onTap: () => context.go(AppRoutes.register),
                 ),
               ],
             ),
           ),
-
-          // ── Textes + boutons (bas de page) ────────────────────────────────
-          PositionedDirectional(
-            start: AppSpacing.xxl,
-            end: AppSpacing.xxl,
-            top: size.height * AppSplashLayout.contentTopRatio,
-            bottom: AppSpacing.xxxl,
-            child: const SplashContent(),
-          ),
-
-          // ── Menu Préférences ───────────────────────────────────────────────
-          if (_menuOpen)
-            Positioned.fill(
-              child: SplashMenu(onClose: () => setState(() => _menuOpen = false)),
-            ),
-        ],
-      ),
+        ),
+      ]),
     );
   }
 }
 
-// ── Bouton ⋯ ──────────────────────────────────────────────────────────────────
+/// Dégradé noir en haut (lisibilité du logo) ou en bas (titre et bouton).
+class _Shade extends StatelessWidget {
+  const _Shade({required this.top});
 
-class _MenuButton extends StatelessWidget {
-  const _MenuButton({required this.colors, required this.label, required this.onTap});
-
-  final AppColorScheme colors;
-  final String label;
-  final VoidCallback onTap;
+  final bool top;
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: label,
-      button: true,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          width: AppSplashLayout.menuButtonSize,
-          height: AppSplashLayout.menuButtonSize,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: colors.line),
-          ),
-          child: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _Dot(color: colors.fg),
-                const SizedBox(width: AppSplashLayout.menuDotGap),
-                _Dot(color: colors.fg),
-                const SizedBox(width: AppSplashLayout.menuDotGap),
-                _Dot(color: colors.fg),
-              ],
+  Widget build(BuildContext context) => Align(
+        alignment: top ? Alignment.topCenter : Alignment.bottomCenter,
+        child: FractionallySizedBox(
+          heightFactor: top ? 0.22 : 0.42,
+          widthFactor: 1,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: top ? Alignment.topCenter : Alignment.bottomCenter,
+                end: top ? Alignment.bottomCenter : Alignment.topCenter,
+                colors: const [MsColors.scrim, MsColors.transparentBlack],
+              ),
             ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }
 
-class _Dot extends StatelessWidget {
-  const _Dot({required this.color});
-  final Color color;
+/// Trait or qui se trace sous le titre (du début vers la fin de la ligne).
+class _GoldUnderline extends StatelessWidget {
+  const _GoldUnderline();
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: AppSplashLayout.menuDotSize,
-    height: AppSplashLayout.menuDotSize,
-    decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-  );
+  Widget build(BuildContext context) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: msMotion(context) ? 0 : 1, end: 1),
+          duration: MsDurations.underline,
+          curve: Curves.easeOutCubic,
+          builder: (_, v, __) => Container(
+            width: MsSize.underlineWidth * v,
+            height: MsSize.cornerStroke,
+            color: MsColors.gold,
+          ),
+        ),
+      );
 }

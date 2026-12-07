@@ -12,38 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appBrand => 'MaScan';
 
   @override
-  String get splashEyebrow => 'AUTOMOTIVE APPRAISAL';
-
-  @override
-  String get splashTitle => 'Exceptional expertise for your vehicle.';
-
-  @override
-  String get splashSub =>
-      'A rigorous, transparent assessment, wherever you are in Morocco.';
-
-  @override
-  String get splashStart => 'Get started';
-
-  @override
-  String get splashLogin => 'Sign in';
-
-  @override
-  String get menuPreferences => 'Preferences';
-
-  @override
-  String get menuClose => 'Close menu';
-
-  @override
   String get menuLanguage => 'LANGUAGE';
-
-  @override
-  String get menuAppearance => 'APPEARANCE';
-
-  @override
-  String get menuDark => 'Dark';
-
-  @override
-  String get menuLight => 'Light';
 
   @override
   String get langFrench => 'Français';
@@ -427,4 +396,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorNoPartDetected =>
       'No body part recognised. Retake the photo with the car well framed.';
+
+  @override
+  String get introTitle => 'The right price, the right garage';
+
+  @override
+  String get introScanDone => 'Scan complete';
+
+  @override
+  String get introStart => 'Get started';
 }

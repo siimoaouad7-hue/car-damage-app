@@ -1,17 +1,7 @@
 {
   "@@locale": "en",
   "appBrand": "MaScan",
-  "splashEyebrow": "AUTOMOTIVE APPRAISAL",
-  "splashTitle": "Exceptional expertise for your vehicle.",
-  "splashSub": "A rigorous, transparent assessment, wherever you are in Morocco.",
-  "splashStart": "Get started",
-  "splashLogin": "Sign in",
-  "menuPreferences": "Preferences",
-  "menuClose": "Close menu",
   "menuLanguage": "LANGUAGE",
-  "menuAppearance": "APPEARANCE",
-  "menuDark": "Dark",
-  "menuLight": "Light",
   "langFrench": "Français",
   "langArabic": "العربية",
   "langEnglish": "English",
@@ -130,5 +120,8 @@
   "errorImageTooLarge": "Photo too large (10 MB maximum).",
   "errorImageType": "Format not accepted: send a JPEG, PNG or WebP photo.",
   "errorImageUnreadable": "This image is unreadable or damaged. Please retake the photo.",
-  "errorNoPartDetected": "No body part recognised. Retake the photo with the car well framed."
+  "errorNoPartDetected": "No body part recognised. Retake the photo with the car well framed.",
+  "introTitle": "The right price, the right garage",
+  "introScanDone": "Scan complete",
+  "introStart": "Get started"
 }

@@ -36,31 +36,29 @@ class _MsPulseState extends State<MsPulse> with SingleTickerProviderStateMixin {
       );
 }
 
-/// Photo en plein cadre avec un zoom lent (1,12 → 1 par défaut), une seule fois.
-class SlowZoomImage extends StatelessWidget {
-  const SlowZoomImage({
+/// Zoom lent (1,12 → 1 par défaut), une seule fois : photos plein cadre.
+/// Ce qui est posé sur la photo (dans [child]) suit le même zoom.
+class SlowZoom extends StatelessWidget {
+  const SlowZoom({
     super.key,
-    required this.asset,
+    required this.child,
     this.from = 1.12,
     this.duration = MsDurations.slowZoom,
-    this.alignment = Alignment.center,
   });
 
-  final String asset;
+  final Widget child;
   final double from;
   final Duration duration;
-  final Alignment alignment;
 
   @override
   Widget build(BuildContext context) {
-    final image = Image.asset(asset, fit: BoxFit.cover, alignment: alignment);
-    if (!msMotion(context)) return image;
+    if (!msMotion(context)) return child;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: from, end: 1),
       duration: duration,
       curve: Curves.easeOut,
-      builder: (_, s, child) => Transform.scale(scale: s, child: child),
-      child: image,
+      builder: (_, s, c) => Transform.scale(scale: s, child: c),
+      child: child,
     );
   }
 }
