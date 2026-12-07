@@ -19,14 +19,13 @@ PASSWORD_MIN_LENGTH = 8
 PASSWORD_MAX_LENGTH = 64
 PASSWORD_MAX_BYTES = 72         # limite de bcrypt : au-delà, le hash échoue
 LOGIN_PASSWORD_MAX_LENGTH = 128  # connexion : simple garde-fou de taille
-PHONE_EMAIL_DOMAIN = "@phone.cardamage.ma"
+MOROCCO_DIAL_CODE = "+212"
 
 _EMAIL = re.compile(
     r"^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*"
     r"@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$"
 )
 _SPACES = re.compile(r"\s+")
-_PHONE_LOCAL = re.compile(r"^212[567]\d{8}$")
 _MOROCCAN_PHONE = re.compile(r"^[567]\d{8}$")
 _NAME_EXTRA = set(" -'’")
 
@@ -63,10 +62,6 @@ def normalize_email(value: str) -> str:
         raise FieldRuleError("email_too_long")
     if not _EMAIL.match(v) or len(v.split("@")[0]) > EMAIL_LOCAL_MAX_LENGTH:
         raise FieldRuleError("email_invalid")
-    # Inscription par téléphone (provisoire, avant l'OTP Firebase) :
-    # l'identifiant doit contenir un vrai numéro marocain.
-    if v.endswith(PHONE_EMAIL_DOMAIN) and not _PHONE_LOCAL.match(v.split("@")[0]):
-        raise FieldRuleError("phone_invalid")
     return v
 
 
@@ -108,7 +103,8 @@ def check_login_password(value: str) -> str:
 
 
 def normalize_moroccan_phone(value: str) -> str:
-    """Les 9 chiffres nationaux (« 612345678 ») depuis 06…, +212… ou 6…."""
+    """Format international E.164 (« +212612345678 », celui de Firebase SMS)
+    depuis 06…, +212… ou 6…. C'est la forme enregistrée côté serveur."""
     d = re.sub(r"\D", "", value)
     if d.startswith("212"):
         d = d[3:]
@@ -118,7 +114,7 @@ def normalize_moroccan_phone(value: str) -> str:
         raise FieldRuleError("required")
     if not _MOROCCAN_PHONE.match(d):
         raise FieldRuleError("phone_invalid")
-    return d
+    return MOROCCO_DIAL_CODE + d
 
 
 def check_otp(value: str) -> str:

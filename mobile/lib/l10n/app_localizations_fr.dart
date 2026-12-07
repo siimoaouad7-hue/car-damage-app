@@ -110,7 +110,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorPhoneInvalid =>
-      'Numéro marocain invalide (ex. 6 12 34 56 78)';
+      'Numéro marocain invalide (ex. 06 12 34 56 78)';
 
   @override
   String get navEstimation => 'Estimation';

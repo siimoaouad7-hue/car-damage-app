@@ -38,11 +38,6 @@ def test_email_limits():
     assert _code(v.normalize_email, "a" * 250 + "@site.ma") == "email_too_long"
 
 
-def test_phone_identifier():
-    assert v.normalize_email("212612345678@phone.cardamage.ma")
-    assert _code(v.normalize_email, "212812345678@phone.cardamage.ma") == "phone_invalid"
-
-
 # ── Nom ───────────────────────────────────────────────────────────────────
 @pytest.mark.parametrize("ok", ["Ali", "Jean-Pierre", "O'Brien", "Hélène Dubois", "محمد العلوي", "مُحَمَّد"])
 def test_name_ok(ok):
@@ -83,7 +78,7 @@ def test_login_password_only_required():
 # ── Téléphone et OTP ──────────────────────────────────────────────────────
 @pytest.mark.parametrize("raw", ["0612345678", "+212 6 12 34 56 78", "612345678", "06-12-34-56-78"])
 def test_phone_ok(raw):
-    assert v.normalize_moroccan_phone(raw) == "612345678"
+    assert v.normalize_moroccan_phone(raw) == "+212612345678"
 
 
 @pytest.mark.parametrize("raw", ["0812345678", "061234567", "06123456789"])

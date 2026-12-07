@@ -109,7 +109,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorRequired => 'مطلوب';
 
   @override
-  String get errorPhoneInvalid => 'رقم مغربي غير صالح (مثال: 6 12 34 56 78)';
+  String get errorPhoneInvalid => 'رقم مغربي غير صالح (مثال: 06 12 34 56 78)';
 
   @override
   String get navEstimation => 'التقدير';

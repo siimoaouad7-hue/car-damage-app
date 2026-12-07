@@ -1,5 +1,7 @@
-/// Numéro de mobile marocain : indicatif +212 puis 9 chiffres commençant
-/// par 5, 6 ou 7 (ex. 6 12 34 56 78). Le 0 national initial est accepté.
+/// Numéro de mobile marocain : 9 chiffres nationaux commençant par 5, 6 ou 7.
+/// Affiché comme on l'écrit au Maroc, avec le 0 (« 06 12 34 56 78 ») ;
+/// envoyé au format international E.164 (« +212612345678 »), celui de
+/// Firebase SMS.
 abstract final class MoroccanPhone {
   static const dialCode = '+212';
   static const digitsLength = 9;
@@ -32,13 +34,21 @@ abstract final class MoroccanPhone {
 
   static final _validFirst = RegExp('[567]');
 
-  /// Groupes 1-2-2-2-2 au fil de la saisie : « 6 12 34 56 78 ».
+  /// Format E.164 (« +212612345678 »), ou null si le numéro n'est pas valide.
+  static String? toE164(String input) {
+    final d = normalize(input);
+    return d == null ? null : '$dialCode$d';
+  }
+
+  /// Paires de chiffres avec le 0 national, au fil de la saisie :
+  /// « 06 12 34 56 78 ». Vide si aucun chiffre.
   static String format(String input) {
     final d = digitsOf(input);
-    final limited = d.length > digitsLength ? d.substring(0, digitsLength) : d;
+    if (d.isEmpty) return '';
+    final limited = '0${d.length > digitsLength ? d.substring(0, digitsLength) : d}';
     final buf = StringBuffer();
     for (var i = 0; i < limited.length; i++) {
-      if (i == 1 || (i > 1 && (i - 1) % 2 == 0)) buf.write(' ');
+      if (i > 0 && i.isEven) buf.write(' ');
       buf.write(limited[i]);
     }
     return buf.toString();

@@ -19,16 +19,20 @@ String _type(List<TextInputFormatter> fs, String before, String after) {
 void main() {
   group('téléphone', () {
     final f = AuthInputFormatters.phone;
-    test('mise en forme', () => expect(_type(f, '6 12', '6 123'), '6 12 3'));
-    test('le 0 national est absorbé', () => expect(_type(f, '', '0'), ''));
+    test('mise en forme', () => expect(_type(f, '06 12', '06 123'), '06 12 3'));
+    test('le 0 national reste affiché', () => expect(_type(f, '', '0'), '0'));
+    test('taper 6 ajoute le 0', () => expect(_type(f, '', '6'), '06'));
+    test('0 puis 6', () => expect(_type(f, '0', '06'), '06'));
     test('premier chiffre 8 refusé', () => expect(_type(f, '', '8'), ''));
-    test('lettres ignorées', () => expect(_type(f, '6', '6a'), '6'));
-    test('impossible de dépasser 9 chiffres', () {
-      expect(_type(f, '6 12 34 56 78', '6 12 34 56 789'), '6 12 34 56 78');
+    test('0 puis 8 refusé', () => expect(_type(f, '0', '08'), '0'));
+    test('lettres ignorées', () => expect(_type(f, '06', '06a'), '06'));
+    test('impossible de dépasser 10 chiffres', () {
+      expect(_type(f, '06 12 34 56 78', '06 12 34 56 789'), '06 12 34 56 78');
     });
-    test('collage +212', () => expect(_type(f, '', '+212 612345678'), '6 12 34 56 78'));
-    test('collage 06…', () => expect(_type(f, '', '0612345678'), '6 12 34 56 78'));
-    test('effacer un espace efface le chiffre', () => expect(_type(f, '6 12', '6 12'.substring(0, 3)), '6 1'));
+    test('collage +212', () => expect(_type(f, '', '+212 612345678'), '06 12 34 56 78'));
+    test('collage 06…', () => expect(_type(f, '', '0612345678'), '06 12 34 56 78'));
+    test('effacer un espace efface le chiffre', () => expect(_type(f, '06 12', '0612'), '06 1'));
+    test('effacer le 6 laisse le 0', () => expect(_type(f, '06', '0'), '0'));
   });
 
   group('code OTP', () {

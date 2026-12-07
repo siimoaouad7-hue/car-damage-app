@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/di/injection.dart';
@@ -20,10 +19,8 @@ import '../widgets/auth_footer_link.dart';
 import '../widgets/auth_input_formatters.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_text_field.dart';
-import '../widgets/method_segmented_control.dart';
 import '../widgets/password_field.dart';
 import '../widgets/password_strength_meter.dart';
-import '../widgets/phone_field.dart';
 import '../widgets/form_field_check.dart';
 import '../widgets/register_form_fields.dart';
 import '../widgets/terms_checkbox.dart';
@@ -54,25 +51,21 @@ class _RegisterViewState extends State<_RegisterView> {
     super.dispose();
   }
 
-  bool _ready(RegisterFormState s) => s.termsAccepted && _f.checks(s.method).allValid;
+  bool _ready(RegisterFormState s) => s.termsAccepted && _f.checks.allValid;
 
   void _submit() {
-    final method = context.read<RegisterFormCubit>().state.method;
     if (!_formKey.currentState!.validate()) {
-      _f.checks(method).focusFirstInvalid();
+      _f.checks.focusFirstInvalid();
       return;
     }
     HapticFeedback.lightImpact();
     TextInput.finishAutofillContext();
     context.read<AuthBloc>().add(RegisterRequested(
-          email: _f.identifier(method),
+          email: _f.normalizedEmail,
           password: _f.password.text,
           fullName: _f.normalizedName,
         ));
   }
-
-  void _changeMethod(RegisterMethod method) =>
-      context.read<RegisterFormCubit>().selectMethod(method);
 
   @override
   Widget build(BuildContext context) {
@@ -86,13 +79,6 @@ class _RegisterViewState extends State<_RegisterView> {
         subtitle: l.registerSubtitle,
         plateauSize: AppAuthLayout.plateauSizeCompact,
         children: [
-          MethodSegmentedControl(
-            value: s.method,
-            labelEmail: l.registerTabEmail,
-            labelPhone: l.registerTabPhone,
-            onChanged: _changeMethod,
-          ),
-          const SizedBox(height: AppSpacing.lg),
           AutofillGroup(
             child: Form(
               key: _formKey,
@@ -109,34 +95,19 @@ class _RegisterViewState extends State<_RegisterView> {
                     autofillHints: const [AutofillHints.name],
                     inputFormatters: AuthInputFormatters.name,
                     validator: localizedValidator(l, AuthValidators.name),
-                    onSubmitted: (_) =>
-                        (s.method == RegisterMethod.phone ? _f.phoneFocus : _f.emailFocus)
-                            .requestFocus(),
+                    onSubmitted: (_) => _f.emailFocus.requestFocus(),
                   ),
                   const SizedBox(height: AppAuthLayout.fieldGap),
-                  AnimatedSwitcher(
-                    duration: AppDurations.switchAnim,
-                    child: s.method == RegisterMethod.phone
-                        ? PhoneField(
-                            key: const ValueKey(RegisterMethod.phone),
-                            controller: _f.phone,
-                            focusNode: _f.phoneFocus,
-                            label: l.fieldPhone,
-                            validator: localizedValidator(l, AuthValidators.phone),
-                            onSubmitted: (_) => _f.passwordFocus.requestFocus(),
-                          )
-                        : AuthTextField(
-                            key: const ValueKey(RegisterMethod.email),
-                            controller: _f.email,
-                            focusNode: _f.emailFocus,
-                            label: l.fieldEmail,
-                            icon: Icons.alternate_email_rounded,
-                            keyboardType: TextInputType.emailAddress,
-                            autofillHints: const [AutofillHints.email],
-                            inputFormatters: AuthInputFormatters.email,
-                            validator: localizedValidator(l, AuthValidators.email),
-                            onSubmitted: (_) => _f.passwordFocus.requestFocus(),
-                          ),
+                  AuthTextField(
+                    controller: _f.email,
+                    focusNode: _f.emailFocus,
+                    label: l.fieldEmail,
+                    icon: Icons.alternate_email_rounded,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    inputFormatters: AuthInputFormatters.email,
+                    validator: localizedValidator(l, AuthValidators.email),
+                    onSubmitted: (_) => _f.passwordFocus.requestFocus(),
                   ),
                   const SizedBox(height: AppAuthLayout.fieldGap),
                   PasswordField(

@@ -104,6 +104,11 @@ void main() {
       expect(MoroccanPhone.normalize('+212 712345678'), '712345678');
       expect(MoroccanPhone.normalize('522123456'), '522123456');
     });
+    test('envoi au format international E.164', () {
+      expect(MoroccanPhone.toE164('06 12 34 56 78'), '+212612345678');
+      expect(MoroccanPhone.toE164('+212 6 12 34 56 78'), '+212612345678');
+      expect(MoroccanPhone.toE164('08 12 34 56 78'), isNull);
+    });
     test('refusés', () {
       expect(MoroccanPhone.normalize('812345678'), isNull); // préfixe 8
       expect(MoroccanPhone.normalize('61234567'), isNull); // 8 chiffres
@@ -121,10 +126,11 @@ void main() {
       expect(MoroccanPhone.editableDigits('+212 6 12 34 56 78 9'), '612345678');
     });
     test('mise en forme au fil de la saisie', () {
-      expect(MoroccanPhone.format('6'), '6');
-      expect(MoroccanPhone.format('612'), '6 12');
-      expect(MoroccanPhone.format('0612345678'), '6 12 34 56 78');
-      expect(MoroccanPhone.format('6123456789999'), '6 12 34 56 78');
+      expect(MoroccanPhone.format(''), '');
+      expect(MoroccanPhone.format('6'), '06');
+      expect(MoroccanPhone.format('612'), '06 12');
+      expect(MoroccanPhone.format('0612345678'), '06 12 34 56 78');
+      expect(MoroccanPhone.format('6123456789999'), '06 12 34 56 78');
     });
   });
 

@@ -33,7 +33,7 @@
   "errorEmailInvalid": "بريد إلكتروني غير صالح (مثال: name@domain.ma)",
   "errorPasswordMin": "8 أحرف على الأقل",
   "errorRequired": "مطلوب",
-  "errorPhoneInvalid": "رقم مغربي غير صالح (مثال: 6 12 34 56 78)",
+  "errorPhoneInvalid": "رقم مغربي غير صالح (مثال: 06 12 34 56 78)",
   "navEstimation": "التقدير",
   "navChat": "خبير الذكاء الاصطناعي",
   "navHistory": "السجل",

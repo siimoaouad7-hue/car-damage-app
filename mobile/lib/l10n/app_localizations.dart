@@ -301,7 +301,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorPhoneInvalid.
   ///
   /// In fr, this message translates to:
-  /// **'Numéro marocain invalide (ex. 6 12 34 56 78)'**
+  /// **'Numéro marocain invalide (ex. 06 12 34 56 78)'**
   String get errorPhoneInvalid;
 
   /// No description provided for @navEstimation.

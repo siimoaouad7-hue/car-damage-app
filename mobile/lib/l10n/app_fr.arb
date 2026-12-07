@@ -33,7 +33,7 @@
   "errorEmailInvalid": "Adresse email invalide (ex. nom@domaine.ma)",
   "errorPasswordMin": "8 caractères minimum",
   "errorRequired": "Requis",
-  "errorPhoneInvalid": "Numéro marocain invalide (ex. 6 12 34 56 78)",
+  "errorPhoneInvalid": "Numéro marocain invalide (ex. 06 12 34 56 78)",
   "navEstimation": "Estimation",
   "navChat": "Expert IA",
   "navHistory": "Historique",

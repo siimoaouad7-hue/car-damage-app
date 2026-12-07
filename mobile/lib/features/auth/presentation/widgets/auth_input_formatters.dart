@@ -47,9 +47,9 @@ class _NoDoubleSpaceFormatter extends TextInputFormatter {
   }
 }
 
-/// Numéro marocain : chiffres seulement, premier chiffre 5/6/7, 9 chiffres
-/// au plus (10 si l'on tape le 0 national, qui est absorbé car +212 est
-/// déjà affiché), mise en forme « 6 12 34 56 78 » à chaque frappe.
+/// Numéro marocain : chiffres seulement, « 0 » puis 5/6/7, 10 chiffres au
+/// plus, mise en forme « 06 12 34 56 78 » à chaque frappe. Taper « 6 »
+/// ajoute le 0 ; un collage « +212 6… » devient « 06… ».
 ///
 /// On n'utilise pas digitsOnly + LengthLimiting : ils compteraient les
 /// espaces de mise en forme. La règle est dans MoroccanPhone (testée).
@@ -58,15 +58,20 @@ class MoroccanPhoneFormatter extends TextInputFormatter {
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
     var digits = MoroccanPhone.editableDigits(newValue.text);
     if (digits == null) return oldValue; // premier chiffre refusé
+    // Seul le 0 national est tapé : on le garde à l'écran.
+    if (digits.isEmpty) {
+      final t = newValue.text.replaceAll(RegExp(r'\D'), '') == '0' ? '0' : '';
+      return TextEditingValue(text: t, selection: TextSelection.collapsed(offset: t.length));
+    }
     final oldDigits = MoroccanPhone.digitsOf(oldValue.text);
     final typedDigits = MoroccanPhone.digitsOf(newValue.text);
-    // Déjà 9 chiffres : une frappe de plus est refusée (pas de troncature
+    // Déjà 10 chiffres (0 compris) : une frappe de plus est refusée (pas de troncature
     // silencieuse qui ferait disparaître le dernier chiffre).
     if (oldDigits.length >= MoroccanPhone.digitsLength && typedDigits.length > oldDigits.length) {
       return oldValue;
     }
     // Effacement d'un espace de mise en forme : on efface le chiffre d'avant.
-    if (digits == oldDigits && newValue.text.length < oldValue.text.length && digits.isNotEmpty) {
+    if (digits == oldDigits && newValue.text.length < oldValue.text.length) {
       digits = digits.substring(0, digits.length - 1);
     }
     final text = MoroccanPhone.format(digits);

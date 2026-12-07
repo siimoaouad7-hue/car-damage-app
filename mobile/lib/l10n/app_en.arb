@@ -33,7 +33,7 @@
   "errorEmailInvalid": "Invalid email address (e.g. name@domain.ma)",
   "errorPasswordMin": "At least 8 characters",
   "errorRequired": "Required",
-  "errorPhoneInvalid": "Invalid Moroccan number (e.g. 6 12 34 56 78)",
+  "errorPhoneInvalid": "Invalid Moroccan number (e.g. 06 12 34 56 78)",
   "navEstimation": "Estimation",
   "navChat": "AI Expert",
   "navHistory": "History",
