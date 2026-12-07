@@ -164,5 +164,9 @@
   "garageNearest": "الأقرب إليك",
   "garageSpecBodywork": "إصلاح الهيكل",
   "garageSpecMechanics": "الميكانيك",
-  "garageSpecPaint": "الصباغة"
+  "garageSpecPaint": "الصباغة",
+  "garageHours": "أوقات العمل",
+  "garageWeekdays": "الإثنين – السبت",
+  "garageSunday": "الأحد",
+  "garageSendTip": "أرسل تقديرك إلى الورشة قبل القدوم."
 }

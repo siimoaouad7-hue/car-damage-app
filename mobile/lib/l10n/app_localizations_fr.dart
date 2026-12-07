@@ -555,4 +555,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get garageSpecPaint => 'Peinture';
+
+  @override
+  String get garageHours => 'Horaires';
+
+  @override
+  String get garageWeekdays => 'Lundi – samedi';
+
+  @override
+  String get garageSunday => 'Dimanche';
+
+  @override
+  String get garageSendTip =>
+      'Envoyez votre estimation au garage avant de venir.';
 }

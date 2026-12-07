@@ -164,5 +164,9 @@
   "garageNearest": "Nearest",
   "garageSpecBodywork": "Bodywork",
   "garageSpecMechanics": "Mechanics",
-  "garageSpecPaint": "Paint"
+  "garageSpecPaint": "Paint",
+  "garageHours": "Opening hours",
+  "garageWeekdays": "Monday – Saturday",
+  "garageSunday": "Sunday",
+  "garageSendTip": "Send your estimate to the garage before you come."
 }

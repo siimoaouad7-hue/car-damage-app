@@ -551,4 +551,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get garageSpecPaint => 'الصباغة';
+
+  @override
+  String get garageHours => 'أوقات العمل';
+
+  @override
+  String get garageWeekdays => 'الإثنين – السبت';
+
+  @override
+  String get garageSunday => 'الأحد';
+
+  @override
+  String get garageSendTip => 'أرسل تقديرك إلى الورشة قبل القدوم.';
 }

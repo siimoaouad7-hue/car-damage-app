@@ -240,5 +240,9 @@
   "garageNearest": "Le plus proche",
   "garageSpecBodywork": "Carrosserie",
   "garageSpecMechanics": "Mécanique",
-  "garageSpecPaint": "Peinture"
+  "garageSpecPaint": "Peinture",
+  "garageHours": "Horaires",
+  "garageWeekdays": "Lundi – samedi",
+  "garageSunday": "Dimanche",
+  "garageSendTip": "Envoyez votre estimation au garage avant de venir."
 }

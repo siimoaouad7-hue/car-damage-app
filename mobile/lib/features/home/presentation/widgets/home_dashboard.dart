@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/widgets/ms/ms.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../../garages/presentation/cubit/garages_cubit.dart';
@@ -48,7 +50,7 @@ class HomeDashboard extends StatelessWidget {
             const SizedBox(height: MsSize.md),
             Column(children: [
               for (final g in garages)
-                Padding(padding: const EdgeInsets.only(bottom: MsSize.sm), child: GarageTile(garage: g)),
+                Padding(padding: const EdgeInsets.only(bottom: MsSize.sm), child: GarageTile(garage: g, onTap: () => context.push(AppRoutes.garage, extra: g))),
             ]),
           ]),
         ],

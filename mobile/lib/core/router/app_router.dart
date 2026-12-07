@@ -3,6 +3,8 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
 import '../../features/capture/presentation/pages/scanner_page.dart';
+import '../../features/garages/domain/entities/garage.dart';
+import '../../features/garages/presentation/pages/garage_detail_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/onboarding/presentation/pages/welcome_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
@@ -17,6 +19,8 @@ abstract final class AppRoutes {
   static const home = '/home';
   // Ouvert à tous : connecté (photo rendue à l'accueil) ou invité (« Essayer sans compte »).
   static const scan = '/scan';
+  // Fiche garage : le garage est passé en `extra` (sans lui, retour à l'accueil).
+  static const garage = '/garage';
   // Branché sur le parcours avec Firebase (Phase 2) ; ?email=… affiche l'adresse.
   static const verifyEmail = '/verify-email';
 }
@@ -47,6 +51,11 @@ GoRouter createAppRouter(TokenStorage tokens) {
       ),
       GoRoute(path: AppRoutes.home, builder: (_, __) => const HomePage()),
       GoRoute(path: AppRoutes.scan, builder: (_, __) => const ScannerPage()),
+      GoRoute(
+        path: AppRoutes.garage,
+        redirect: (_, s) => s.extra is Garage ? null : AppRoutes.home,
+        builder: (_, s) => GarageDetailPage(garage: s.extra! as Garage),
+      ),
     ],
   );
 }

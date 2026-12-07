@@ -1089,6 +1089,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Peinture'**
   String get garageSpecPaint;
+
+  /// No description provided for @garageHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires'**
+  String get garageHours;
+
+  /// No description provided for @garageWeekdays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lundi – samedi'**
+  String get garageWeekdays;
+
+  /// No description provided for @garageSunday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dimanche'**
+  String get garageSunday;
+
+  /// No description provided for @garageSendTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyez votre estimation au garage avant de venir.'**
+  String get garageSendTip;
 }
 
 class _AppLocalizationsDelegate
