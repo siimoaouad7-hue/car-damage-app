@@ -105,3 +105,19 @@ async def test_analyze_adds_side_to_names_from_box_positions():
     names = {l.damage.part_label: l.part_names for l in est.lines}
     assert names["front_door"]["fr"] == "Porte avant (côté gauche)"
     assert names["front_light"]["en"] == "Headlight (left side)"
+
+
+def test_keep_reliable_drops_unsure_parts_and_duplicate_zones():
+    from app.domain.use_cases.analyze_damage import keep_reliable
+
+    # Cas de la voiture bleue (500 × 333) : 3 cadres sur la même portière.
+    kept = keep_reliable([
+        DetectedDamage("back_light", 0.85, bbox=[0, 49, 32, 88]),
+        DetectedDamage("front_door", 0.39, bbox=[96, 0, 420, 285]),   # sous 0,5
+        DetectedDamage("trunk", 0.67, bbox=[92, 0, 420, 285]),
+        DetectedDamage("tailgate", 0.55, bbox=[92, 0, 421, 288]),     # même zone que trunk
+        DetectedDamage("back_door", 0.44, bbox=[401, 0, 500, 284]),  # sous 0,5
+        DetectedDamage("hood", 0.6),                                  # sans cadre : gardé
+    ])
+    assert [d.part_label for d in kept] == ["back_light", "trunk", "hood"]
+    assert keep_reliable([DetectedDamage("hood", 0.5)])[0].part_label == "hood"  # 0,5 compte

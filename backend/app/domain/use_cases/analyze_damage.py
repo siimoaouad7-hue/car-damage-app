@@ -1,7 +1,9 @@
 import asyncio
 import uuid
 from datetime import datetime, timezone
+from typing import List
 
+from app.domain.entities.damage import DetectedDamage
 from app.domain.entities.estimation import Estimation, EstimationLine
 from app.domain.entities.part import names_with_side
 from app.domain.exceptions import InvalidImageError
@@ -27,6 +29,38 @@ def _check_image(image_bytes: bytes) -> None:
     is_webp = image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP"
     if not (image_bytes.startswith(_SIGNATURES) or is_webp):
         raise InvalidImageError("image_type")
+
+
+# Règle métier validée le 7/12/2026 : sous 50 % de confiance, la pièce n'est
+# pas comptée ; deux cadres qui couvrent la même zone (recouvrement > 80 %)
+# ne comptent qu'une fois, avec la pièce la plus sûre.
+MIN_CONFIDENCE = 0.5
+SAME_ZONE_OVERLAP = 0.8
+
+
+def _overlap(a: List[float], b: List[float]) -> float:
+    """Recouvrement de deux cadres [x1, y1, x2, y2] : intersection / union (0 → 1)."""
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    if w <= 0 or h <= 0:
+        return 0.0
+    inter = w * h
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union
+
+
+def keep_reliable(damages: List[DetectedDamage]) -> List[DetectedDamage]:
+    """Garde les détections sûres, une seule par zone (la plus sûre)."""
+    kept: List[DetectedDamage] = []
+    for d in sorted(damages, key=lambda d: d.confidence, reverse=True):
+        if d.confidence < MIN_CONFIDENCE:
+            continue
+        if len(d.bbox) == 4 and any(
+            len(k.bbox) == 4 and _overlap(d.bbox, k.bbox) > SAME_ZONE_OVERLAP for k in kept
+        ):
+            continue
+        kept.append(d)
+    return kept
 
 
 class AnalyzeDamageUseCase:
@@ -57,7 +91,7 @@ class AnalyzeDamageUseCase:
         # tourner dans un thread pour que le serveur continue de répondre
         # aux autres requêtes pendant ce temps.
         detected = await asyncio.to_thread(self._detector.detect, image_bytes)
-        damages = self._sides.resolve(detected)
+        damages = self._sides.resolve(keep_reliable(detected))
 
         lines = []
         for dmg in damages:
