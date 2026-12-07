@@ -31,11 +31,26 @@ def _check_image(image_bytes: bytes) -> None:
         raise InvalidImageError("image_type")
 
 
-# Règle métier validée le 7/12/2026 : sous 50 % de confiance, la pièce n'est
-# pas comptée ; deux cadres qui couvrent la même zone (recouvrement > 80 %)
-# ne comptent qu'une fois, avec la pièce la plus sûre.
-MIN_CONFIDENCE = 0.5
+# Règles métier validées le 7/12/2026 (modèle prudent, docs/design/modele-degats.md) :
+# - sous 70 % de confiance, la pièce n'est pas comptée ;
+# - deux cadres qui couvrent la même zone (recouvrement > 80 %) ne comptent
+#   qu'une fois, avec la pièce la plus sûre ;
+# - une pièce coupée par le bord de la photo est ignorée, sauf si elle occupe
+#   plus d'un quart de l'image (gros plan sur la pièce abîmée).
+# S'il ne reste rien, l'app demande de reprendre la photo.
+MIN_CONFIDENCE = 0.7
 SAME_ZONE_OVERLAP = 0.8
+EDGE_MARGIN = 0.01        # à 1 % du bord = touche le bord (coordonnées 0 → 1)
+CLOSE_UP_AREA = 0.25      # part de l'image au-delà de laquelle c'est un gros plan
+
+
+def _cut_by_edge(box: List[float]) -> bool:
+    """Cadre [x1, y1, x2, y2] en 0 → 1 : touche un bord sans être un gros plan."""
+    if len(box) != 4:
+        return False  # position inconnue : on ne peut pas juger
+    x1, y1, x2, y2 = box
+    touches = min(x1, y1) <= EDGE_MARGIN or max(x2, y2) >= 1 - EDGE_MARGIN
+    return touches and (x2 - x1) * (y2 - y1) <= CLOSE_UP_AREA
 
 
 def _overlap(a: List[float], b: List[float]) -> float:
@@ -50,10 +65,10 @@ def _overlap(a: List[float], b: List[float]) -> float:
 
 
 def keep_reliable(damages: List[DetectedDamage]) -> List[DetectedDamage]:
-    """Garde les détections sûres, une seule par zone (la plus sûre)."""
+    """Garde les détections sûres et entières, une seule par zone (la plus sûre)."""
     kept: List[DetectedDamage] = []
     for d in sorted(damages, key=lambda d: d.confidence, reverse=True):
-        if d.confidence < MIN_CONFIDENCE:
+        if d.confidence < MIN_CONFIDENCE or _cut_by_edge(d.bbox_norm):
             continue
         if len(d.bbox) == 4 and any(
             len(k.bbox) == 4 and _overlap(d.bbox, k.bbox) > SAME_ZONE_OVERLAP for k in kept

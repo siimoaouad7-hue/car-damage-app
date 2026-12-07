@@ -312,7 +312,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorNoPartDetected =>
-      'No body part recognised. Retake the photo with the car well framed.';
+      'The AI isn\'t sure what it sees. Retake the photo with the damaged area well framed.';
 
   @override
   String get introTitle => 'The right price, the right garage';

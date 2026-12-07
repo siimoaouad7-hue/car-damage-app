@@ -315,7 +315,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorNoPartDetected =>
-      'لم يتم التعرف على أي قطعة من هيكل السيارة. أعد التقاط الصورة مع تأطير السيارة جيدًا.';
+      'الذكاء الاصطناعي غير متأكد مما يراه. أعد التقاط الصورة مع تأطير المنطقة المتضررة جيدًا.';
 
   @override
   String get introTitle => 'السعر المناسب، الكراج المناسب';

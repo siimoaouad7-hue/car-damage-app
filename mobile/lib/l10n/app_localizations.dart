@@ -667,7 +667,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorNoPartDetected.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.'**
+  /// **'L\'IA n\'est pas sûre de ce qu\'elle voit. Reprenez la photo en cadrant bien la zone abîmée.'**
   String get errorNoPartDetected;
 
   /// No description provided for @introTitle.

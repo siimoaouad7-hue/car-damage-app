@@ -21,7 +21,8 @@ class MockDamageDetector(DamageDetector):
         labels = self._rng.sample(MOCK_LABELS, k=self._rng.randint(1, 3))
         damages = []
         for label in labels:
-            conf = round(self._rng.uniform(0.55, 0.95), 2)
+            # Au-dessus du seuil de 0,7 (keep_reliable) : le mode mock donne toujours un résultat.
+            conf = round(self._rng.uniform(0.7, 0.95), 2)
             damages.append(DetectedDamage(
                 part_label=label,
                 confidence=conf,

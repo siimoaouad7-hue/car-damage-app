@@ -45,8 +45,8 @@ async def test_login_invalid_credentials(email, password):
 async def test_analyze_prices_known_parts_and_saves():
     detector = FakeDetector([
         DetectedDamage("front_bumper", 0.9),
-        DetectedDamage("hood", 0.6),
-        DetectedDamage("unknown_label", 0.7),  # pièce absente du catalogue : ignorée
+        DetectedDamage("hood", 0.75),
+        DetectedDamage("unknown_label", 0.8),  # pièce absente du catalogue : ignorée
     ])
     repo = FakeEstimations()
     uc = AnalyzeDamageUseCase(detector, FakeParts([BUMPER, HOOD]), FakeStorage(), repo)
@@ -61,7 +61,7 @@ async def test_analyze_prices_known_parts_and_saves():
 
 
 async def test_get_estimation_of_other_user_is_not_found():
-    detector = FakeDetector([DetectedDamage("hood", 0.6)])
+    detector = FakeDetector([DetectedDamage("hood", 0.75)])
     repo = FakeEstimations()
     est = await AnalyzeDamageUseCase(detector, FakeParts([HOOD]), FakeStorage(), repo).execute("u1", JPEG)
     assert (await GetEstimationUseCase(repo).execute("u1", est.id)).id == est.id
@@ -110,14 +110,41 @@ async def test_analyze_adds_side_to_names_from_box_positions():
 def test_keep_reliable_drops_unsure_parts_and_duplicate_zones():
     from app.domain.use_cases.analyze_damage import keep_reliable
 
-    # Cas de la voiture bleue (500 × 333) : 3 cadres sur la même portière.
     kept = keep_reliable([
-        DetectedDamage("back_light", 0.85, bbox=[0, 49, 32, 88]),
-        DetectedDamage("front_door", 0.39, bbox=[96, 0, 420, 285]),   # sous 0,5
-        DetectedDamage("trunk", 0.67, bbox=[92, 0, 420, 285]),
-        DetectedDamage("tailgate", 0.55, bbox=[92, 0, 421, 288]),     # même zone que trunk
-        DetectedDamage("back_door", 0.44, bbox=[401, 0, 500, 284]),  # sous 0,5
-        DetectedDamage("hood", 0.6),                                  # sans cadre : gardé
+        DetectedDamage("trunk", 0.9, bbox=[92, 0, 420, 285]),
+        DetectedDamage("tailgate", 0.8, bbox=[92, 0, 421, 288]),  # même zone que trunk
+        DetectedDamage("back_door", 0.69),                         # sous 0,7
+        DetectedDamage("hood", 0.75),                              # sans cadre : gardé
     ])
-    assert [d.part_label for d in kept] == ["back_light", "trunk", "hood"]
-    assert keep_reliable([DetectedDamage("hood", 0.5)])[0].part_label == "hood"  # 0,5 compte
+    assert [d.part_label for d in kept] == ["trunk", "hood"]
+    assert keep_reliable([DetectedDamage("hood", 0.7)])[0].part_label == "hood"  # 0,7 compte
+
+
+def _norm(box, w=500, h=333):
+    """Cadre en pixels → cadre de 0 à 1, comme bbox_norm de YOLO."""
+    return [box[0] / w, box[1] / h, box[2] / w, box[3] / h]
+
+
+def test_keep_reliable_blue_car_asks_for_a_new_photo():
+    from app.domain.use_cases.analyze_damage import keep_reliable
+
+    # Vraies détections de la voiture bleue (500 × 333) : seul dégât = portière arrière.
+    boxes = [
+        ("back_light", 0.85, [0, 49, 32, 88]),     # coupé par le bord gauche
+        ("front_door", 0.39, [96, 0, 420, 285]),
+        ("trunk", 0.67, [92, 0, 420, 285]),        # mauvaise étiquette, sous 0,7
+        ("tailgate", 0.55, [92, 0, 421, 288]),
+        ("back_door", 0.44, [401, 0, 500, 284]),
+    ]
+    damages = [DetectedDamage(l, c, bbox=b, bbox_norm=_norm(b)) for l, c, b in boxes]
+    assert keep_reliable(damages) == []  # rien de sûr → « Reprenez la photo »
+
+
+def test_keep_reliable_ignores_small_part_cut_by_edge_but_keeps_close_up():
+    from app.domain.use_cases.analyze_damage import keep_reliable
+
+    cut = DetectedDamage("back_light", 0.9, bbox_norm=[0.0, 0.2, 0.1, 0.3])
+    close_up = DetectedDamage("back_door", 0.9, bbox_norm=[0.0, 0.0, 1.0, 1.0])
+    centred = DetectedDamage("front_light", 0.9, bbox_norm=[0.4, 0.4, 0.5, 0.5])
+    kept = keep_reliable([cut, close_up, centred])
+    assert [d.part_label for d in kept] == ["back_door", "front_light"]

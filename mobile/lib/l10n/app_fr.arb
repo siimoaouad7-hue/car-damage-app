@@ -118,7 +118,7 @@
   "errorImageTooLarge": "Photo trop lourde (10 Mo maximum).",
   "errorImageType": "Format non accepté : envoyez une photo JPEG, PNG ou WebP.",
   "errorImageUnreadable": "Cette image est illisible ou abîmée. Reprenez la photo.",
-  "errorNoPartDetected": "Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.",
+  "errorNoPartDetected": "L'IA n'est pas sûre de ce qu'elle voit. Reprenez la photo en cadrant bien la zone abîmée.",
   "introTitle": "Le bon prix, le bon garage",
   "introScanDone": "Scan terminé",
   "introStart": "Commencer",

@@ -318,7 +318,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorNoPartDetected =>
-      'Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.';
+      'L\'IA n\'est pas sûre de ce qu\'elle voit. Reprenez la photo en cadrant bien la zone abîmée.';
 
   @override
   String get introTitle => 'Le bon prix, le bon garage';
