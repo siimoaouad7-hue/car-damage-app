@@ -57,7 +57,9 @@ class HeroCaptureCard extends StatelessWidget {
                   const Spacer(),
                   Row(
                     children: [
+                      // Plus de place pour le libellé le plus long (photo instantanée).
                       Expanded(
+                        flex: 3,
                         child: _HeroAction(
                           label: l.estimationTakePhoto,
                           icon: Icons.photo_camera_outlined,
@@ -67,6 +69,7 @@ class HeroCaptureCard extends StatelessWidget {
                       ),
                       const SizedBox(width: AppInteriorLayout.gapSm),
                       Expanded(
+                        flex: 2,
                         child: _HeroAction(
                           label: l.homeGallery,
                           icon: Icons.photo_library_outlined,
@@ -114,11 +117,12 @@ class _HeroAction extends StatelessWidget {
             children: [
               Icon(icon, size: AppIconSize.md, color: fg),
               const SizedBox(width: AppSpacing.sm),
+              // Rétrécit légèrement plutôt que de couper le texte (« … »).
               Flexible(
-                child: Text(label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppInteriorText.button(context).copyWith(color: fg)),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label, maxLines: 1, style: AppInteriorText.button(context).copyWith(color: fg)),
+                ),
               ),
             ],
           ),
