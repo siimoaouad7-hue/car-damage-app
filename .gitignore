@@ -5,8 +5,14 @@
 **/.env
 *serviceAccount*.json
 *firebase-adminsdk*.json
+firebase*.json
+google-services.json
+GoogleService-Info.plist
 *.pem
 *.key
+*.p12
+*.jks
+*.keystore
 
 # ── Claude Code (réglages locaux) ──────────────────────────────────────────
 .claude/settings.local.json
@@ -29,7 +35,10 @@ ml/datasets/
 ml/models/
 runs/
 *.pt
+*.pth
 *.onnx
+*.engine
+*.tflite
 
 # ── Flutter ────────────────────────────────────────────────────────────────
 mobile/build/

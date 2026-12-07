@@ -144,3 +144,10 @@ Coche une phase quand elle est terminée et testée.
 - Après chaque étape : vérifier que `flutter analyze` ne remonte pas d'erreur.
 - À la fin : lister les fichiers créés, modifiés et supprimés.
 - Ne jamais lire, afficher ni committer backend/.env ni des clés secrètes.
+
+## 7. Règles de travail (fixées par l'utilisateur le 7 décembre 2026)
+1. Ponytail en mode lite : le code le plus simple qui marche, sans code inutile ni fonctionnalité que je n'ai pas demandée. MAIS l'architecture actuelle (couches, design patterns, SOLID) est voulue : garde-la et respecte-la.
+2. Avant toute grosse fonctionnalité (chatbot, inscription SMS, estimation), utilise EGM : egm-brainstorm puis egm-draft. On valide la conception ensemble avant de coder.
+3. Avant de modifier quoi que ce soit, montre-moi ton plan et attends ma validation. Ne change pas ce qui marche déjà sans me demander.
+4. Après chaque modification, lance les tests et vérifie dans le navigateur que rien n'est cassé.
+5. Explique-moi en français, simplement, ce que tu as fait et pourquoi.
