@@ -38,36 +38,43 @@ Cible finale : téléphone (Android / iOS). Flutter Web sert seulement à tester
 - Polices (fichiers locaux dans mobile/assets/fonts/) : Inter (texte : 400/500/600), Inter Tight (titres : 300/400/500), IBM Plex Sans Arabic (arabe : 400/500/600). Poppins et Cairo ne sont plus utilisées.
 - Montants : toujours formatés en MAD avec intl (NumberFormat), jamais en dur.
 
-## 3. Design (VALIDÉ — référence : design/welcome_reference.html)
-Le prototype HTML validé est dans design/welcome_reference.html : lis-le pour les valeurs
-exactes (couleurs, tailles, durées, textes FR/AR/EN). Reproduis-le fidèlement en Flutter.
+## 3. Design (VALIDÉ — style « Majorelle » sur toute l'app)
+Références : design/welcome_reference.html (structure, tailles, durées et textes FR/AR/EN
+de l'accueil) et la maquette « Intérieur E · Majorelle » (canvas de design AutoScan) pour
+l'intérieur. Les couleurs de welcome_reference.html sont remplacées par la palette ci-dessous.
 
-- Style : constructeur automobile haut de gamme (Porsche, BMW, Mercedes) : épuré, précis,
-  beaucoup d'espace, typographie fine, AUCUNE photo de voiture, AUCUN dessin façon dessin animé.
-- Palette retenue : « Platine et bordeaux ». Thème CLAIR par défaut, thème sombre disponible.
-  | Rôle        | Clair    | Sombre   |
-  |-------------|----------|----------|
-  | fond        | #EEEAE6  | #18161A  |
-  | texte       | #241418  | #F1ECE8  |
-  | texte doux  | #645659  | #A69EA0  |
-  | secondaire  | #3E2A2F  | #D3CCCD  |
-  | ligne       | #DDD5CF  | #2A262B  |
-  | anneau      | #D3C9C2  | #332E34  |
-  | tracé fort  | #241418  | #EBE5E1  |
-  | tracé doux  | #8A7D7F  | #8A8285  |
-  | accent      | #7A1F33  | #D08E9C  |
-  | bouton fond | #7A1F33  | #F1ECE8  |
-  | bouton texte| #FFFFFF  | #18161A  |
-  | panneau     | #FFFFFF  | #1F1C21  |
-  | sélection   | #E6E0DB  | #2B272D  |
-  Le rouge vif reste réservé aux erreurs et à l'affichage des dégâts (écran d'estimation).
+- Style : chaleureux et marocain, mais professionnel : bleu Majorelle, safran, motif zellige
+  discret, cartes très arrondies, animations douces. AUCUNE photo de voiture, AUCUN dessin
+  façon dessin animé (voiture en tracé fin ou icône simple).
+- Palette unique « Majorelle » (core/design_system/app_colors.dart + app_interior_colors.dart).
+  Thème CLAIR par défaut, thème sombre disponible.
+  | Rôle              | Clair    | Sombre   |
+  |-------------------|----------|----------|
+  | fond (crème)      | #F6F1E7  | #0F1130  |
+  | texte (encre)     | #16194A  | #F6F1E7  |
+  | texte doux        | #4B4F7A  | #B3B5D6  |
+  | ligne             | #E8E1D3  | #2A2E5C  |
+  | panneau / carte   | #FFFFFF  | #1A1D47  |
+  | bleu Majorelle    | #2B3FD1  | #3A4FE0  |
+  | safran            | #F2B634  | #F2B634  |
+  | terracotta        | #C8553D  | #D9694F  |
+  | bouton fond       | #2B3FD1  | #F2B634  |
+  | bouton texte      | #FFFFFF  | #16194A  |
+  | repères du plateau| #E0A21E  | #F2B634  |
+  Le rouge vif reste réservé aux erreurs. Gravité des pièces : pastilles teintées
+  (grave / modéré / léger) définies dans AppInteriorColors.
+- Intérieur : carte principale bleu Majorelle avec motif zellige qui glisse et deux boutons
+  « Prendre une photo » / « Galerie » ; analyse sur fond bleu avec anneau safran ; total
+  sur carte encre qui compte jusqu'à sa valeur ; barre de navigation flottante en pilule.
 - Boutons : principal en forme de pilule (rayon 999), hauteur 54 ; secondaire texte seul.
-- Typo : titres Inter Tight 30 px poids 400, interlettrage -0,02em ; surtitre 11 px majuscules
-  interlettrage 0,22em ; texte 15 px interligne 1,6. En arabe : IBM Plex Sans Arabic,
-  interlettrage 0 (jamais d'espacement de lettres en arabe), interligne 1,4.
+- Typo : accueil et connexion : titres Inter Tight 30 px poids 400, interlettrage -0,02em ;
+  surtitre 11 px majuscules interlettrage 0,22em ; texte 15 px interligne 1,6. Intérieur :
+  AppInteriorText (Inter). En arabe : IBM Plex Sans Arabic, interlettrage 0 (jamais
+  d'espacement de lettres en arabe), interligne 1,4. Readex Pro (maquette Majorelle) n'est
+  pas encore autorisée : ne l'ajouter qu'après accord explicite (AppFonts, un seul endroit).
 - Page d'accueil (feature splash) :
-  - Plateau tournant de showroom : 2 cercles fins, cadran gradué (60 graduations + 4 repères
-    accent) qui tourne en 90 s, voiture vue de dessus (tracé fin) qui se dessine en 1,8 s puis
+  - Plateau tournant de showroom : 2 cercles fins, disque zellige discret au centre, cadran
+    gradué (60 graduations + 4 repères safran) qui tourne en 90 s, voiture vue de dessus (tracé fin) qui se dessine en 1,8 s puis
     tourne lentement sur elle-même en 40 s. Léger reflet de lumière en haut à gauche.
   - Textes en fondu montant (décalés de 150 ms, à partir de 1,2 s).
   - Menu « ⋯ » en haut à droite : Langue (Français / العربية / English) et Apparence
