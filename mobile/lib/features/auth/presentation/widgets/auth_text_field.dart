@@ -5,7 +5,7 @@ import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/app_text_styles.dart';
 
 /// Champ « ligne fine » premium : label flottant, icône fine, trait qui
-/// passe au bordeaux au focus (animé par Flutter), erreur sous le champ,
+/// passe à la couleur d’accent au focus (animé par Flutter), erreur sous le champ,
 /// validation au fil de la saisie après la première interaction.
 class AuthTextField extends StatelessWidget {
   const AuthTextField({
@@ -47,7 +47,7 @@ class AuthTextField extends StatelessWidget {
     UnderlineInputBorder line(Color color, double width) => UnderlineInputBorder(
           borderSide: BorderSide(color: color, width: width),
         );
-    // Couleur selon l'état : bordeaux au focus, rouge si erreur, sinon doux.
+    // Couleur selon l'état : accent au focus, rouge si erreur, sinon doux.
     Color tint(Set<WidgetState> s, Color idle) => s.contains(WidgetState.error)
         ? AppColorScheme.errorText
         : s.contains(WidgetState.focused)

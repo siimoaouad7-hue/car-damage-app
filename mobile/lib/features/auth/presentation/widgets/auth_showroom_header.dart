@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/app_spacing.dart';
+import '../../../../core/design_system/widgets/interior/zellige.dart';
 import '../../../../core/design_system/widgets/showroom_painter.dart';
 
 /// Version réduite du plateau de l'accueil : cadran gradué qui tourne
@@ -52,7 +53,12 @@ class _AuthShowroomHeaderState extends State<AuthShowroomHeader>
           dimension: widget.size,
           child: Hero(
             tag: AppHeroTags.showroom,
-            child: AnimatedBuilder(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                ZelligeDisc(starColor: c.accent, ringColor: c.accentUi),
+                Positioned.fill(
+                  child: AnimatedBuilder(
               animation: Listenable.merge([_dial, _car]),
               builder: (_, __) => CustomPaint(
                 painter: ShowroomPainter(
@@ -62,6 +68,9 @@ class _AuthShowroomHeaderState extends State<AuthShowroomHeader>
                   carSpin: _car.value * 2 * math.pi,
                 ),
               ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

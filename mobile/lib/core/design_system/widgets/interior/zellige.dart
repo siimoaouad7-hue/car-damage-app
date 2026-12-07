@@ -6,9 +6,15 @@ import 'motion.dart';
 /// Motif zellige (étoile à 8 branches + cercle) qui glisse lentement.
 /// Décor pur : ignoré par les lecteurs d'écran.
 class AnimatedZellige extends StatefulWidget {
-  const AnimatedZellige({super.key, required this.starColor, required this.ringColor});
+  const AnimatedZellige({
+    super.key,
+    required this.starColor,
+    required this.ringColor,
+    this.opacity = AppInteriorLayout.zelligeOpacity,
+  });
   final Color starColor;
   final Color ringColor;
+  final double opacity;
 
   @override
   State<AnimatedZellige> createState() => _AnimatedZelligeState();
@@ -36,7 +42,7 @@ class _AnimatedZelligeState extends State<AnimatedZellige> with SingleTickerProv
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
         child: Opacity(
-          opacity: AppInteriorLayout.zelligeOpacity,
+          opacity: widget.opacity,
           child: RepaintBoundary(
             child: CustomPaint(
               painter: ZelligePainter(
@@ -105,4 +111,25 @@ class ZelligePainter extends CustomPainter {
   @override
   bool shouldRepaint(ZelligePainter old) =>
       old.starColor != starColor || old.ringColor != ringColor;
+}
+
+/// Touche zellige discrète au centre du plateau showroom (accueil,
+/// connexion) : un disque de motif, sous le tracé de la voiture.
+class ZelligeDisc extends StatelessWidget {
+  const ZelligeDisc({super.key, required this.starColor, required this.ringColor});
+  final Color starColor;
+  final Color ringColor;
+
+  @override
+  Widget build(BuildContext context) => FractionallySizedBox(
+        widthFactor: AppInteriorLayout.zelligeDiscRatio,
+        heightFactor: AppInteriorLayout.zelligeDiscRatio,
+        child: ClipOval(
+          child: AnimatedZellige(
+            starColor: starColor,
+            ringColor: ringColor,
+            opacity: AppInteriorLayout.zelligeDiscOpacity,
+          ),
+        ),
+      );
 }

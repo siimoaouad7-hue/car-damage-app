@@ -21,11 +21,9 @@ Future<void> showSettingsSheet(BuildContext context) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppInteriorLayout.heroRadius)),
     ),
-    builder: (_) => InteriorTheme(
-      child: BlocProvider.value(
-        value: settings,
-        child: _SettingsBody(onLogout: () => auth.add(LogoutRequested())),
-      ),
+    builder: (_) => BlocProvider.value(
+      value: settings,
+      child: _SettingsBody(onLogout: () => auth.add(LogoutRequested())),
     ),
   );
 }

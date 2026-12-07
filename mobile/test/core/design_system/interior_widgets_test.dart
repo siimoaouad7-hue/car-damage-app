@@ -1,3 +1,4 @@
+import 'package:car_damage_app/core/design_system/app_theme.dart';
 import 'package:car_damage_app/core/design_system/widgets/interior/interior.dart';
 import 'package:car_damage_app/features/estimation/domain/entities/estimation.dart';
 import 'package:car_damage_app/features/estimation/presentation/widgets/estimation_summary.dart';
@@ -7,11 +8,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 Widget _app(Widget child, {String lang = 'fr', bool reduceMotion = false}) => MaterialApp(
       locale: Locale(lang),
+      theme: AppTheme.light,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(disableAnimations: reduceMotion, size: const Size(390, 844)),
-        child: InteriorTheme(child: Scaffold(body: SingleChildScrollView(child: child))),
+        child: Scaffold(body: SingleChildScrollView(child: child)),
       ),
     );
 

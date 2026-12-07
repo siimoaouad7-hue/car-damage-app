@@ -3,37 +3,15 @@ import 'app_colors.dart';
 import 'app_interior_colors.dart';
 import 'app_interior_text.dart';
 
-/// Thèmes Material dérivés de la palette « Platine et bordeaux ».
+/// Thèmes Material de toute l'app, dérivés de la palette unique « Majorelle ».
 /// Aucune couleur n'est redéfinie ici : tout vient d'AppColorScheme.
 class AppTheme {
   AppTheme._();
 
-  static final light = _build(AppColorScheme.light, Brightness.light);
-  static final dark = _build(AppColorScheme.dark, Brightness.dark);
+  static final light = _build(AppColorScheme.light, AppInteriorColors.light, Brightness.light);
+  static final dark = _build(AppColorScheme.dark, AppInteriorColors.dark, Brightness.dark);
 
-  /// Intérieur de l'app (après connexion) : style « Majorelle ».
-  static final interiorLight = _interior(AppInteriorColors.light, Brightness.light);
-  static final interiorDark = _interior(AppInteriorColors.dark, Brightness.dark);
-
-  /// Même structure que les autres thèmes : les widgets communs (messages,
-  /// chargement, feuilles du bas) suivent la palette Majorelle sans changement.
-  static ThemeData _interior(AppInteriorColors m, Brightness b) {
-    final c = AppColorScheme(
-      bg: m.canvas, fg: m.ink, muted: m.inkSoft, second: m.ink, line: m.line,
-      ring: m.line, strong: m.ink, soft: m.inkSoft, accent: m.hero,
-      glow: m.hero.withValues(alpha: 0.08), eyebrow: m.terracotta,
-      btnBg: m.hero, btnFg: m.onHero, panel: m.surface, sel: m.infoTint,
-      accentUi: m.hero, scrim: m.shadow,
-    );
-    final base = _build(c, b);
-    return base.copyWith(
-      extensions: [c, m],
-      textTheme: base.textTheme.apply(fontFamily: AppFonts.interiorLatin),
-      bottomSheetTheme: BottomSheetThemeData(backgroundColor: m.canvas),
-    );
-  }
-
-  static ThemeData _build(AppColorScheme c, Brightness b) {
+  static ThemeData _build(AppColorScheme c, AppInteriorColors m, Brightness b) {
     final scheme = ColorScheme(
       brightness: b,
       primary: c.btnBg,
@@ -54,9 +32,9 @@ class AppTheme {
       useMaterial3: true,
       brightness: b,
       colorScheme: scheme,
-      extensions: [c],
+      extensions: [c, m],
       scaffoldBackgroundColor: c.bg,
-      fontFamily: 'Inter',
+      fontFamily: AppFonts.interiorLatin,
       dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: c.accentUi),
       textSelectionTheme: TextSelectionThemeData(

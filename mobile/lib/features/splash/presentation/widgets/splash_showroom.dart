@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/app_spacing.dart';
+import '../../../../core/design_system/widgets/interior/zellige.dart';
 import '../../../../core/design_system/widgets/showroom_painter.dart';
 
 /// Plateau showroom + voiture vue de dessus animée.
@@ -64,7 +65,12 @@ class _SplashShowroomState extends State<SplashShowroom>
     final c = AppColorScheme.of(context);
     return Hero(
       tag: AppHeroTags.showroom,
-      child: AnimatedBuilder(
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          ZelligeDisc(starColor: c.accent, ringColor: c.accentUi),
+          Positioned.fill(
+            child: AnimatedBuilder(
       animation: Listenable.merge([_platCtrl, _drawAnim, _spinCtrl]),
       builder: (_, __) => CustomPaint(
         painter: ShowroomPainter(
@@ -74,6 +80,9 @@ class _SplashShowroomState extends State<SplashShowroom>
           carSpin: _spinCtrl.value * 2 * math.pi,
         ),
       ),
+            ),
+          ),
+        ],
       ),
     );
   }

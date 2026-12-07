@@ -17,8 +17,7 @@ Future<void> showHistoryDetail(BuildContext context, Estimation e) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppInteriorLayout.heroRadius)),
     ),
-    builder: (ctx) => InteriorTheme(
-      child: DraggableScrollableSheet(
+    builder: (ctx) => DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.85,
         maxChildSize: 0.95,
@@ -33,6 +32,5 @@ Future<void> showHistoryDetail(BuildContext context, Estimation e) {
           ],
         ),
       ),
-    ),
   );
 }

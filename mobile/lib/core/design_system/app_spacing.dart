@@ -77,7 +77,7 @@ class AppLayout {
   static const double maxContentWidth = 420;  // formulaires, cartes
   static const double maxPageWidth    = 560;  // écrans connectés (tablette / web)
   static const double fieldPaddingV   = 18;   // hauteur intérieure des champs
-  static const double accentLineWidth = 28;   // trait bordeaux sous les titres
+  static const double accentLineWidth = 28;   // trait d’accent sous les titres
   static const double accentLineHeight = 2;
   static const double accentGap       = 10;  // trait ↔ sous-titre
   static const double cardShadowBlur  = 40;
@@ -128,6 +128,8 @@ class AppInteriorLayout {
   static const double heroTextWidth = 230;
   static const double zelligeCell   = 56;
   static const double zelligeOpacity = 0.22;
+  static const double zelligeDiscRatio = 0.74;   // disque intérieur du plateau (224 / 300)
+  static const double zelligeDiscOpacity = 0.12;
   static const double navHeight     = 64;
   static const double navPadding    = 6;
   static const double ringSize      = 236;

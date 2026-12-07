@@ -14,7 +14,7 @@ import '../../../history/presentation/cubit/history_cubit.dart';
 import '../../../history/presentation/pages/history_page.dart';
 import '../cubit/home_tab_cubit.dart';
 
-/// Intérieur de l'app (style « Majorelle ») : 3 onglets et une barre de
+/// Intérieur de l'app : 3 onglets et une barre de
 /// navigation flottante. L'historique est partagé : l'accueil y lit la
 /// dernière expertise et il se recharge après chaque nouvelle estimation.
 class HomePage extends StatelessWidget {
@@ -26,7 +26,7 @@ class HomePage extends StatelessWidget {
           BlocProvider(create: (_) => getIt<HomeTabCubit>()),
           BlocProvider(create: (_) => getIt<HistoryCubit>()..load()),
         ],
-        child: const InteriorTheme(child: _HomeView()),
+        child: const _HomeView(),
       );
 }
 

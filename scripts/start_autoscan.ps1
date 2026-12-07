@@ -44,9 +44,9 @@ function Test-PortInUse([int]$Port) {
 }
 
 function Start-Window([string]$Title, [string]$WorkDir, [string]$Command) {
-    # Nouvelle fenêtre PowerShell réduite, titrée, qui reste ouverte en cas d'erreur.
+    # Nouvelle fenêtre PowerShell visible, titrée, qui reste ouverte en cas d'erreur.
     $script = "`$Host.UI.RawUI.WindowTitle = '$Title'; `$env:PYTHONUTF8 = '1'; $Command"
-    Start-Process powershell -WorkingDirectory $WorkDir -WindowStyle Minimized `
+    Start-Process powershell -WorkingDirectory $WorkDir -WindowStyle Normal `
         -ArgumentList '-NoExit', '-NoProfile', '-Command', $script | Out-Null
 }
 
