@@ -128,5 +128,12 @@
   "welcomeCreateAccount": "إنشاء حساب",
   "welcomeLogin": "تسجيل الدخول",
   "welcomeTryGuest": "جرّب بدون حساب",
-  "guestNotice": "سيُطلب منك حساب مجاني لتلقي التقدير"
+  "guestNotice": "سيُطلب منك حساب مجاني لتلقي التقدير",
+  "verifyTitle": "تحقق من بريدك الإلكتروني",
+  "verifyBody": "أرسلنا رابط التأكيد إلى",
+  "verifyChangeAddress": "تغيير العنوان",
+  "verifyOpenMailbox": "فتح بريدي",
+  "verifyResendIn": "إعادة إرسال الرابط بعد {time}",
+  "verifyResend": "إعادة إرسال الرابط",
+  "verifyResendSoon": "إعادة إرسال الرابط ستتوفر قريبًا."
 }

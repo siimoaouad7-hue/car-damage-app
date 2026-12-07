@@ -166,5 +166,19 @@
   "welcomeCreateAccount": "Créer un compte",
   "welcomeLogin": "Se connecter",
   "welcomeTryGuest": "Essayer sans compte",
-  "guestNotice": "Un compte gratuit sera demandé pour recevoir l'estimation"
+  "guestNotice": "Un compte gratuit sera demandé pour recevoir l'estimation",
+  "verifyTitle": "Vérifiez votre boîte mail",
+  "verifyBody": "Nous avons envoyé un lien de confirmation à",
+  "verifyChangeAddress": "Modifier l'adresse",
+  "verifyOpenMailbox": "Ouvrir ma messagerie",
+  "verifyResendIn": "Renvoyer le lien dans {time}",
+  "@verifyResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyResend": "Renvoyer le lien",
+  "verifyResendSoon": "Le renvoi du lien arrive bientôt."
 }

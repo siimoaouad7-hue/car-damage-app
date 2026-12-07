@@ -873,6 +873,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Un compte gratuit sera demandé pour recevoir l\'estimation'**
   String get guestNotice;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez votre boîte mail'**
+  String get verifyTitle;
+
+  /// No description provided for @verifyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous avons envoyé un lien de confirmation à'**
+  String get verifyBody;
+
+  /// No description provided for @verifyChangeAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'adresse'**
+  String get verifyChangeAddress;
+
+  /// No description provided for @verifyOpenMailbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir ma messagerie'**
+  String get verifyOpenMailbox;
+
+  /// No description provided for @verifyResendIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer le lien dans {time}'**
+  String verifyResendIn(String time);
+
+  /// No description provided for @verifyResend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer le lien'**
+  String get verifyResend;
+
+  /// No description provided for @verifyResendSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le renvoi du lien arrive bientôt.'**
+  String get verifyResendSoon;
 }
 
 class _AppLocalizationsDelegate

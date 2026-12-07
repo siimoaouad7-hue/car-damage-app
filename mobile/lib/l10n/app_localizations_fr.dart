@@ -427,4 +427,27 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guestNotice =>
       'Un compte gratuit sera demandé pour recevoir l\'estimation';
+
+  @override
+  String get verifyTitle => 'Vérifiez votre boîte mail';
+
+  @override
+  String get verifyBody => 'Nous avons envoyé un lien de confirmation à';
+
+  @override
+  String get verifyChangeAddress => 'Modifier l\'adresse';
+
+  @override
+  String get verifyOpenMailbox => 'Ouvrir ma messagerie';
+
+  @override
+  String verifyResendIn(String time) {
+    return 'Renvoyer le lien dans $time';
+  }
+
+  @override
+  String get verifyResend => 'Renvoyer le lien';
+
+  @override
+  String get verifyResendSoon => 'Le renvoi du lien arrive bientôt.';
 }

@@ -421,4 +421,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guestNotice =>
       'A free account will be required to receive the estimate';
+
+  @override
+  String get verifyTitle => 'Check your inbox';
+
+  @override
+  String get verifyBody => 'We sent a confirmation link to';
+
+  @override
+  String get verifyChangeAddress => 'Change address';
+
+  @override
+  String get verifyOpenMailbox => 'Open my mailbox';
+
+  @override
+  String verifyResendIn(String time) {
+    return 'Resend the link in $time';
+  }
+
+  @override
+  String get verifyResend => 'Resend the link';
+
+  @override
+  String get verifyResendSoon => 'Resending the link is coming soon.';
 }

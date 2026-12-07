@@ -128,5 +128,12 @@
   "welcomeCreateAccount": "Create an account",
   "welcomeLogin": "Log in",
   "welcomeTryGuest": "Try without an account",
-  "guestNotice": "A free account will be required to receive the estimate"
+  "guestNotice": "A free account will be required to receive the estimate",
+  "verifyTitle": "Check your inbox",
+  "verifyBody": "We sent a confirmation link to",
+  "verifyChangeAddress": "Change address",
+  "verifyOpenMailbox": "Open my mailbox",
+  "verifyResendIn": "Resend the link in {time}",
+  "verifyResend": "Resend the link",
+  "verifyResendSoon": "Resending the link is coming soon."
 }

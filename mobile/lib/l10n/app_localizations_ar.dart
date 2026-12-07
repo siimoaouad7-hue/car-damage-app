@@ -422,4 +422,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guestNotice => 'سيُطلب منك حساب مجاني لتلقي التقدير';
+
+  @override
+  String get verifyTitle => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String get verifyBody => 'أرسلنا رابط التأكيد إلى';
+
+  @override
+  String get verifyChangeAddress => 'تغيير العنوان';
+
+  @override
+  String get verifyOpenMailbox => 'فتح بريدي';
+
+  @override
+  String verifyResendIn(String time) {
+    return 'إعادة إرسال الرابط بعد $time';
+  }
+
+  @override
+  String get verifyResend => 'إعادة إرسال الرابط';
+
+  @override
+  String get verifyResendSoon => 'إعادة إرسال الرابط ستتوفر قريبًا.';
 }

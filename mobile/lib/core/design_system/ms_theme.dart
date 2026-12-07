@@ -31,6 +31,8 @@ abstract final class MsSize {
   static const cornerLengthSm = 8.0;
   static const cornerStroke = 2.0;
   static const logoBox = 26.0;
+  static const iconTile = 88.0; // carré noir à icône (vérification e-mail)
+  static const iconLarge = 36.0;
 
   static const scanLineHeight = 2.0;
   static const scanGlow = 14.0;
@@ -53,6 +55,7 @@ abstract final class MsDurations {
   static const cornersClose = Duration(milliseconds: 700);
   static const countUp = Duration(milliseconds: 1100);
   static const introCornersDelay = Duration(milliseconds: 2400);
+  static const resendDelay = Duration(seconds: 45); // renvoi du lien e-mail
 }
 
 /// Vrai si l'utilisateur n'a pas demandé moins d'animations.

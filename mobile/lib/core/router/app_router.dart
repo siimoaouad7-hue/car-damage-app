@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/auth/presentation/pages/verify_email_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/onboarding/presentation/pages/welcome_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
@@ -13,11 +14,15 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const register = '/register';
   static const home = '/home';
+  // Branché sur le parcours avec Firebase (Phase 2) ; ?email=… affiche l'adresse.
+  static const verifyEmail = '/verify-email';
 }
 
 /// Construit le routeur. La session est lue via [TokenStorage] injecté.
 GoRouter createAppRouter(TokenStorage tokens) {
-  const publicRoutes = {AppRoutes.splash, AppRoutes.welcome, AppRoutes.login, AppRoutes.register};
+  const publicRoutes = {
+    AppRoutes.splash, AppRoutes.welcome, AppRoutes.login, AppRoutes.register, AppRoutes.verifyEmail,
+  };
   return GoRouter(
     initialLocation: AppRoutes.splash,
     redirect: (context, state) async {
@@ -32,6 +37,10 @@ GoRouter createAppRouter(TokenStorage tokens) {
       GoRoute(path: AppRoutes.welcome, builder: (_, __) => const WelcomePage()),
       GoRoute(path: AppRoutes.login, builder: (_, __) => const LoginPage()),
       GoRoute(path: AppRoutes.register, builder: (_, __) => const RegisterPage()),
+      GoRoute(
+        path: AppRoutes.verifyEmail,
+        builder: (_, s) => VerifyEmailPage(email: s.uri.queryParameters['email'] ?? ''),
+      ),
       GoRoute(path: AppRoutes.home, builder: (_, __) => const HomePage()),
     ],
   );
