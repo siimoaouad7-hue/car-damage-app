@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:car_damage_app/core/design_system/ms_theme.dart';
 import 'package:car_damage_app/core/di/injection.dart';
 import 'package:car_damage_app/core/media/live_camera.dart';
+import 'package:car_damage_app/core/media/pending_photo.dart';
 import 'package:car_damage_app/core/media/photo_picker.dart';
 import 'package:car_damage_app/features/auth/domain/entities/auth_user.dart';
 import 'package:car_damage_app/features/auth/domain/repositories/auth_repository.dart';
@@ -56,7 +57,8 @@ Future<void> _pump(WidgetTester t, {required LiveCamera camera, AuthUser? user, 
   addTearDown(t.view.reset);
   getIt
     ..registerFactory<LiveCamera>(() => camera)
-    ..registerSingleton<PhotoPicker>(_Picker());
+    ..registerSingleton<PhotoPicker>(_Picker())
+    ..registerSingleton<PendingPhoto>(PendingPhoto());
   addTearDown(getIt.reset);
   final r = _Repo(user);
   final router = GoRouter(routes: [
@@ -116,6 +118,7 @@ void main() {
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     expect(find.text('Créez votre compte gratuit'), findsOneWidget);
+    expect(getIt<PendingPhoto>().take(), isNotNull); // photo gardée pour après l'inscription
     await t.tap(find.text('Créer un compte'));
     await t.pump();
     await t.pump(const Duration(seconds: 1));

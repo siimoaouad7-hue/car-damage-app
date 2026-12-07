@@ -1,3 +1,4 @@
+import 'package:car_damage_app/core/media/pending_photo.dart';
 import 'package:car_damage_app/core/design_system/ms_theme.dart';
 import 'package:car_damage_app/core/di/injection.dart';
 import 'package:car_damage_app/core/media/photo_picker.dart';
@@ -43,7 +44,8 @@ void main() {
       ..registerFactory(() => EstimationBloc(analyzeDamage: AnalyzeDamage(r)))
       ..registerFactory(() => ChatCubit(SendChatMessage(r)))
       ..registerFactory(() => GaragesCubit(GetNearbyGarages(const SampleGarageRepository())))
-      ..registerSingleton<PhotoPicker>(r);
+      ..registerSingleton<PhotoPicker>(r)
+      ..registerSingleton<PendingPhoto>(PendingPhoto());
     addTearDown(getIt.reset);
     await tester.pumpWidget(BlocProvider(
       create: (_) => AuthBloc(loginUser: LoginUser(r), registerUser: RegisterUser(r), logoutUser: LogoutUser(r), getCurrentUser: GetCurrentUser(r)),

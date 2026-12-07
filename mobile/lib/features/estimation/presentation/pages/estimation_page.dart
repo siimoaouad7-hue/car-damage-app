@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/di/injection.dart';
+import '../../../../core/media/pending_photo.dart';
 import '../../../../core/media/photo_picker.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../history/presentation/cubit/history_cubit.dart';
@@ -24,13 +25,14 @@ class EstimationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
         create: (_) => getIt<EstimationBloc>(),
-        child: _EstimationView(picker: getIt<PhotoPicker>()),
+        child: _EstimationView(picker: getIt<PhotoPicker>(), pending: getIt<PendingPhoto>()),
       );
 }
 
 class _EstimationView extends StatefulWidget {
-  const _EstimationView({required this.picker});
+  const _EstimationView({required this.picker, required this.pending});
   final PhotoPicker picker;
+  final PendingPhoto pending;
 
   @override
   State<_EstimationView> createState() => _EstimationViewState();
@@ -38,6 +40,14 @@ class _EstimationView extends StatefulWidget {
 
 class _EstimationViewState extends State<_EstimationView> {
   Uint8List? _preview;
+
+  @override
+  void initState() {
+    super.initState();
+    // Photo prise sans compte : analysée dès l'arrivée après l'inscription.
+    final photo = widget.pending.take();
+    if (photo != null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _analyze(photo) : null);
+  }
 
   Future<void> _pick(PhotoSource source) async {
     final photo = await widget.picker.pick(source);

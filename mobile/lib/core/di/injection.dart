@@ -11,6 +11,7 @@ import '../links/url_launcher_external_links.dart';
 import '../media/camera_live_camera.dart';
 import '../media/live_camera.dart';
 import '../media/image_picker_photo_picker.dart';
+import '../media/pending_photo.dart';
 import '../media/photo_picker.dart';
 import '../network/api_client.dart';
 import '../network/dio_api_client.dart';
@@ -70,6 +71,7 @@ Future<void> setupInjection() async {
           tokenStorage: getIt<TokenStorage>(),
         ))
     ..registerLazySingleton<PhotoPicker>(() => ImagePickerPhotoPicker(ImagePicker()))
+    ..registerLazySingleton<PendingPhoto>(PendingPhoto.new)
     ..registerFactory<LiveCamera>(CameraLiveCamera.new)
     ..registerLazySingleton<ExternalLinks>(() => const UrlLauncherExternalLinks())
     ..registerLazySingleton<GoRouter>(() => createAppRouter(getIt<TokenStorage>()));

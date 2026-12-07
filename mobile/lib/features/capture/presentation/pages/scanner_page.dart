@@ -6,6 +6,7 @@ import '../../../../core/design_system/widgets/app_snackbar.dart';
 import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/media/live_camera.dart';
+import '../../../../core/media/pending_photo.dart';
 import '../../../../core/media/photo_picker.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
@@ -15,7 +16,7 @@ import '../widgets/scan_hints.dart';
 import '../widgets/shutter_button.dart';
 
 /// Écran 6 — Scanner (sombre). Connecté : rend la photo à l'écran
-/// précédent (qui lance l'analyse). Invité : demande un compte.
+/// précédent (qui lance l'analyse). Invité : garde la photo et demande un compte.
 class ScannerPage extends StatefulWidget {
   const ScannerPage({super.key});
 
@@ -48,7 +49,7 @@ class _ScannerPageState extends State<ScannerPage> {
     if (context.read<AuthBloc>().state is AuthSuccess) {
       context.pop(photo);
     } else {
-      // shortcut: la photo de l'invité n'est pas gardée après l'inscription ; il la reprend.
+      getIt<PendingPhoto>().keep(photo); // analysée juste après l'inscription
       showGuestSheet(context);
     }
   }
