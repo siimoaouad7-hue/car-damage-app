@@ -116,10 +116,6 @@
   "actionHidePassword": "Masquer le mot de passe",
   "homeGallery": "Galerie",
   "homeQuickSettings": "Réglages",
-  "scanPhrase1": "On regarde votre voiture…",
-  "scanPhrase2": "On repère chaque pièce…",
-  "scanPhrase3": "On calcule le prix au Maroc…",
-  "scanSubtitle": "جارٍ التحليل…",
   "resultTitle": "Votre estimation",
   "resultTotalLabel": "Total estimé",
   "resultAskExpert": "Demander conseil à l'expert",
@@ -213,5 +209,10 @@
   "scanSharpnessTip": "Restez stable",
   "scanShutter": "Prendre la photo",
   "scanUnavailable": "Caméra indisponible. Importez une photo depuis la galerie.",
-  "guestSheetTitle": "Créez votre compte gratuit"
+  "guestSheetTitle": "Créez votre compte gratuit",
+  "analysisTitle": "Analyse de votre photo",
+  "analysisStep1": "Photo reçue",
+  "analysisStep2": "Repérage des pièces touchées",
+  "analysisStep3": "Évaluation des dégâts",
+  "analysisReady": "Estimation prête"
 }

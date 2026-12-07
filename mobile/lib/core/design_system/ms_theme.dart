@@ -36,6 +36,7 @@ abstract final class MsSize {
   static const scanCardHeight = 236.0; // carte noire « Scanner / Galerie » de l'accueil
   static const shutter = 76.0; // déclencheur du scanner
   static const shutterRing = 3.0;
+  static const analysisPhoto = 280.0; // photo de l'écran d'analyse
 
   static const scanLineHeight = 2.0;
   static const scanGlow = 14.0;
@@ -59,6 +60,8 @@ abstract final class MsDurations {
   static const countUp = Duration(milliseconds: 1100);
   static const introCornersDelay = Duration(milliseconds: 2400);
   static const resendDelay = Duration(seconds: 45); // renvoi du lien e-mail
+  static const analysisStep = Duration(milliseconds: 1400); // étape suivante de l'analyse
+  static const readyHold = Duration(milliseconds: 900); // « Estimation prête » avant le résultat
 }
 
 /// Vrai si l'utilisateur n'a pas demandé moins d'animations.

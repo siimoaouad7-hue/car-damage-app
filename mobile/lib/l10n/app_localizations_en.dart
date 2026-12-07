@@ -282,18 +282,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeQuickSettings => 'Settings';
 
   @override
-  String get scanPhrase1 => 'Looking at your car…';
-
-  @override
-  String get scanPhrase2 => 'Spotting each part…';
-
-  @override
-  String get scanPhrase3 => 'Pricing it in Morocco…';
-
-  @override
-  String get scanSubtitle => 'جارٍ التحليل…';
-
-  @override
   String get resultTitle => 'Your estimate';
 
   @override
@@ -497,4 +485,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestSheetTitle => 'Create your free account';
+
+  @override
+  String get analysisTitle => 'Analysing your photo';
+
+  @override
+  String get analysisStep1 => 'Photo received';
+
+  @override
+  String get analysisStep2 => 'Spotting the damaged parts';
+
+  @override
+  String get analysisStep3 => 'Assessing the damage';
+
+  @override
+  String get analysisReady => 'Estimate ready';
 }

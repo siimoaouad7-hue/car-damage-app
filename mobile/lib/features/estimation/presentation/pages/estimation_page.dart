@@ -14,9 +14,9 @@ import '../../../home/presentation/widgets/home_dashboard.dart';
 import '../bloc/estimation_bloc.dart';
 import '../bloc/estimation_event.dart';
 import '../bloc/estimation_state.dart';
+import '../widgets/analysis_view.dart';
 import '../widgets/estimation_failure_text.dart';
 import '../widgets/estimation_result_view.dart';
-import '../widgets/scan_view.dart';
 
 /// Parcours principal : accueil (photo ou galerie) → analyse animée →
 /// résultat (neuf / occasion, en MAD). Fondu entre les étapes.
@@ -40,6 +40,7 @@ class _EstimationView extends StatefulWidget {
 
 class _EstimationViewState extends State<_EstimationView> {
   Uint8List? _preview;
+  bool _resultShown = false; // « Estimation prête » a été vue
 
   Future<void> _pick(PhotoSource source) async {
     final photo = await widget.picker.pick(source);
@@ -47,7 +48,10 @@ class _EstimationViewState extends State<_EstimationView> {
   }
 
   void _analyze(PickedPhoto photo) {
-    setState(() => _preview = Uint8List.fromList(photo.bytes));
+    setState(() {
+      _preview = Uint8List.fromList(photo.bytes);
+      _resultShown = false;
+    });
     context
         .read<EstimationBloc>()
         .add(AnalyzeImageRequested(bytes: photo.bytes, filename: photo.filename));
@@ -75,9 +79,17 @@ class _EstimationViewState extends State<_EstimationView> {
       builder: (context, state) => AnimatedSwitcher(
         duration: motionEnabled(context) ? AppInteriorDurations.fade : Duration.zero,
         child: KeyedSubtree(
-          key: ValueKey(state.runtimeType),
+          // Même clé pendant l'analyse et « Estimation prête » : pas de fondu entre les deux.
+          key: ValueKey(state is EstimationLoading || (state is EstimationSuccess && !_resultShown)
+              ? EstimationLoading
+              : state.runtimeType),
           child: switch (state) {
-            EstimationLoading() => ScanView(preview: _preview),
+            EstimationLoading() => AnalysisView(preview: _preview),
+            EstimationSuccess() when !_resultShown => AnalysisView(
+                preview: _preview,
+                ready: true,
+                onReadyShown: () => setState(() => _resultShown = true),
+              ),
             EstimationSuccess(:final estimation) => EstimationResultView(
                 estimation: estimation,
                 preview: _preview,

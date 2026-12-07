@@ -85,10 +85,6 @@
   "actionHidePassword": "إخفاء كلمة المرور",
   "homeGallery": "المعرض",
   "homeQuickSettings": "الإعدادات",
-  "scanPhrase1": "نفحص سيارتك…",
-  "scanPhrase2": "نحدد كل قطعة…",
-  "scanPhrase3": "نحسب الثمن في المغرب…",
-  "scanSubtitle": "Analyse en cours…",
   "resultTitle": "تقديرك",
   "resultTotalLabel": "المجموع التقديري",
   "resultAskExpert": "اطلب نصيحة الخبير",
@@ -151,5 +147,10 @@
   "scanSharpnessTip": "ثبّت الهاتف",
   "scanShutter": "التقاط الصورة",
   "scanUnavailable": "الكاميرا غير متاحة. استورد صورة من المعرض.",
-  "guestSheetTitle": "أنشئ حسابك المجاني"
+  "guestSheetTitle": "أنشئ حسابك المجاني",
+  "analysisTitle": "تحليل صورتك",
+  "analysisStep1": "تم استلام الصورة",
+  "analysisStep2": "تحديد القطع المتضررة",
+  "analysisStep3": "تقييم الأضرار",
+  "analysisReady": "التقدير جاهز"
 }

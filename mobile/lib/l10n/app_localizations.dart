@@ -610,30 +610,6 @@ abstract class AppLocalizations {
   /// **'Réglages'**
   String get homeQuickSettings;
 
-  /// No description provided for @scanPhrase1.
-  ///
-  /// In fr, this message translates to:
-  /// **'On regarde votre voiture…'**
-  String get scanPhrase1;
-
-  /// No description provided for @scanPhrase2.
-  ///
-  /// In fr, this message translates to:
-  /// **'On repère chaque pièce…'**
-  String get scanPhrase2;
-
-  /// No description provided for @scanPhrase3.
-  ///
-  /// In fr, this message translates to:
-  /// **'On calcule le prix au Maroc…'**
-  String get scanPhrase3;
-
-  /// No description provided for @scanSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'جارٍ التحليل…'**
-  String get scanSubtitle;
-
   /// No description provided for @resultTitle.
   ///
   /// In fr, this message translates to:
@@ -1011,6 +987,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Créez votre compte gratuit'**
   String get guestSheetTitle;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Analyse de votre photo'**
+  String get analysisTitle;
+
+  /// No description provided for @analysisStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo reçue'**
+  String get analysisStep1;
+
+  /// No description provided for @analysisStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repérage des pièces touchées'**
+  String get analysisStep2;
+
+  /// No description provided for @analysisStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évaluation des dégâts'**
+  String get analysisStep3;
+
+  /// No description provided for @analysisReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Estimation prête'**
+  String get analysisReady;
 }
 
 class _AppLocalizationsDelegate

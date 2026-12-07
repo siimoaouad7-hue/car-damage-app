@@ -286,18 +286,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeQuickSettings => 'Réglages';
 
   @override
-  String get scanPhrase1 => 'On regarde votre voiture…';
-
-  @override
-  String get scanPhrase2 => 'On repère chaque pièce…';
-
-  @override
-  String get scanPhrase3 => 'On calcule le prix au Maroc…';
-
-  @override
-  String get scanSubtitle => 'جارٍ التحليل…';
-
-  @override
   String get resultTitle => 'Votre estimation';
 
   @override
@@ -504,4 +492,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guestSheetTitle => 'Créez votre compte gratuit';
+
+  @override
+  String get analysisTitle => 'Analyse de votre photo';
+
+  @override
+  String get analysisStep1 => 'Photo reçue';
+
+  @override
+  String get analysisStep2 => 'Repérage des pièces touchées';
+
+  @override
+  String get analysisStep3 => 'Évaluation des dégâts';
+
+  @override
+  String get analysisReady => 'Estimation prête';
 }
