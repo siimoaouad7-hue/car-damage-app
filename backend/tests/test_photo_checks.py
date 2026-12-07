@@ -75,3 +75,26 @@ def test_api_returns_422_with_code():
     r = TestClient(app).get("/x")
     assert r.status_code == 422
     assert r.json() == {"detail": "Photo refusée", "errors": [{"field": "file", "code": "image_type"}]}
+
+
+async def test_detection_does_not_block_the_server():
+    """Pendant une détection lente, les autres tâches continuent de tourner."""
+    import asyncio
+    import time
+
+    class _SlowDetector(FakeDetector):
+        def detect(self, image_bytes):
+            time.sleep(0.3)  # calcul long et synchrone, comme YOLO
+            return super().detect(image_bytes)
+
+    uc, _, _ = _uc(_SlowDetector([DetectedDamage("hood", 0.8)]))
+    start = time.perf_counter()
+
+    async def other_request():
+        await asyncio.sleep(0.05)  # une autre requête, courte
+        return time.perf_counter() - start
+
+    _, other_done_after = await asyncio.gather(uc.execute("u1", JPEG), other_request())
+    # Sans thread, la boucle serait figée : l'autre requête attendrait la fin
+    # de la détection (≥ 0,3 s). Avec le thread, elle répond tout de suite.
+    assert other_done_after < 0.2

@@ -1,3 +1,4 @@
+import threading
 from typing import List
 
 from app.domain.entities.damage import DetectedDamage, classify_severity
@@ -22,6 +23,10 @@ class YoloDamageDetector(DamageDetector):
         self._conf = confidence
         self.device = "cuda:0" if torch.cuda.is_available() else "cpu"
         self._model = YOLO(model_path)
+        # Les analyses tournent dans des threads (voir AnalyzeDamageUseCase) ;
+        # un même modèle YOLO n'est pas garanti sûr en parallèle : une
+        # analyse à la fois, le reste du serveur continue de répondre.
+        self._lock = threading.Lock()
         self._warmup()
 
     def _warmup(self) -> None:
@@ -33,9 +38,10 @@ class YoloDamageDetector(DamageDetector):
         img = self._cv2.imdecode(buffer, self._cv2.IMREAD_COLOR)
         if img is None:
             raise InvalidImageError("image_unreadable")  # fichier corrompu
-        result = self._model.predict(
-            img, conf=self._conf, device=self.device, verbose=False
-        )[0]
+        with self._lock:
+            result = self._model.predict(
+                img, conf=self._conf, device=self.device, verbose=False
+            )[0]
         damages = []
         for box in result.boxes:
             conf = float(box.conf)

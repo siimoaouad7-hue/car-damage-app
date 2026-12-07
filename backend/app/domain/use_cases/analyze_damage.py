@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 from datetime import datetime, timezone
 
@@ -52,7 +53,11 @@ class AnalyzeDamageUseCase:
         # Contrôler et analyser d'abord ; stocker seulement si tout est bon :
         # une photo refusée ne laisse aucune trace (ni fichier, ni estimation).
         _check_image(image_bytes)
-        damages = self._sides.resolve(self._detector.detect(image_bytes))
+        # La détection (YOLO) est un calcul long et synchrone : on la fait
+        # tourner dans un thread pour que le serveur continue de répondre
+        # aux autres requêtes pendant ce temps.
+        detected = await asyncio.to_thread(self._detector.detect, image_bytes)
+        damages = self._sides.resolve(detected)
 
         lines = []
         for dmg in damages:
