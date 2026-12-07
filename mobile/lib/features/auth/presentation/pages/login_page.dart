@@ -14,8 +14,10 @@ import '../bloc/auth_state.dart';
 import '../widgets/auth_failure_listener.dart';
 import '../widgets/auth_field_error_text.dart';
 import '../widgets/auth_footer_link.dart';
+import '../widgets/auth_input_formatters.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_text_field.dart';
+import '../widgets/form_field_check.dart';
 import '../widgets/password_field.dart';
 
 class LoginPage extends StatefulWidget {
@@ -28,23 +30,35 @@ class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
-  final _passFocus = FocusNode();
+  final _emailFocus = FocusNode(), _passFocus = FocusNode();
+
+  // Champs dans l'ordre d'affichage : état « prêt » du bouton et focus
+  // sur le premier champ à corriger.
+  late final _checks = [
+    FormFieldCheck(_emailFocus, () => AuthValidators.email(_emailCtrl.text) == null),
+    FormFieldCheck(_passFocus, () => AuthValidators.loginPassword(_passCtrl.text) == null),
+  ];
 
   @override
   void dispose() {
     _emailCtrl.dispose();
     _passCtrl.dispose();
+    _emailFocus.dispose();
     _passFocus.dispose();
     super.dispose();
   }
 
   void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      _checks.focusFirstInvalid();
+      return;
+    }
     HapticFeedback.lightImpact();
     TextInput.finishAutofillContext();
-    context.read<AuthBloc>().add(
-          LoginRequested(email: _emailCtrl.text.trim(), password: _passCtrl.text),
-        );
+    context.read<AuthBloc>().add(LoginRequested(
+          email: AuthValidators.normalizeEmail(_emailCtrl.text),
+          password: _passCtrl.text,
+        ));
   }
 
   @override
@@ -64,10 +78,12 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   AuthTextField(
                     controller: _emailCtrl,
+                    focusNode: _emailFocus,
                     label: l.fieldEmail,
                     icon: Icons.alternate_email_rounded,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email, AutofillHints.username],
+                    inputFormatters: AuthInputFormatters.email,
                     validator: localizedValidator(l, AuthValidators.email),
                     onSubmitted: (_) => _passFocus.requestFocus(),
                   ),
@@ -77,7 +93,7 @@ class _LoginPageState extends State<LoginPage> {
                     focusNode: _passFocus,
                     label: l.fieldPassword,
                     textInputAction: TextInputAction.done,
-                    validator: localizedValidator(l, AuthValidators.password),
+                    validator: localizedValidator(l, AuthValidators.loginPassword),
                     onSubmitted: (_) => _submit(),
                   ),
                 ],
@@ -95,11 +111,15 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          BlocBuilder<AuthBloc, AuthState>(
-            builder: (_, state) => AppPrimaryButton(
-              label: l.loginButton,
-              loading: state is AuthLoading,
-              onTap: _submit,
+          ListenableBuilder(
+            listenable: Listenable.merge([_emailCtrl, _passCtrl]),
+            builder: (_, __) => BlocBuilder<AuthBloc, AuthState>(
+              builder: (_, state) => AppPrimaryButton(
+                label: l.loginButton,
+                loading: state is AuthLoading,
+                ready: _checks.allValid,
+                onTap: _submit,
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),

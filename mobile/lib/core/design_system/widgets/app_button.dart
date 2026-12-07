@@ -12,11 +12,18 @@ class AppPrimaryButton extends StatefulWidget {
     required this.label,
     required this.onTap,
     this.loading = false,
+    this.ready = true,
   });
 
   final String label;
   final VoidCallback onTap;
   final bool loading;
+
+  /// false tant que le formulaire est incomplet : le bouton s'estompe.
+  /// Il reste touchable : un appui affiche les erreurs et place le focus
+  /// sur le premier champ à corriger (un bouton totalement inerte laisse
+  /// l'utilisateur sans explication).
+  final bool ready;
 
   @override
   State<AppPrimaryButton> createState() => _AppPrimaryButtonState();
@@ -35,29 +42,32 @@ class _AppPrimaryButtonState extends State<AppPrimaryButton> {
         onTapUp: (_) => setState(() => _pressed = false),
         onTapCancel: () => setState(() => _pressed = false),
         onTap: widget.loading ? null : widget.onTap,
-        child: AnimatedContainer(
+        child: AnimatedOpacity(
           duration: AppDurations.hover,
-          height: AppSpacing.buttonHeight,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: _pressed
-                ? Color.lerp(c.btnBg, c.fg, 0.12)
-                : c.btnBg,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-          ),
-          child: Center(
-            child: widget.loading
-                ? SizedBox(
-                    width: AppIconSize.md, height: AppIconSize.md,
-                    child: CircularProgressIndicator(
-                      color: c.btnFg.withValues(alpha: 0.6),
-                      strokeWidth: 1.5,
+          opacity: widget.ready ? 1 : AppAuthLayout.buttonIdleOpacity,
+          child: AnimatedContainer(
+            duration: AppDurations.hover,
+            height: AppSpacing.buttonHeight,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: _pressed ? Color.lerp(c.btnBg, c.fg, 0.12) : c.btnBg,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+            ),
+            child: Center(
+              child: widget.loading
+                  ? SizedBox(
+                      width: AppIconSize.md,
+                      height: AppIconSize.md,
+                      child: CircularProgressIndicator(
+                        color: c.btnFg.withValues(alpha: 0.6),
+                        strokeWidth: 1.5,
+                      ),
+                    )
+                  : Text(
+                      widget.label,
+                      style: AppTextStyles.button(context).copyWith(color: c.btnFg),
                     ),
-                  )
-                : Text(
-                    widget.label,
-                    style: AppTextStyles.button(context).copyWith(color: c.btnFg),
-                  ),
+            ),
           ),
         ),
       ),

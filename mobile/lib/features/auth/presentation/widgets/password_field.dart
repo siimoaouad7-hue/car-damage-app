@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_spacing.dart';
+import 'auth_input_formatters.dart';
 import 'auth_text_field.dart';
 
 /// Champ mot de passe avec bouton « afficher / masquer » (zone tactile 48).
@@ -50,6 +51,7 @@ class _PasswordFieldState extends State<PasswordField> {
       onChanged: widget.onChanged,
       autofillHints: widget.autofillHints,
       keyboardType: TextInputType.visiblePassword,
+      inputFormatters: AuthInputFormatters.password,
       suffix: IconButton(
         tooltip: _obscure ? l.actionShowPassword : l.actionHidePassword,
         constraints: const BoxConstraints.tightFor(

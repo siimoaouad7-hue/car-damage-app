@@ -99,16 +99,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldName => 'الاسم الكامل';
 
   @override
-  String get errorEmailInvalid => 'بريد إلكتروني غير صالح';
+  String get errorEmailInvalid =>
+      'بريد إلكتروني غير صالح (مثال: name@domain.ma)';
 
   @override
-  String get errorPasswordMin => '6 أحرف على الأقل';
+  String get errorPasswordMin => '8 أحرف على الأقل';
 
   @override
   String get errorRequired => 'مطلوب';
 
   @override
-  String get errorPhoneInvalid => 'رقم الهاتف غير صالح';
+  String get errorPhoneInvalid => 'رقم مغربي غير صالح (مثال: 6 12 34 56 78)';
 
   @override
   String get navEstimation => 'التقدير';
@@ -288,7 +289,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorPasswordMismatch => 'كلمتا المرور غير متطابقتين';
 
   @override
-  String get errorNameShort => 'الاسم قصير جدًا';
+  String get errorNameShort => 'حرفان على الأقل';
 
   @override
   String get errorTermsRequired => 'يرجى قبول شروط الاستخدام';
@@ -386,4 +387,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatTyping => 'الخبير يكتب…';
+
+  @override
+  String get errorEmailTooLong =>
+      'البريد الإلكتروني طويل جدًا (254 حرفًا كحد أقصى)';
+
+  @override
+  String get errorPasswordMax => '64 حرفًا كحد أقصى';
+
+  @override
+  String get errorPasswordLetterDigit => 'حرف واحد ورقم واحد على الأقل';
+
+  @override
+  String get errorPasswordEdgeSpaces => 'بدون مسافة في البداية أو النهاية';
+
+  @override
+  String get errorNameLong => '50 حرفًا كحد أقصى';
+
+  @override
+  String get errorNameChars => 'حروف ومسافات وشرطة وفاصلة علوية فقط';
+
+  @override
+  String get errorOtpInvalid => 'الرمز يتكون من 6 أرقام';
+
+  @override
+  String get fieldOtp => 'رمز التحقق';
 }

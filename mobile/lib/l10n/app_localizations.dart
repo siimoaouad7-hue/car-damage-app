@@ -283,13 +283,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorEmailInvalid.
   ///
   /// In fr, this message translates to:
-  /// **'Email invalide'**
+  /// **'Adresse email invalide (ex. nom@domaine.ma)'**
   String get errorEmailInvalid;
 
   /// No description provided for @errorPasswordMin.
   ///
   /// In fr, this message translates to:
-  /// **'Min. 6 caractères'**
+  /// **'8 caractères minimum'**
   String get errorPasswordMin;
 
   /// No description provided for @errorRequired.
@@ -301,7 +301,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorPhoneInvalid.
   ///
   /// In fr, this message translates to:
-  /// **'Numéro invalide'**
+  /// **'Numéro marocain invalide (ex. 6 12 34 56 78)'**
   String get errorPhoneInvalid;
 
   /// No description provided for @navEstimation.
@@ -625,7 +625,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorNameShort.
   ///
   /// In fr, this message translates to:
-  /// **'Nom trop court'**
+  /// **'Au moins 2 lettres'**
   String get errorNameShort;
 
   /// No description provided for @errorTermsRequired.
@@ -813,6 +813,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L\'expert écrit…'**
   String get chatTyping;
+
+  /// No description provided for @errorEmailTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse email trop longue (254 caractères max.)'**
+  String get errorEmailTooLong;
+
+  /// No description provided for @errorPasswordMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'64 caractères maximum'**
+  String get errorPasswordMax;
+
+  /// No description provided for @errorPasswordLetterDigit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au moins une lettre et un chiffre'**
+  String get errorPasswordLetterDigit;
+
+  /// No description provided for @errorPasswordEdgeSpaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas d\'espace au début ni à la fin'**
+  String get errorPasswordEdgeSpaces;
+
+  /// No description provided for @errorNameLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'50 caractères maximum'**
+  String get errorNameLong;
+
+  /// No description provided for @errorNameChars.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres, espaces, tiret et apostrophe uniquement'**
+  String get errorNameChars;
+
+  /// No description provided for @errorOtpInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code contient 6 chiffres'**
+  String get errorOtpInvalid;
+
+  /// No description provided for @fieldOtp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de vérification'**
+  String get fieldOtp;
 }
 
 class _AppLocalizationsDelegate

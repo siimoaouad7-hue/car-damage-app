@@ -100,16 +100,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fieldName => 'Nom complet';
 
   @override
-  String get errorEmailInvalid => 'Email invalide';
+  String get errorEmailInvalid => 'Adresse email invalide (ex. nom@domaine.ma)';
 
   @override
-  String get errorPasswordMin => 'Min. 6 caractères';
+  String get errorPasswordMin => '8 caractères minimum';
 
   @override
   String get errorRequired => 'Requis';
 
   @override
-  String get errorPhoneInvalid => 'Numéro invalide';
+  String get errorPhoneInvalid =>
+      'Numéro marocain invalide (ex. 6 12 34 56 78)';
 
   @override
   String get navEstimation => 'Estimation';
@@ -289,7 +290,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get errorPasswordMismatch => 'Les mots de passe ne correspondent pas';
 
   @override
-  String get errorNameShort => 'Nom trop court';
+  String get errorNameShort => 'Au moins 2 lettres';
 
   @override
   String get errorTermsRequired =>
@@ -389,4 +390,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatTyping => 'L\'expert écrit…';
+
+  @override
+  String get errorEmailTooLong =>
+      'Adresse email trop longue (254 caractères max.)';
+
+  @override
+  String get errorPasswordMax => '64 caractères maximum';
+
+  @override
+  String get errorPasswordLetterDigit => 'Au moins une lettre et un chiffre';
+
+  @override
+  String get errorPasswordEdgeSpaces => 'Pas d\'espace au début ni à la fin';
+
+  @override
+  String get errorNameLong => '50 caractères maximum';
+
+  @override
+  String get errorNameChars =>
+      'Lettres, espaces, tiret et apostrophe uniquement';
+
+  @override
+  String get errorOtpInvalid => 'Le code contient 6 chiffres';
+
+  @override
+  String get fieldOtp => 'Code de vérification';
 }

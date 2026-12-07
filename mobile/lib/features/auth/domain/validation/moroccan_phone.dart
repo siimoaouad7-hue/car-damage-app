@@ -20,6 +20,18 @@ abstract final class MoroccanPhone {
     return _valid.hasMatch(d) ? d : null;
   }
 
+  /// Chiffres nationaux à garder pendant la saisie (9 au plus), ou null si
+  /// la frappe doit être refusée : un mobile/fixe marocain commence par
+  /// 5, 6 ou 7. Un collage « +212 6 12… » ou « 06 12… » est accepté.
+  static String? editableDigits(String input) {
+    final d = digitsOf(input);
+    if (d.isEmpty) return '';
+    if (!_validFirst.hasMatch(d[0])) return null;
+    return d.length > digitsLength ? d.substring(0, digitsLength) : d;
+  }
+
+  static final _validFirst = RegExp('[567]');
+
   /// Groupes 1-2-2-2-2 au fil de la saisie : « 6 12 34 56 78 ».
   static String format(String input) {
     final d = digitsOf(input);

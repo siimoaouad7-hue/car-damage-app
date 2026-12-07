@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../../domain/validation/moroccan_phone.dart';
+import 'auth_input_formatters.dart';
 import 'auth_text_field.dart';
 
 /// Numéro de mobile marocain : préfixe +212, mise en forme « 6 12 34 56 78 »
@@ -34,22 +34,10 @@ class PhoneField extends StatelessWidget {
         prefixText: '${MoroccanPhone.dialCode} ',
         keyboardType: TextInputType.phone,
         autofillHints: const [AutofillHints.telephoneNumberNational],
-        inputFormatters: [_MoroccanPhoneFormatter()],
+        inputFormatters: AuthInputFormatters.phone,
         validator: validator,
         onSubmitted: onSubmitted,
       ),
-    );
-  }
-}
-
-/// Reformate à chaque frappe et garde le curseur en fin de saisie.
-class _MoroccanPhoneFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    final text = MoroccanPhone.format(newValue.text);
-    return TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
     );
   }
 }

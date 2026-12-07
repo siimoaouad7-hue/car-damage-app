@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/app_interior_colors.dart';
 import '../../../../core/design_system/app_interior_text.dart';
 import '../../../../core/design_system/app_spacing.dart';
 import '../../../../core/design_system/widgets/interior/interior.dart';
+import '../../domain/validation/chat_message_rules.dart';
 
 /// Barre de saisie en pilule blanche + bouton d'envoi rond safran.
 class ChatInputBar extends StatefulWidget {
@@ -24,8 +26,8 @@ class _ChatInputBarState extends State<ChatInputBar> {
   }
 
   void _submit() {
-    final text = _ctrl.text.trim();
-    if (text.isEmpty) return;
+    final text = ChatMessageRules.normalize(_ctrl.text);
+    if (text == null) return; // message vide ou fait d'espaces : rien à envoyer
     widget.onSend(text);
     _ctrl.clear();
   }
@@ -51,6 +53,9 @@ class _ChatInputBarState extends State<ChatInputBar> {
                 minLines: 1,
                 maxLines: 4,
                 textInputAction: TextInputAction.send,
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(ChatMessageRules.maxLength),
+                ],
                 onSubmitted: (_) => _submit(),
                 style: AppInteriorText.body(context),
                 decoration: InputDecoration(

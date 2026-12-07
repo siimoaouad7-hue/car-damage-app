@@ -9,7 +9,6 @@ import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/router/app_router.dart';
 import '../../domain/validation/auth_validators.dart';
-import '../../domain/validation/moroccan_phone.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
@@ -18,12 +17,15 @@ import '../cubit/register_form_state.dart';
 import '../widgets/auth_failure_listener.dart';
 import '../widgets/auth_field_error_text.dart';
 import '../widgets/auth_footer_link.dart';
+import '../widgets/auth_input_formatters.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/method_segmented_control.dart';
 import '../widgets/password_field.dart';
 import '../widgets/password_strength_meter.dart';
 import '../widgets/phone_field.dart';
+import '../widgets/form_field_check.dart';
+import '../widgets/register_form_fields.dart';
 import '../widgets/terms_checkbox.dart';
 
 class RegisterPage extends StatelessWidget {
@@ -44,40 +46,28 @@ class _RegisterView extends StatefulWidget {
 
 class _RegisterViewState extends State<_RegisterView> {
   final _formKey = GlobalKey<FormState>();
-  final _nameCtrl = TextEditingController();
-  // Un contrôleur et un focus par champ : pendant la transition email ↔
-  // téléphone les deux champs coexistent, ils ne doivent rien partager.
-  final _emailCtrl = TextEditingController();
-  final _phoneCtrl = TextEditingController();
-  final _passCtrl = TextEditingController();
-  final _confirmCtrl = TextEditingController();
-  final _emailFocus = FocusNode(), _phoneFocus = FocusNode();
-  final _passFocus = FocusNode(), _confirmFocus = FocusNode();
+  final _f = RegisterFormFields();
 
   @override
   void dispose() {
-    for (final c in [_nameCtrl, _emailCtrl, _phoneCtrl, _passCtrl, _confirmCtrl]) {
-      c.dispose();
-    }
-    for (final f in [_emailFocus, _phoneFocus, _passFocus, _confirmFocus]) {
-      f.dispose();
-    }
+    _f.dispose();
     super.dispose();
   }
 
-  // Provisoire (Phase 2 : OTP SMS Firebase) : le numéro sert d'identifiant.
-  String _identifier(RegisterMethod method) => method == RegisterMethod.phone
-      ? '212${MoroccanPhone.normalize(_phoneCtrl.text)}@phone.cardamage.ma'
-      : _emailCtrl.text.trim();
+  bool _ready(RegisterFormState s) => s.termsAccepted && _f.checks(s.method).allValid;
 
   void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+    final method = context.read<RegisterFormCubit>().state.method;
+    if (!_formKey.currentState!.validate()) {
+      _f.checks(method).focusFirstInvalid();
+      return;
+    }
     HapticFeedback.lightImpact();
     TextInput.finishAutofillContext();
     context.read<AuthBloc>().add(RegisterRequested(
-          email: _identifier(context.read<RegisterFormCubit>().state.method),
-          password: _passCtrl.text,
-          fullName: _nameCtrl.text.trim(),
+          email: _f.identifier(method),
+          password: _f.password.text,
+          fullName: _f.normalizedName,
         ));
   }
 
@@ -110,14 +100,18 @@ class _RegisterViewState extends State<_RegisterView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   AuthTextField(
-                    controller: _nameCtrl,
+                    controller: _f.name,
+                    focusNode: _f.nameFocus,
                     label: l.fieldName,
                     icon: Icons.person_outline_rounded,
                     keyboardType: TextInputType.name,
+                    textCapitalization: TextCapitalization.words,
                     autofillHints: const [AutofillHints.name],
+                    inputFormatters: AuthInputFormatters.name,
                     validator: localizedValidator(l, AuthValidators.name),
-                    onSubmitted: (_) => (s.method == RegisterMethod.phone ? _phoneFocus : _emailFocus)
-                        .requestFocus(),
+                    onSubmitted: (_) =>
+                        (s.method == RegisterMethod.phone ? _f.phoneFocus : _f.emailFocus)
+                            .requestFocus(),
                   ),
                   const SizedBox(height: AppAuthLayout.fieldGap),
                   AnimatedSwitcher(
@@ -125,44 +119,45 @@ class _RegisterViewState extends State<_RegisterView> {
                     child: s.method == RegisterMethod.phone
                         ? PhoneField(
                             key: const ValueKey(RegisterMethod.phone),
-                            controller: _phoneCtrl,
-                            focusNode: _phoneFocus,
+                            controller: _f.phone,
+                            focusNode: _f.phoneFocus,
                             label: l.fieldPhone,
                             validator: localizedValidator(l, AuthValidators.phone),
-                            onSubmitted: (_) => _passFocus.requestFocus(),
+                            onSubmitted: (_) => _f.passwordFocus.requestFocus(),
                           )
                         : AuthTextField(
                             key: const ValueKey(RegisterMethod.email),
-                            controller: _emailCtrl,
-                            focusNode: _emailFocus,
+                            controller: _f.email,
+                            focusNode: _f.emailFocus,
                             label: l.fieldEmail,
                             icon: Icons.alternate_email_rounded,
                             keyboardType: TextInputType.emailAddress,
                             autofillHints: const [AutofillHints.email],
+                            inputFormatters: AuthInputFormatters.email,
                             validator: localizedValidator(l, AuthValidators.email),
-                            onSubmitted: (_) => _passFocus.requestFocus(),
+                            onSubmitted: (_) => _f.passwordFocus.requestFocus(),
                           ),
                   ),
                   const SizedBox(height: AppAuthLayout.fieldGap),
                   PasswordField(
-                    controller: _passCtrl,
-                    focusNode: _passFocus,
+                    controller: _f.password,
+                    focusNode: _f.passwordFocus,
                     label: l.fieldPassword,
                     autofillHints: const [AutofillHints.newPassword],
                     validator: localizedValidator(l, AuthValidators.password),
                     onChanged: form.passwordChanged,
-                    onSubmitted: (_) => _confirmFocus.requestFocus(),
+                    onSubmitted: (_) => _f.confirmFocus.requestFocus(),
                   ),
                   PasswordStrengthMeter(strength: s.strength),
                   const SizedBox(height: AppAuthLayout.fieldGap),
                   PasswordField(
-                    controller: _confirmCtrl,
-                    focusNode: _confirmFocus,
+                    controller: _f.confirm,
+                    focusNode: _f.confirmFocus,
                     label: l.fieldConfirmPassword,
                     autofillHints: const [AutofillHints.newPassword],
                     textInputAction: TextInputAction.done,
                     validator: localizedValidator(
-                        l, (v) => AuthValidators.confirmPassword(v, _passCtrl.text)),
+                        l, (v) => AuthValidators.confirmPassword(v, _f.password.text)),
                     onSubmitted: (_) => _submit(),
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -178,11 +173,15 @@ class _RegisterViewState extends State<_RegisterView> {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          BlocBuilder<AuthBloc, AuthState>(
-            builder: (_, state) => AppPrimaryButton(
-              label: l.registerButton,
-              loading: state is AuthLoading,
-              onTap: _submit,
+          ListenableBuilder(
+            listenable: _f.changes,
+            builder: (_, __) => BlocBuilder<AuthBloc, AuthState>(
+              builder: (_, state) => AppPrimaryButton(
+                label: l.registerButton,
+                loading: state is AuthLoading,
+                ready: _ready(s),
+                onTap: _submit,
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),

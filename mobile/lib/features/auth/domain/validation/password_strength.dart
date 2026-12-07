@@ -13,14 +13,14 @@ enum PasswordStrength {
 }
 
 /// Évalue la robustesse (règle simple et explicable) :
-/// - moins de 6 caractères : faible ;
+/// - moins de 8 caractères (minimum exigé) : faible ;
 /// - puis +1 pour 10 caractères ou plus, +1 pour 3 types de caractères
 ///   (minuscules, majuscules, chiffres, symboles), +1 pour 12 caractères
 ///   et les 4 types.
 class PasswordStrengthEvaluator {
   const PasswordStrengthEvaluator();
 
-  static const _minLength = 6, _longLength = 10, _veryLongLength = 12;
+  static const _minLength = 8, _longLength = 10, _veryLongLength = 12;
 
   PasswordStrength evaluate(String password) {
     if (password.isEmpty) return PasswordStrength.none;

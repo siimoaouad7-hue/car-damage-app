@@ -3,7 +3,6 @@ import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/app_interior_colors.dart';
 import '../../../../core/design_system/app_interior_text.dart';
 import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/widgets/interior/interior.dart';
 import '../../../estimation/domain/entities/estimation.dart';
 import '../../../estimation/presentation/widgets/estimation_summary.dart';
 

@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/widgets/app_snackbar.dart';
 import '../../../../core/error/failure_message.dart';
+import '../../../../core/error/failures.dart';
+import '../../domain/validation/auth_field_error.dart';
+import 'auth_field_error_text.dart';
 import '../../../../core/router/app_router.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_state.dart';
@@ -20,10 +23,23 @@ class AuthResultListener extends StatelessWidget {
       listener: (ctx, state) {
         if (state is AuthSuccess) ctx.go(AppRoutes.home);
         if (state is AuthFailure) {
-          showAppError(ctx, state.failure.message(AppLocalizations.of(ctx)!));
+          showAppError(ctx, _message(state.failure, AppLocalizations.of(ctx)!));
         }
       },
       child: child,
     );
+  }
+
+  /// Refus 422 du serveur : on affiche la règle précise du premier champ
+  /// en cause (mêmes codes que les validateurs de l'app), sinon le message
+  /// générique.
+  static String _message(Failure f, AppLocalizations l) {
+    if (f is ValidationFailure) {
+      for (final code in f.codes) {
+        final e = AuthFieldError.fromCode(code);
+        if (e != null) return e.message(l);
+      }
+    }
+    return f.message(l);
   }
 }

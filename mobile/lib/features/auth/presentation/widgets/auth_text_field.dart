@@ -24,6 +24,8 @@ class AuthTextField extends StatelessWidget {
     this.prefixText,
     this.inputFormatters,
     this.onChanged,
+    this.textCapitalization = TextCapitalization.none,
+    this.letterSpacing,
   });
 
   final TextEditingController controller;
@@ -40,6 +42,8 @@ class AuthTextField extends StatelessWidget {
   final String? prefixText;
   final List<TextInputFormatter>? inputFormatters;
   final ValueChanged<String>? onChanged;
+  final TextCapitalization textCapitalization;
+  final double? letterSpacing;
 
   @override
   Widget build(BuildContext context) {
@@ -63,13 +67,14 @@ class AuthTextField extends StatelessWidget {
       textInputAction: textInputAction,
       onFieldSubmitted: onSubmitted,
       onChanged: onChanged,
+      textCapitalization: textCapitalization,
       autofillHints: autofillHints,
       obscureText: obscure,
       enableSuggestions: !obscure,
       autocorrect: false,
       inputFormatters: inputFormatters,
       cursorColor: c.accentUi,
-      style: AppTextStyles.formInput(context),
+      style: AppTextStyles.formInput(context).copyWith(letterSpacing: letterSpacing),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: AppTextStyles.formLabel(context).copyWith(color: c.muted),

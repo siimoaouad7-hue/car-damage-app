@@ -100,6 +100,8 @@ class AppAuthLayout {
   static const double strengthBarGap     = 4;
   static const double minTapTarget       = 48;   // zone tactile minimale (accessibilité)
   static const double entryOffset        = 14;   // translation de l'entrée en fondu
+  static const double buttonIdleOpacity  = 0.5;  // bouton tant que le formulaire est incomplet
+  static const double otpLetterSpacing   = 8;    // chiffres du code bien espacés
 }
 
 /// Identifiants des transitions Hero partagées entre écrans.

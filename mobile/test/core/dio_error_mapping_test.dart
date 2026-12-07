@@ -3,12 +3,12 @@ import 'package:car_damage_app/core/network/dio_api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-DioException _bad(int code) {
+DioException _bad(int code, [Object? data]) {
   final req = RequestOptions(path: '/x');
   return DioException(
     requestOptions: req,
     type: DioExceptionType.badResponse,
-    response: Response(requestOptions: req, statusCode: code),
+    response: Response(requestOptions: req, statusCode: code, data: data),
   );
 }
 
@@ -31,5 +31,17 @@ void main() {
     expect(mapDioException(_bad(409)), isA<ConflictFailure>());
     expect(mapDioException(_bad(422)), isA<ValidationFailure>());
     expect(mapDioException(_bad(500)), isA<ServerFailure>());
+  });
+
+  test('422 : codes par champ lus dans la réponse du serveur', () {
+    final f = mapDioException(_bad(422, {
+      'detail': 'Données invalides',
+      'errors': [
+        {'field': 'email', 'code': 'email_invalid'},
+        {'field': 'password', 'code': 'password_too_short'},
+      ],
+    }));
+    expect((f as ValidationFailure).codes, ['email_invalid', 'password_too_short']);
+    expect((mapDioException(_bad(422, 'texte')) as ValidationFailure).codes, isEmpty);
   });
 }

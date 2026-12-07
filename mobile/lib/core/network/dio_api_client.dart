@@ -45,6 +45,16 @@ class DioApiClient implements ApiClient {
   }
 }
 
+/// Codes de la réponse 422 du serveur :
+/// `{"detail": "...", "errors": [{"field": "email", "code": "email_invalid"}]}`.
+List<String> _validationCodes(Object? data) {
+  if (data is! Map || data['errors'] is! List) return const [];
+  return [
+    for (final e in data['errors'] as List)
+      if (e is Map && e['code'] is String) e['code'] as String,
+  ];
+}
+
 /// Traduit une erreur Dio en [Failure] (fonction pure, testable).
 Failure mapDioException(DioException e) {
   switch (e.type) {
@@ -58,7 +68,7 @@ Failure mapDioException(DioException e) {
         401 || 403 => const SessionExpiredFailure(),
         404 => const NotFoundFailure(),
         409 => const ConflictFailure(),
-        400 || 422 => const ValidationFailure(),
+        400 || 422 => ValidationFailure(_validationCodes(e.response?.data)),
         >= 500 => const ServerFailure(),
         _ => const UnknownFailure(),
       };

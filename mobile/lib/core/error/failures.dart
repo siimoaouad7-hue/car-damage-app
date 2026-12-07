@@ -28,8 +28,11 @@ class ConflictFailure extends Failure {
 }
 
 /// Données refusées par le serveur (format invalide).
+/// [codes] : codes d'erreur par champ renvoyés dans la réponse 422
+/// (ex. « email_invalid »), dans l'ordre des champs ; vide si inconnus.
 class ValidationFailure extends Failure {
-  const ValidationFailure();
+  const ValidationFailure([this.codes = const []]);
+  final List<String> codes;
 }
 
 /// Ressource introuvable.
