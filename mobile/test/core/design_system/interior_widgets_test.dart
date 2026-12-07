@@ -72,4 +72,22 @@ void main() {
     expect(Directionality.of(tester.element(find.byType(EstimationSummary))), TextDirection.rtl);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('la barre de navigation ne prend que sa hauteur', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.light,
+      home: Scaffold(
+        body: const SizedBox.expand(key: Key('contenu')),
+        bottomNavigationBar: InteriorNavBar(
+          index: 0,
+          onSelected: (_) {},
+          items: const [
+            InteriorNavItem(icon: Icons.photo_camera_rounded, label: 'Estimation'),
+            InteriorNavItem(icon: Icons.history_rounded, label: 'Historique'),
+          ],
+        ),
+      ),
+    ));
+    expect(tester.getSize(find.byKey(const Key('contenu'))).height, greaterThan(400));
+  });
 }

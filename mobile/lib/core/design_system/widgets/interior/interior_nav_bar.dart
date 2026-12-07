@@ -30,7 +30,10 @@ class InteriorNavBar extends StatelessWidget {
       // Marges égales des deux côtés : pas besoin de version « directionnelle ».
       minimum: const EdgeInsets.fromLTRB(
           AppInteriorLayout.pagePadding, 0, AppInteriorLayout.pagePadding, AppSpacing.md),
-      child: Center(
+      // heightFactor 1 : la barre ne prend que sa propre hauteur (un Center
+      // seul s'étirerait sur tout l'écran dans bottomNavigationBar).
+      child: Align(
+        heightFactor: 1,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AppLayout.maxPageWidth - AppInteriorLayout.pagePadding * 2),
           child: Container(
