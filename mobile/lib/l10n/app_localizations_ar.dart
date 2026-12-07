@@ -291,9 +291,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resultTotalLabel => 'المجموع التقديري';
 
   @override
-  String get resultAskExpert => 'اطلب نصيحة الخبير';
-
-  @override
   String get resultNewPhoto => 'صورة جديدة';
 
   @override
@@ -500,4 +497,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get analysisReady => 'التقدير جاهز';
+
+  @override
+  String get resultQuestion => 'لدي سؤال';
+
+  @override
+  String get resultDisclaimer =>
+      'تقدير استرشادي، ويبقى عرض سعر الميكانيكي هو المرجع.';
+
+  @override
+  String get overallLight => 'أضرار خفيفة';
+
+  @override
+  String get overallModerate => 'أضرار متوسطة';
+
+  @override
+  String get overallSevere => 'أضرار كبيرة';
 }

@@ -87,7 +87,6 @@
   "homeQuickSettings": "الإعدادات",
   "resultTitle": "تقديرك",
   "resultTotalLabel": "المجموع التقديري",
-  "resultAskExpert": "اطلب نصيحة الخبير",
   "resultNewPhoto": "صورة جديدة",
   "settingsTitle": "الإعدادات",
   "chatSuggest1": "جديد أم مستعمل: ماذا أختار؟",
@@ -152,5 +151,10 @@
   "analysisStep1": "تم التحقق من الصور",
   "analysisStep2": "تم تحديد المناطق المتضررة",
   "analysisStep3": "مقارنة مع أسعار السوق",
-  "analysisReady": "التقدير جاهز"
+  "analysisReady": "التقدير جاهز",
+  "resultQuestion": "لدي سؤال",
+  "resultDisclaimer": "تقدير استرشادي، ويبقى عرض سعر الميكانيكي هو المرجع.",
+  "overallLight": "أضرار خفيفة",
+  "overallModerate": "أضرار متوسطة",
+  "overallSevere": "أضرار كبيرة"
 }

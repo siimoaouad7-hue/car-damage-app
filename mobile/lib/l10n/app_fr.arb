@@ -118,7 +118,6 @@
   "homeQuickSettings": "Réglages",
   "resultTitle": "Votre estimation",
   "resultTotalLabel": "Total estimé",
-  "resultAskExpert": "Demander conseil à l'expert",
   "resultNewPhoto": "Nouvelle photo",
   "settingsTitle": "Réglages",
   "chatSuggest1": "Neuf ou occasion : que choisir ?",
@@ -214,5 +213,10 @@
   "analysisStep1": "Photos vérifiées",
   "analysisStep2": "Zones abîmées repérées",
   "analysisStep3": "Comparaison avec les prix du marché",
-  "analysisReady": "Estimation prête"
+  "analysisReady": "Estimation prête",
+  "resultQuestion": "Une question",
+  "resultDisclaimer": "Estimation indicative, le devis du garagiste reste la référence.",
+  "overallLight": "Dégâts légers",
+  "overallModerate": "Dégâts modérés",
+  "overallSevere": "Dégâts importants"
 }

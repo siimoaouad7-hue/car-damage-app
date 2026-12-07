@@ -17,14 +17,18 @@ class DetectedDamage extends Equatable {
     required this.partLabel,
     required this.confidence,
     required this.severity,
+    this.bbox = const [],
   });
 
   final String partLabel;
   final double confidence; // 0 → 1
   final DamageSeverity severity;
 
+  /// Zone abîmée [x1, y1, x2, y2] en pixels de la photo envoyée (vide si inconnue).
+  final List<double> bbox;
+
   @override
-  List<Object?> get props => [partLabel, confidence, severity];
+  List<Object?> get props => [partLabel, confidence, severity, bbox];
 }
 
 class EstimationLine extends Equatable {

@@ -87,7 +87,6 @@
   "homeQuickSettings": "Settings",
   "resultTitle": "Your estimate",
   "resultTotalLabel": "Estimated total",
-  "resultAskExpert": "Ask the expert",
   "resultNewPhoto": "New photo",
   "settingsTitle": "Settings",
   "chatSuggest1": "New or used: which should I choose?",
@@ -152,5 +151,10 @@
   "analysisStep1": "Photos checked",
   "analysisStep2": "Damaged areas spotted",
   "analysisStep3": "Comparing with market prices",
-  "analysisReady": "Estimate ready"
+  "analysisReady": "Estimate ready",
+  "resultQuestion": "Ask a question",
+  "resultDisclaimer": "Indicative estimate; the garage's quote remains the reference.",
+  "overallLight": "Light damage",
+  "overallModerate": "Moderate damage",
+  "overallSevere": "Major damage"
 }

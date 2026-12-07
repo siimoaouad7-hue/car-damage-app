@@ -288,9 +288,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultTotalLabel => 'Estimated total';
 
   @override
-  String get resultAskExpert => 'Ask the expert';
-
-  @override
   String get resultNewPhoto => 'New photo';
 
   @override
@@ -500,4 +497,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get analysisReady => 'Estimate ready';
+
+  @override
+  String get resultQuestion => 'Ask a question';
+
+  @override
+  String get resultDisclaimer =>
+      'Indicative estimate; the garage\'s quote remains the reference.';
+
+  @override
+  String get overallLight => 'Light damage';
+
+  @override
+  String get overallModerate => 'Moderate damage';
+
+  @override
+  String get overallSevere => 'Major damage';
 }

@@ -37,6 +37,8 @@ abstract final class MsSize {
   static const shutter = 76.0; // déclencheur du scanner
   static const shutterRing = 3.0;
   static const analysisPhoto = 280.0; // photo de l'écran d'analyse
+  static const estimationPhoto = 300.0; // photo annotée de l'estimation
+  static const toggleHeight = 44.0; // choix pièces neuves / occasion
 
   static const scanLineHeight = 2.0;
   static const scanGlow = 14.0;

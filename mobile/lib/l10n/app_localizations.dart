@@ -622,12 +622,6 @@ abstract class AppLocalizations {
   /// **'Total estimé'**
   String get resultTotalLabel;
 
-  /// No description provided for @resultAskExpert.
-  ///
-  /// In fr, this message translates to:
-  /// **'Demander conseil à l\'expert'**
-  String get resultAskExpert;
-
   /// No description provided for @resultNewPhoto.
   ///
   /// In fr, this message translates to:
@@ -1017,6 +1011,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Estimation prête'**
   String get analysisReady;
+
+  /// No description provided for @resultQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une question'**
+  String get resultQuestion;
+
+  /// No description provided for @resultDisclaimer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Estimation indicative, le devis du garagiste reste la référence.'**
+  String get resultDisclaimer;
+
+  /// No description provided for @overallLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dégâts légers'**
+  String get overallLight;
+
+  /// No description provided for @overallModerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dégâts modérés'**
+  String get overallModerate;
+
+  /// No description provided for @overallSevere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dégâts importants'**
+  String get overallSevere;
 }
 
 class _AppLocalizationsDelegate

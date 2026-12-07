@@ -292,9 +292,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get resultTotalLabel => 'Total estimé';
 
   @override
-  String get resultAskExpert => 'Demander conseil à l\'expert';
-
-  @override
   String get resultNewPhoto => 'Nouvelle photo';
 
   @override
@@ -507,4 +504,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get analysisReady => 'Estimation prête';
+
+  @override
+  String get resultQuestion => 'Une question';
+
+  @override
+  String get resultDisclaimer =>
+      'Estimation indicative, le devis du garagiste reste la référence.';
+
+  @override
+  String get overallLight => 'Dégâts légers';
+
+  @override
+  String get overallModerate => 'Dégâts modérés';
+
+  @override
+  String get overallSevere => 'Dégâts importants';
 }

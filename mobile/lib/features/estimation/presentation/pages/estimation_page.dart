@@ -3,9 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_durations.dart';
-import '../../../../core/design_system/widgets/interior/interior.dart';
-import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/media/photo_picker.dart';
@@ -76,7 +73,7 @@ class _EstimationViewState extends State<_EstimationView> {
       listenWhen: (_, s) => s is EstimationSuccess,
       listener: (ctx, _) => ctx.read<HistoryCubit>().load(),
       builder: (context, state) => AnimatedSwitcher(
-        duration: motionEnabled(context) ? AppInteriorDurations.fade : Duration.zero,
+        duration: msMotion(context) ? MsDurations.medium : Duration.zero,
         child: KeyedSubtree(
           key: ValueKey(state.runtimeType),
           child: switch (state) {
@@ -87,14 +84,23 @@ class _EstimationViewState extends State<_EstimationView> {
                 preview: _preview,
                 onRestart: _reset,
               ),
-            EstimationFailure(:final failure) => InteriorScaffold(
-                title: l.resultTitle,
-                leading: InteriorIconButton.back(onTap: _reset, semanticLabel: l.actionBack),
-                body: AppStateMessage(
-                  icon: Icons.error_outline_rounded,
-                  message: estimationFailureMessage(failure, l),
-                  actionLabel: l.actionRetry,
-                  onAction: _reset,
+            EstimationFailure(:final failure) => SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(MsSize.screenPadding),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: MsBackButton(tooltip: l.actionBack, onTap: _reset),
+                    ),
+                    const Spacer(),
+                    const Icon(Icons.error_outline_rounded, color: MsColors.damage, size: MsSize.iconLarge),
+                    const SizedBox(height: MsSize.lg),
+                    Text(estimationFailureMessage(failure, l),
+                        textAlign: TextAlign.center, style: MsText.body(context)),
+                    const SizedBox(height: MsSize.xl),
+                    MsButton(label: l.actionRetry, onTap: _reset),
+                    const Spacer(),
+                  ]),
                 ),
               ),
             EstimationInitial() => HomeDashboard(

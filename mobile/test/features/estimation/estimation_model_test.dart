@@ -45,4 +45,18 @@ void main() {
   test('gravité inconnue → modérée par défaut', () {
     expect(DamageSeverity.parse('???'), DamageSeverity.moderate);
   });
+
+  test('la zone abîmée (bbox) est lue, vide si absente', () {
+    Map<String, dynamic> json(Object? bbox) => {
+          'id': 'e', 'total_new': 1, 'total_used': 1,
+          'lines': [
+            {
+              'part_name': 'Capot', 'price_new': 1, 'price_used': 1,
+              'damage': {'part_label': 'hood', 'confidence': 0.5, 'severity': 'light', 'bbox': bbox},
+            },
+          ],
+        };
+    expect(EstimationModel.fromJson(json([10, 20.5, 30, 40])).lines.single.damage.bbox, [10, 20.5, 30, 40]);
+    expect(EstimationModel.fromJson(json(null)).lines.single.damage.bbox, isEmpty);
+  });
 }
