@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_interior_colors.dart';
-import '../../../../core/design_system/app_interior_text.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/widgets/interior/interior.dart';
-import '../../../../core/design_system/widgets/widgets.dart';
+import '../../../../core/design_system/widgets/app_snackbar.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failure_message.dart';
 import '../cubit/chat_cubit.dart';
 import '../widgets/chat_bubble.dart';
 import '../widgets/chat_input_bar.dart';
 import '../widgets/chat_suggestions.dart';
+import '../widgets/estimation_reminder.dart';
 
+/// Écran 11 — Assistant : rappel de l'estimation, conversation, suggestions
+/// et champ de saisie.
 class ChatPage extends StatelessWidget {
   const ChatPage({super.key});
 
@@ -29,50 +29,60 @@ class _ChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final m = AppInteriorColors.of(context);
     final cubit = context.read<ChatCubit>();
     return BlocListener<ChatCubit, ChatState>(
       listenWhen: (a, b) => b.failure != null && a.failure != b.failure,
       listener: (ctx, s) => showAppError(ctx, s.failure!.message(l)),
-      child: InteriorScaffold(
-        header: Row(
-          children: [
-            InteriorBadge(
-              tint: m.saffron,
-              child: Icon(Icons.support_agent_rounded, color: m.onSaffron, size: AppIconSize.md),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l.chatTitle, style: AppInteriorText.headline(context)),
-                  Text(l.chatSubtitle, style: AppInteriorText.caption(context)),
-                ],
+      child: SafeArea(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+                MsSize.screenPadding, MsSize.screenPadding, MsSize.sm, MsSize.md),
+            child: Row(children: [
+              Container(
+                width: MsSize.avatar,
+                height: MsSize.avatar,
+                padding: const EdgeInsets.all(MsSize.xs),
+                decoration: BoxDecoration(color: MsColors.black, borderRadius: BorderRadius.circular(MsSize.md)),
+                child: const GoldCorners(
+                  length: MsSize.cornerLengthSm,
+                  child: Icon(Icons.support_agent_rounded, color: MsColors.gold, size: MsSize.icon),
+                ),
               ),
-            ),
-          ],
-        ),
-        actions: [
-          InteriorIconButton(icon: Icons.delete_outline_rounded, semanticLabel: l.actionClear, onTap: cubit.clear),
-        ],
-        bottom: ChatInputBar(onSend: cubit.send),
-        body: BlocBuilder<ChatCubit, ChatState>(
-          builder: (context, s) {
-            if (s.messages.isEmpty) return ChatSuggestions(onPick: cubit.send);
-            final items = s.messages.reversed.toList();
-            return ListView.builder(
-              reverse: true, // le dernier message reste visible en bas
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AppInteriorLayout.pagePadding, vertical: AppSpacing.sm),
-              itemCount: items.length + (s.sending ? 1 : 0),
-              itemBuilder: (_, i) {
-                if (s.sending && i == 0) return const ChatTypingIndicator();
-                return ChatBubble(message: items[i - (s.sending ? 1 : 0)]);
+              const SizedBox(width: MsSize.md),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(l.chatTitle, style: MsText.title(context)),
+                  Text(l.chatSubtitle, style: MsText.caption(context)),
+                ]),
+              ),
+              IconButton(
+                tooltip: l.actionClear,
+                onPressed: cubit.clear,
+                icon: const Icon(Icons.delete_outline_rounded, color: MsColors.black),
+              ),
+            ]),
+          ),
+          const EstimationReminder(),
+          Expanded(
+            child: BlocBuilder<ChatCubit, ChatState>(
+              builder: (context, s) {
+                if (s.messages.isEmpty) return ChatSuggestions(onPick: cubit.send);
+                final items = s.messages.reversed.toList();
+                return ListView.builder(
+                  reverse: true, // le dernier message reste visible en bas
+                  padding: const EdgeInsets.symmetric(horizontal: MsSize.screenPadding, vertical: MsSize.sm),
+                  itemCount: items.length + (s.sending ? 1 : 0),
+                  itemBuilder: (_, i) {
+                    if (s.sending && i == 0) return const ChatTypingIndicator();
+                    return ChatBubble(message: items[i - (s.sending ? 1 : 0)]);
+                  },
+                );
               },
-            );
-          },
-        ),
+            ),
+          ),
+          ChatInputBar(onSend: cubit.send),
+        ]),
       ),
     );
   }

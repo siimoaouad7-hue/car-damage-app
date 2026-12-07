@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_interior_colors.dart';
-import '../../../../core/design_system/app_interior_text.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/widgets/interior/interior.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 
-/// Écran vide du chat : invitation + questions toutes prêtes à toucher.
+/// Chat vide : invitation + questions toutes prêtes, à contour or.
 class ChatSuggestions extends StatelessWidget {
   const ChatSuggestions({super.key, required this.onPick});
   final ValueChanged<String> onPick;
@@ -13,41 +10,35 @@ class ChatSuggestions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final m = AppInteriorColors.of(context);
     final questions = [l.chatSuggest1, l.chatSuggest2, l.chatSuggest3];
-    return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(AppInteriorLayout.pagePadding, AppSpacing.sm,
-          AppInteriorLayout.pagePadding, AppSpacing.xxl),
-      children: [
-        PopIn(
-          child: InteriorCard(
-            color: m.hero,
-            radius: AppInteriorLayout.heroRadius,
-            padding: const EdgeInsets.all(AppSpacing.xxl),
-            child: Text(l.chatEmpty, style: AppInteriorText.body(context, color: m.onHero)),
-          ),
-        ),
-        const SizedBox(height: AppInteriorLayout.gap),
-        for (final (i, q) in questions.indexed) ...[
-          if (i > 0) const SizedBox(height: AppInteriorLayout.gapSm),
-          RiseIn.indexed(i + 2, child: Pressable(
-            onTap: () => onPick(q),
-            semanticLabel: q,
-            child: InteriorCard(
-              child: ExcludeSemantics(
-                child: Row(
-                  children: [
-                    Expanded(child: Text(q, style: AppInteriorText.item(context))),
-                    const SizedBox(width: AppSpacing.sm),
+    return ListView(padding: const EdgeInsets.all(MsSize.screenPadding), children: [
+      MsCascade(children: [
+        Text(l.chatEmpty, style: MsText.body(context)),
+        const SizedBox(height: MsSize.lg),
+        for (final q in questions)
+          Padding(
+            padding: const EdgeInsets.only(bottom: MsSize.sm),
+            child: Material(
+              color: MsColors.card,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(MsSize.pill),
+                side: const BorderSide(color: MsColors.gold),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => onPick(q),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: MsSize.lg, vertical: MsSize.md),
+                  child: Row(children: [
+                    Expanded(child: Text(q, style: MsText.label(context, color: MsColors.black))),
                     // arrow_forward a matchTextDirection : il se retourne en arabe.
-                    Icon(Icons.arrow_forward_rounded, color: m.hero, size: AppIconSize.md),
-                  ],
+                    const Icon(Icons.arrow_forward_rounded, color: MsColors.goldDark, size: MsSize.lg),
+                  ]),
                 ),
               ),
             ),
-          )),
-        ],
-      ],
-    );
+          ),
+      ]),
+    ]);
   }
 }

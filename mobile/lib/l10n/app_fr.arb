@@ -244,5 +244,8 @@
   "garageHours": "Horaires",
   "garageWeekdays": "Lundi – samedi",
   "garageSunday": "Dimanche",
-  "garageSendTip": "Envoyez votre estimation au garage avant de venir."
+  "garageSendTip": "Envoyez votre estimation au garage avant de venir.",
+  "chatLastEstimation": "Votre dernière estimation",
+  "chatMic": "Message vocal",
+  "chatMicSoon": "Le micro arrive bientôt."
 }

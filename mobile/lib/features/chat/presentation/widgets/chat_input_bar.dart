@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
-import '../../../../core/design_system/app_interior_colors.dart';
-import '../../../../core/design_system/app_interior_text.dart';
-import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/design_system/widgets/interior/interior.dart';
+import '../../../../core/design_system/widgets/app_snackbar.dart';
+import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../domain/validation/chat_message_rules.dart';
 
-/// Barre de saisie en pilule blanche + bouton d'envoi rond safran.
+/// Champ de saisie en pilule blanche, micro (bientôt) et envoi rond noir.
 class ChatInputBar extends StatefulWidget {
   const ChatInputBar({super.key, required this.onSend});
   final ValueChanged<String> onSend;
@@ -35,53 +33,57 @@ class _ChatInputBarState extends State<ChatInputBar> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final m = AppInteriorColors.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-          AppInteriorLayout.pagePadding, AppSpacing.sm, AppInteriorLayout.pagePadding, AppSpacing.md),
-      child: Row(
-        children: [
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                color: m.surface,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-                boxShadow: [BoxShadow(color: m.shadow, blurRadius: AppInteriorLayout.shadowBlur)],
+      padding: const EdgeInsets.fromLTRB(MsSize.screenPadding, MsSize.sm, MsSize.screenPadding, MsSize.md),
+      child: Row(children: [
+        Expanded(
+          child: TextField(
+            controller: _ctrl,
+            minLines: 1,
+            maxLines: 4,
+            textInputAction: TextInputAction.send,
+            inputFormatters: [LengthLimitingTextInputFormatter(ChatMessageRules.maxLength)],
+            onSubmitted: (_) => _submit(),
+            style: MsText.body(context, color: MsColors.black),
+            decoration: InputDecoration(
+              hintText: l.chatHint,
+              hintStyle: MsText.body(context, color: MsColors.textMuted),
+              filled: true,
+              fillColor: MsColors.card,
+              contentPadding: const EdgeInsets.symmetric(horizontal: MsSize.xl, vertical: MsSize.md),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(MsSize.pill),
+                borderSide: const BorderSide(color: MsColors.border),
               ),
-              child: TextField(
-                controller: _ctrl,
-                minLines: 1,
-                maxLines: 4,
-                textInputAction: TextInputAction.send,
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(ChatMessageRules.maxLength),
-                ],
-                onSubmitted: (_) => _submit(),
-                style: AppInteriorText.body(context),
-                decoration: InputDecoration(
-                  hintText: l.chatHint,
-                  hintStyle: AppInteriorText.caption(context).copyWith(fontSize: 15),
-                  border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xl, vertical: AppSpacing.md),
-                ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(MsSize.pill),
+                borderSide: const BorderSide(color: MsColors.border),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(MsSize.pill),
+                borderSide: const BorderSide(color: MsColors.goldDark),
+              ),
+              // Micro : pas encore disponible, on le dit au lieu de ne rien faire.
+              suffixIcon: IconButton(
+                tooltip: l.chatMic,
+                onPressed: () => showAppInfo(context, l.chatMicSoon),
+                icon: const Icon(Icons.mic_none_rounded, color: MsColors.textMuted, size: MsSize.icon),
               ),
             ),
           ),
-          const SizedBox(width: AppSpacing.sm),
-          Pressable(
-            onTap: _submit,
-            semanticLabel: l.chatSend,
-            child: Container(
-              width: AppInteriorLayout.iconButton,
-              height: AppInteriorLayout.iconButton,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: m.saffron),
-              // send_rounded a matchTextDirection : il se retourne seul en arabe.
-              child: Icon(Icons.send_rounded, color: m.onSaffron, size: AppIconSize.md),
-            ),
+        ),
+        const SizedBox(width: MsSize.sm),
+        IconButton(
+          tooltip: l.chatSend,
+          onPressed: _submit,
+          style: IconButton.styleFrom(
+            backgroundColor: MsColors.black,
+            fixedSize: const Size.square(MsSize.buttonHeight - MsSize.sm),
           ),
-        ],
-      ),
+          // send_rounded a matchTextDirection : il se retourne seul en arabe.
+          icon: const Icon(Icons.send_rounded, color: MsColors.gold, size: MsSize.icon),
+        ),
+      ]),
     );
   }
 }

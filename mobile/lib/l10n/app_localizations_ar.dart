@@ -563,4 +563,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get garageSendTip => 'أرسل تقديرك إلى الورشة قبل القدوم.';
+
+  @override
+  String get chatLastEstimation => 'آخر تقدير لك';
+
+  @override
+  String get chatMic => 'رسالة صوتية';
+
+  @override
+  String get chatMicSoon => 'الميكروفون قريبًا.';
 }

@@ -168,5 +168,8 @@
   "garageHours": "Opening hours",
   "garageWeekdays": "Monday – Saturday",
   "garageSunday": "Sunday",
-  "garageSendTip": "Send your estimate to the garage before you come."
+  "garageSendTip": "Send your estimate to the garage before you come.",
+  "chatLastEstimation": "Your latest estimate",
+  "chatMic": "Voice message",
+  "chatMicSoon": "Voice input is coming soon."
 }

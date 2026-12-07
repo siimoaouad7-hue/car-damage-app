@@ -168,5 +168,8 @@
   "garageHours": "أوقات العمل",
   "garageWeekdays": "الإثنين – السبت",
   "garageSunday": "الأحد",
-  "garageSendTip": "أرسل تقديرك إلى الورشة قبل القدوم."
+  "garageSendTip": "أرسل تقديرك إلى الورشة قبل القدوم.",
+  "chatLastEstimation": "آخر تقدير لك",
+  "chatMic": "رسالة صوتية",
+  "chatMicSoon": "الميكروفون قريبًا."
 }

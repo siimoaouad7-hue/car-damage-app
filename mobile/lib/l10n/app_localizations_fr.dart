@@ -568,4 +568,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get garageSendTip =>
       'Envoyez votre estimation au garage avant de venir.';
+
+  @override
+  String get chatLastEstimation => 'Votre dernière estimation';
+
+  @override
+  String get chatMic => 'Message vocal';
+
+  @override
+  String get chatMicSoon => 'Le micro arrive bientôt.';
 }

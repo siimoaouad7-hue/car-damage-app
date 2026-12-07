@@ -1113,6 +1113,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyez votre estimation au garage avant de venir.'**
   String get garageSendTip;
+
+  /// No description provided for @chatLastEstimation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre dernière estimation'**
+  String get chatLastEstimation;
+
+  /// No description provided for @chatMic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message vocal'**
+  String get chatMic;
+
+  /// No description provided for @chatMicSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le micro arrive bientôt.'**
+  String get chatMicSoon;
 }
 
 class _AppLocalizationsDelegate
