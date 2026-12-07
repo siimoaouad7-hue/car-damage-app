@@ -6,12 +6,12 @@ import '../../../../core/design_system/app_durations.dart';
 import '../../../../core/design_system/widgets/interior/interior.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/di/injection.dart';
-import '../../../../core/error/failure_message.dart';
 import '../../../../core/media/photo_picker.dart';
 import '../../../history/presentation/cubit/history_cubit.dart';
 import '../bloc/estimation_bloc.dart';
 import '../bloc/estimation_event.dart';
 import '../bloc/estimation_state.dart';
+import '../widgets/estimation_failure_text.dart';
 import '../widgets/estimation_home_view.dart';
 import '../widgets/estimation_result_view.dart';
 import '../widgets/scan_view.dart';
@@ -77,7 +77,7 @@ class _EstimationViewState extends State<_EstimationView> {
                 leading: InteriorIconButton.back(onTap: _reset, semanticLabel: l.actionBack),
                 body: AppStateMessage(
                   icon: Icons.error_outline_rounded,
-                  message: failure.message(l),
+                  message: estimationFailureMessage(failure, l),
                   actionLabel: l.actionRetry,
                   onAction: _reset,
                 ),

@@ -3,11 +3,29 @@ from datetime import datetime, timezone
 
 from app.domain.entities.estimation import Estimation, EstimationLine
 from app.domain.entities.part import names_with_side
+from app.domain.exceptions import InvalidImageError
 from app.domain.repositories.estimation_repository import AbstractEstimationRepository
 from app.domain.repositories.part_repository import AbstractPartRepository
 from app.domain.services.damage_detector import DamageDetector
 from app.domain.services.image_storage import ImageStorage
 from app.domain.services.part_side import PartSideResolver
+
+
+# Taille maximale d'une photo : une photo de téléphone compressée par l'app
+# fait moins de 2 Mo ; 10 Mo laisse de la marge sans saturer la mémoire.
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
+
+# Signatures (premiers octets) des formats acceptés : on se fie au contenu,
+# pas au nom ni au type annoncé, qui peuvent mentir.
+_SIGNATURES = (b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n")
+
+
+def _check_image(image_bytes: bytes) -> None:
+    if len(image_bytes) > MAX_IMAGE_BYTES:
+        raise InvalidImageError("image_too_large")
+    is_webp = image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP"
+    if not (image_bytes.startswith(_SIGNATURES) or is_webp):
+        raise InvalidImageError("image_type")
 
 
 class AnalyzeDamageUseCase:
@@ -31,7 +49,9 @@ class AnalyzeDamageUseCase:
         self._sides = side_resolver or PartSideResolver()
 
     async def execute(self, user_id: str, image_bytes: bytes) -> Estimation:
-        image_url = await self._storage.upload(image_bytes)
+        # Contrôler et analyser d'abord ; stocker seulement si tout est bon :
+        # une photo refusée ne laisse aucune trace (ni fichier, ni estimation).
+        _check_image(image_bytes)
         damages = self._sides.resolve(self._detector.detect(image_bytes))
 
         lines = []
@@ -46,7 +66,10 @@ class AnalyzeDamageUseCase:
                     price_used=part.price_used,
                     part_names=names,
                 ))
+        if not lines:
+            raise InvalidImageError("no_part_detected")  # « reprenez la photo »
 
+        image_url = await self._storage.upload(image_bytes)
         estimation = Estimation(
             id=str(uuid.uuid4()),
             user_id=user_id,

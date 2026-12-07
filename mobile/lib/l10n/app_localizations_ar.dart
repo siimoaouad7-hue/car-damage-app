@@ -412,4 +412,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldOtp => 'رمز التحقق';
+
+  @override
+  String get errorImageTooLarge => 'الصورة كبيرة جدًا (10 ميغابايت كحد أقصى).';
+
+  @override
+  String get errorImageType =>
+      'صيغة غير مقبولة: أرسل صورة JPEG أو PNG أو WebP.';
+
+  @override
+  String get errorImageUnreadable =>
+      'تعذّرت قراءة هذه الصورة. أعد التقاط الصورة.';
+
+  @override
+  String get errorNoPartDetected =>
+      'لم يتم التعرف على أي قطعة من هيكل السيارة. أعد التقاط الصورة مع تأطير السيارة جيدًا.';
 }

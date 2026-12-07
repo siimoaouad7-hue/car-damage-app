@@ -1,6 +1,7 @@
 from typing import List
 
 from app.domain.entities.damage import DetectedDamage, classify_severity
+from app.domain.exceptions import InvalidImageError
 from app.domain.services.damage_detector import DamageDetector
 
 
@@ -31,7 +32,7 @@ class YoloDamageDetector(DamageDetector):
         buffer = self._np.frombuffer(image_bytes, self._np.uint8)
         img = self._cv2.imdecode(buffer, self._cv2.IMREAD_COLOR)
         if img is None:
-            return []  # image illisible : aucune pièce détectée
+            raise InvalidImageError("image_unreadable")  # fichier corrompu
         result = self._model.predict(
             img, conf=self._conf, device=self.device, verbose=False
         )[0]

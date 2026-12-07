@@ -410,4 +410,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldOtp => 'Verification code';
+
+  @override
+  String get errorImageTooLarge => 'Photo too large (10 MB maximum).';
+
+  @override
+  String get errorImageType =>
+      'Format not accepted: send a JPEG, PNG or WebP photo.';
+
+  @override
+  String get errorImageUnreadable =>
+      'This image is unreadable or damaged. Please retake the photo.';
+
+  @override
+  String get errorNoPartDetected =>
+      'No body part recognised. Retake the photo with the car well framed.';
 }

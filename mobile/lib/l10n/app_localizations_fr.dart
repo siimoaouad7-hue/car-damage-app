@@ -416,4 +416,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fieldOtp => 'Code de vérification';
+
+  @override
+  String get errorImageTooLarge => 'Photo trop lourde (10 Mo maximum).';
+
+  @override
+  String get errorImageType =>
+      'Format non accepté : envoyez une photo JPEG, PNG ou WebP.';
+
+  @override
+  String get errorImageUnreadable =>
+      'Cette image est illisible ou abîmée. Reprenez la photo.';
+
+  @override
+  String get errorNoPartDetected =>
+      'Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.';
 }

@@ -9,7 +9,7 @@ from app.api.v1.dependencies import (
     get_user_estimations_use_case,
 )
 from app.api.v1.schemas.estimation import EstimationOut
-from app.domain.use_cases.analyze_damage import AnalyzeDamageUseCase
+from app.domain.use_cases.analyze_damage import MAX_IMAGE_BYTES, AnalyzeDamageUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase, GetUserEstimationsUseCase
 
 router = APIRouter()
@@ -21,7 +21,10 @@ async def analyze_damage(
     user_id: str = Depends(get_current_user),
     use_case: AnalyzeDamageUseCase = Depends(get_analyze_use_case),
 ):
-    return await use_case.execute(user_id=user_id, image_bytes=await file.read())
+    # Lecture bornée : un octet de plus que la limite suffit pour refuser un
+    # fichier trop gros sans le charger entièrement en mémoire.
+    data = await file.read(MAX_IMAGE_BYTES + 1)
+    return await use_case.execute(user_id=user_id, image_bytes=data)
 
 
 @router.get("/user/me", response_model=List[EstimationOut])

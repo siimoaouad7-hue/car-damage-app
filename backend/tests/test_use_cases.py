@@ -10,7 +10,7 @@ from app.domain.use_cases.estimations import GetEstimationUseCase
 from app.domain.use_cases.parts import GetPartUseCase
 from tests.fakes import (
     FakeAssistant, FakeDetector, FakeEstimations, FakeHasher, FakeParts,
-    FakeStorage, FakeTokens, FakeUsers,
+    FakeStorage, FakeTokens, FakeUsers, JPEG,
 )
 
 BUMPER = Part("p1", "Pare-choc avant", "البامبر", "carrosserie", 2500.0, 800.0, "front_bumper", "Front bumper")
@@ -50,7 +50,7 @@ async def test_analyze_prices_known_parts_and_saves():
     ])
     repo = FakeEstimations()
     uc = AnalyzeDamageUseCase(detector, FakeParts([BUMPER, HOOD]), FakeStorage(), repo)
-    est = await uc.execute("u1", b"img")
+    est = await uc.execute("u1", JPEG)
     assert [l.part_name for l in est.lines] == ["Pare-choc avant", "Capot"]
     assert est.total_new == 6000.0
     assert est.total_used == 2000.0
@@ -63,7 +63,7 @@ async def test_analyze_prices_known_parts_and_saves():
 async def test_get_estimation_of_other_user_is_not_found():
     detector = FakeDetector([DetectedDamage("hood", 0.6)])
     repo = FakeEstimations()
-    est = await AnalyzeDamageUseCase(detector, FakeParts([HOOD]), FakeStorage(), repo).execute("u1", b"x")
+    est = await AnalyzeDamageUseCase(detector, FakeParts([HOOD]), FakeStorage(), repo).execute("u1", JPEG)
     assert (await GetEstimationUseCase(repo).execute("u1", est.id)).id == est.id
     with pytest.raises(NotFoundError):
         await GetEstimationUseCase(repo).execute("u2", est.id)
@@ -101,7 +101,7 @@ async def test_analyze_adds_side_to_names_from_box_positions():
     ])
     repo = FakeEstimations()
     uc = AnalyzeDamageUseCase(detector, FakeParts([door, light]), FakeStorage(), repo)
-    est = await uc.execute("u1", b"img")
+    est = await uc.execute("u1", JPEG)
     names = {l.damage.part_label: l.part_names for l in est.lines}
     assert names["front_door"]["fr"] == "Porte avant (côté gauche)"
     assert names["front_light"]["en"] == "Headlight (left side)"

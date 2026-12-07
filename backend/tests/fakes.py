@@ -94,8 +94,18 @@ class FakeDetector(DamageDetector):
 
 
 class FakeStorage(ImageStorage):
+    def __init__(self):
+        self.uploads = 0
+
     async def upload(self, image_bytes):
+        self.uploads += 1
         return "https://img.test/1.jpg"
+
+
+# Débuts de fichiers valides (signatures) pour les tests d'analyse.
+JPEG = b"\xff\xd8\xff\xe0" + b"0" * 16
+PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 16
+WEBP = b"RIFF\x00\x00\x00\x00WEBPVP8 "
 
 
 class FakeAssistant(ChatAssistant):

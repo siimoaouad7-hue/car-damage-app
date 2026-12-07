@@ -13,6 +13,7 @@ from app.domain.exceptions import (
     DomainError,
     EmailAlreadyUsedError,
     InvalidCredentialsError,
+    InvalidImageError,
     InvalidTokenError,
     NotFoundError,
 )
@@ -26,6 +27,11 @@ _STATUS = {
 
 
 async def _domain_error_handler(_: Request, exc: DomainError) -> JSONResponse:
+    if isinstance(exc, InvalidImageError):
+        # Même format que les autres refus 422 : l'app traduit le code.
+        return JSONResponse(status_code=422, content={
+            "detail": "Photo refusée", "errors": [{"field": "file", "code": exc.code}],
+        })
     status, detail = _STATUS.get(type(exc), (400, "Requête invalide"))
     headers = {"WWW-Authenticate": "Bearer"} if isinstance(exc, InvalidTokenError) else None
     return JSONResponse(status_code=status, content={"detail": detail}, headers=headers)

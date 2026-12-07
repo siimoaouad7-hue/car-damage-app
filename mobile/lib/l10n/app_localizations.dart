@@ -861,6 +861,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Code de vérification'**
   String get fieldOtp;
+
+  /// No description provided for @errorImageTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo trop lourde (10 Mo maximum).'**
+  String get errorImageTooLarge;
+
+  /// No description provided for @errorImageType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format non accepté : envoyez une photo JPEG, PNG ou WebP.'**
+  String get errorImageType;
+
+  /// No description provided for @errorImageUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette image est illisible ou abîmée. Reprenez la photo.'**
+  String get errorImageUnreadable;
+
+  /// No description provided for @errorNoPartDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune pièce de carrosserie reconnue. Reprenez la photo en cadrant bien la voiture.'**
+  String get errorNoPartDetected;
 }
 
 class _AppLocalizationsDelegate

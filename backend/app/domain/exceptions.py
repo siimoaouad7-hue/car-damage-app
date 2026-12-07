@@ -19,3 +19,12 @@ class InvalidTokenError(DomainError):
 
 class NotFoundError(DomainError):
     pass
+
+
+class InvalidImageError(DomainError):
+    """Photo refusée. `code` : image_too_large | image_type | image_unreadable
+    | no_part_detected (codes partagés avec l'app, qui les traduit)."""
+
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
