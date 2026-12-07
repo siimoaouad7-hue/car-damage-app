@@ -31,12 +31,19 @@ abstract final class AuthInputFormatters {
   static final phone = <TextInputFormatter>[MoroccanPhoneFormatter()];
 }
 
-/// Empêche deux espaces de suite et un espace en tête.
+/// Réduit les espaces répétés à un seul et retire l'espace en tête.
+/// On corrige au lieu de refuser : un collage « Ali  Ben » donne « Ali Ben »
+/// au lieu d'être rejeté en bloc.
 class _NoDoubleSpaceFormatter extends TextInputFormatter {
+  static final _repeated = RegExp(r' {2,}');
+
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    final t = newValue.text;
-    return (t.startsWith(' ') || t.contains('  ')) ? oldValue : newValue;
+    final t = newValue.text.replaceAll(_repeated, ' ').replaceFirst(RegExp('^ '), '');
+    if (t == newValue.text) return newValue;
+    final removed = newValue.text.length - t.length;
+    final caret = (newValue.selection.end - removed).clamp(0, t.length);
+    return TextEditingValue(text: t, selection: TextSelection.collapsed(offset: caret));
   }
 }
 

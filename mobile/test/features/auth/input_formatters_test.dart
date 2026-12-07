@@ -43,6 +43,8 @@ void main() {
     test('chiffre refusé', () => expect(_type(f, 'Ali', 'Ali2'), 'Ali'));
     test('arabe accepté', () => expect(_type(f, '', 'محمد'), 'محمد'));
     test('double espace refusé', () => expect(_type(f, 'Ali ', 'Ali  '), 'Ali '));
+    test('collage corrigé, pas rejeté', () => expect(_type(f, '', 'Ali2  Ben'), 'Ali Ben'));
+    test('espace en tête retiré', () => expect(_type(f, '', ' Ali'), 'Ali'));
     test('50 max', () => expect(_type(f, 'a' * 50, 'a' * 51).length, AuthValidators.nameMaxLength));
   });
 
