@@ -156,5 +156,13 @@
   "resultDisclaimer": "Indicative estimate; the garage's quote remains the reference.",
   "overallLight": "Light damage",
   "overallModerate": "Moderate damage",
-  "overallSevere": "Major damage"
+  "overallSevere": "Major damage",
+  "garagesOpenCount": "{count, plural, =0{No open garage} =1{1 open garage} other{{count} open garages}}",
+  "garageClosesAt": "Closes at {time}",
+  "garageCall": "Call",
+  "garageDirections": "Directions",
+  "garageNearest": "Nearest",
+  "garageSpecBodywork": "Bodywork",
+  "garageSpecMechanics": "Mechanics",
+  "garageSpecPaint": "Paint"
 }

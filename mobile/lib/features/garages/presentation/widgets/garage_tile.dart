@@ -5,7 +5,14 @@ import '../../../../core/design_system/widgets/ms/ms.dart';
 import '../../../../core/format/money_format.dart';
 import '../../domain/entities/garage.dart';
 
-/// Carte d'un garagiste : nom, quartier · distance, note, ouvert / fermé.
+/// Nom traduit du métier d'un garagiste.
+String specialtyLabel(AppLocalizations l, GarageSpecialty s) => switch (s) {
+      GarageSpecialty.bodywork => l.garageSpecBodywork,
+      GarageSpecialty.mechanics => l.garageSpecMechanics,
+      GarageSpecialty.paint => l.garageSpecPaint,
+    };
+
+/// Carte d'un garagiste : nom, métier · quartier · distance, note, heure de fermeture.
 class GarageTile extends StatelessWidget {
   const GarageTile({super.key, required this.garage, this.onTap});
 
@@ -41,8 +48,12 @@ class GarageTile extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(garage.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: MsText.subtitle(context)),
-                Text('${garage.district} · ${formatKm(context, garage.distanceKm)}',
-                    style: MsText.caption(context)),
+                Text(
+                  '${specialtyLabel(l, garage.specialty)} · ${garage.district} · ${formatKm(context, garage.distanceKm)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: MsText.caption(context),
+                ),
               ]),
             ),
             const SizedBox(width: MsSize.sm),
@@ -51,7 +62,7 @@ class GarageTile extends StatelessWidget {
                 const Icon(Icons.star_rounded, color: MsColors.gold, size: MsSize.lg),
                 Text(rating.format(garage.rating), style: MsText.label(context, color: MsColors.black)),
               ]),
-              Text(garage.isOpen ? l.garageOpen : l.garageClosed,
+              Text(garage.isOpen ? l.garageClosesAt(garage.closesAt) : l.garageClosed,
                   style: MsText.caption(context, color: garage.isOpen ? MsColors.open : MsColors.textMuted)),
             ]),
           ]),

@@ -513,4 +513,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overallSevere => 'Major damage';
+
+  @override
+  String garagesOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open garages',
+      one: '1 open garage',
+      zero: 'No open garage',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String garageClosesAt(String time) {
+    return 'Closes at $time';
+  }
+
+  @override
+  String get garageCall => 'Call';
+
+  @override
+  String get garageDirections => 'Directions';
+
+  @override
+  String get garageNearest => 'Nearest';
+
+  @override
+  String get garageSpecBodywork => 'Bodywork';
+
+  @override
+  String get garageSpecMechanics => 'Mechanics';
+
+  @override
+  String get garageSpecPaint => 'Paint';
 }

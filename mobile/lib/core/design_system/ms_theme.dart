@@ -39,6 +39,7 @@ abstract final class MsSize {
   static const analysisPhoto = 280.0; // photo de l'écran d'analyse
   static const estimationPhoto = 300.0; // photo annotée de l'estimation
   static const toggleHeight = 44.0; // choix pièces neuves / occasion
+  static const headerPhoto = 220.0; // photo en tête des Garagistes
 
   static const scanLineHeight = 2.0;
   static const scanGlow = 14.0;

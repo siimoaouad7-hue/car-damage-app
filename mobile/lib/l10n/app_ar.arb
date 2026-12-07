@@ -156,5 +156,13 @@
   "resultDisclaimer": "تقدير استرشادي، ويبقى عرض سعر الميكانيكي هو المرجع.",
   "overallLight": "أضرار خفيفة",
   "overallModerate": "أضرار متوسطة",
-  "overallSevere": "أضرار كبيرة"
+  "overallSevere": "أضرار كبيرة",
+  "garagesOpenCount": "{count, plural, =0{لا توجد ورشة مفتوحة} =1{ورشة واحدة مفتوحة} =2{ورشتان مفتوحتان} few{{count} ورشات مفتوحة} many{{count} ورشة مفتوحة} other{{count} ورشة مفتوحة}}",
+  "garageClosesAt": "يغلق على {time}",
+  "garageCall": "اتصال",
+  "garageDirections": "الاتجاهات",
+  "garageNearest": "الأقرب إليك",
+  "garageSpecBodywork": "إصلاح الهيكل",
+  "garageSpecMechanics": "الميكانيك",
+  "garageSpecPaint": "الصباغة"
 }

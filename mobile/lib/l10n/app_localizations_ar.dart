@@ -513,4 +513,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overallSevere => 'أضرار كبيرة';
+
+  @override
+  String garagesOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ورشة مفتوحة',
+      many: '$count ورشة مفتوحة',
+      few: '$count ورشات مفتوحة',
+      two: 'ورشتان مفتوحتان',
+      one: 'ورشة واحدة مفتوحة',
+      zero: 'لا توجد ورشة مفتوحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String garageClosesAt(String time) {
+    return 'يغلق على $time';
+  }
+
+  @override
+  String get garageCall => 'اتصال';
+
+  @override
+  String get garageDirections => 'الاتجاهات';
+
+  @override
+  String get garageNearest => 'الأقرب إليك';
+
+  @override
+  String get garageSpecBodywork => 'إصلاح الهيكل';
+
+  @override
+  String get garageSpecMechanics => 'الميكانيك';
+
+  @override
+  String get garageSpecPaint => 'الصباغة';
 }

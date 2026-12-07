@@ -218,5 +218,27 @@
   "resultDisclaimer": "Estimation indicative, le devis du garagiste reste la référence.",
   "overallLight": "Dégâts légers",
   "overallModerate": "Dégâts modérés",
-  "overallSevere": "Dégâts importants"
+  "overallSevere": "Dégâts importants",
+  "garagesOpenCount": "{count, plural, =0{Aucun garage ouvert} =1{1 garage ouvert} other{{count} garages ouverts}}",
+  "@garagesOpenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "garageClosesAt": "Ferme à {time}",
+  "@garageClosesAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "garageCall": "Appeler",
+  "garageDirections": "Itinéraire",
+  "garageNearest": "Le plus proche",
+  "garageSpecBodywork": "Carrosserie",
+  "garageSpecMechanics": "Mécanique",
+  "garageSpecPaint": "Peinture"
 }

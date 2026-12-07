@@ -1041,6 +1041,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dégâts importants'**
   String get overallSevere;
+
+  /// No description provided for @garagesOpenCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun garage ouvert} =1{1 garage ouvert} other{{count} garages ouverts}}'**
+  String garagesOpenCount(int count);
+
+  /// No description provided for @garageClosesAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ferme à {time}'**
+  String garageClosesAt(String time);
+
+  /// No description provided for @garageCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get garageCall;
+
+  /// No description provided for @garageDirections.
+  ///
+  /// In fr, this message translates to:
+  /// **'Itinéraire'**
+  String get garageDirections;
+
+  /// No description provided for @garageNearest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le plus proche'**
+  String get garageNearest;
+
+  /// No description provided for @garageSpecBodywork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carrosserie'**
+  String get garageSpecBodywork;
+
+  /// No description provided for @garageSpecMechanics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mécanique'**
+  String get garageSpecMechanics;
+
+  /// No description provided for @garageSpecPaint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Peinture'**
+  String get garageSpecPaint;
 }
 
 class _AppLocalizationsDelegate
