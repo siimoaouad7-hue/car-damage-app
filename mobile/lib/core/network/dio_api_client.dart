@@ -68,6 +68,7 @@ Failure mapDioException(DioException e) {
         401 || 403 => const SessionExpiredFailure(),
         404 => const NotFoundFailure(),
         409 => const ConflictFailure(),
+        429 => const LimitReachedFailure(),
         400 || 422 => ValidationFailure(_validationCodes(e.response?.data)),
         >= 500 => const ServerFailure(),
         _ => const UnknownFailure(),

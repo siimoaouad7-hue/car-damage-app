@@ -8,11 +8,11 @@ class SendChatMessage {
   Future<ChatMessage> call({
     required String message,
     required List<ChatMessage> history,
-    String? estimationContext,
+    String? estimationId,
   }) =>
       _repository.send(
         message: message.trim(),
         history: history,
-        estimationContext: estimationContext,
+        estimationId: estimationId,
       );
 }

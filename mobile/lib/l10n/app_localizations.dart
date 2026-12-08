@@ -328,6 +328,12 @@ abstract class AppLocalizations {
   /// **'Une erreur inattendue est survenue'**
   String get errorUnknown;
 
+  /// No description provided for @errorLimitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Limite de messages atteinte pour aujourd\'hui. Réessayez demain.'**
+  String get errorLimitReached;
+
   /// No description provided for @amountMad.
   ///
   /// In fr, this message translates to:

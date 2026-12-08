@@ -6,6 +6,6 @@ abstract interface class ChatRepository {
   Future<ChatMessage> send({
     required String message,
     required List<ChatMessage> history,
-    String? estimationContext,
+    String? estimationId,
   });
 }

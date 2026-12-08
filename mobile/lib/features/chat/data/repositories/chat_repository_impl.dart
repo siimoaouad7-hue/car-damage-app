@@ -10,10 +10,10 @@ class ChatRepositoryImpl implements ChatRepository {
   Future<ChatMessage> send({
     required String message,
     required List<ChatMessage> history,
-    String? estimationContext,
+    String? estimationId,
   }) async =>
       ChatMessage(
         role: ChatRole.assistant,
-        content: await _remote.send(message, history, estimationContext),
+        content: await _remote.send(message, history, estimationId),
       );
 }

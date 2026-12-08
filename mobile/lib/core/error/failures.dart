@@ -40,6 +40,11 @@ class NotFoundFailure extends Failure {
   const NotFoundFailure();
 }
 
+/// Plafond atteint (ex. messages à l'assistant pour aujourd'hui).
+class LimitReachedFailure extends Failure {
+  const LimitReachedFailure();
+}
+
 /// Erreur interne du serveur.
 class ServerFailure extends Failure {
   const ServerFailure();

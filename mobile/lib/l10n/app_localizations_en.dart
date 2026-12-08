@@ -125,6 +125,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorUnknown => 'An unexpected error occurred';
 
   @override
+  String get errorLimitReached =>
+      'You\'ve reached today\'s message limit. Try again tomorrow.';
+
+  @override
   String amountMad(String amount) {
     return 'MAD $amount';
   }

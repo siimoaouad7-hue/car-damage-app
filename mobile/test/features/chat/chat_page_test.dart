@@ -16,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 class _Repo implements ChatRepository, EstimationRepository {
   @override
-  Future<ChatMessage> send({required String message, required List<ChatMessage> history, String? estimationContext}) async =>
+  Future<ChatMessage> send({required String message, required List<ChatMessage> history, String? estimationId}) async =>
       const ChatMessage(role: ChatRole.assistant, content: 'Prenez de l\'occasion pour le phare.');
   @override
   Future<List<Estimation>> myEstimations() async => const [

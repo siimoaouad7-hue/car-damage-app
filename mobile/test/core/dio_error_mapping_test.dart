@@ -30,6 +30,7 @@ void main() {
     expect(mapDioException(_bad(404)), isA<NotFoundFailure>());
     expect(mapDioException(_bad(409)), isA<ConflictFailure>());
     expect(mapDioException(_bad(422)), isA<ValidationFailure>());
+    expect(mapDioException(_bad(429)), isA<LimitReachedFailure>());
     expect(mapDioException(_bad(500)), isA<ServerFailure>());
   });
 

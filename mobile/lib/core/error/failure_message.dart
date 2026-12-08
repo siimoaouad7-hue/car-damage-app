@@ -10,6 +10,7 @@ extension FailureMessage on Failure {
         ConflictFailure() => l.errorEmailTaken,
         ValidationFailure() => l.errorValidation,
         NotFoundFailure() => l.errorNotFound,
+        LimitReachedFailure() => l.errorLimitReached,
         ServerFailure() => l.errorServer,
         UnknownFailure() => l.errorUnknown,
       };

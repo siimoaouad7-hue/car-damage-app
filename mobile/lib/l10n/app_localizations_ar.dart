@@ -126,6 +126,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorUnknown => 'حدث خطأ غير متوقع';
 
   @override
+  String get errorLimitReached =>
+      'بلغت الحد الأقصى للرسائل اليوم. حاول مرة أخرى غدًا.';
+
+  @override
   String amountMad(String amount) {
     return '$amount درهم';
   }

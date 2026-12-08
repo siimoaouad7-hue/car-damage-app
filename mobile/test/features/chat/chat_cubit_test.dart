@@ -13,7 +13,7 @@ class _FakeChat implements ChatRepository {
   Future<ChatMessage> send({
     required String message,
     required List<ChatMessage> history,
-    String? estimationContext,
+    String? estimationId,
   }) async {
     lastHistory = history;
     if (fail != null) throw fail!;

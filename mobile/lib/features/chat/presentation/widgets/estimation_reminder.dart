@@ -6,7 +6,7 @@ import '../../../../core/format/money_format.dart';
 import '../../../history/presentation/cubit/history_cubit.dart';
 
 /// Rappel de la dernière estimation en haut du chat (rien si aucune).
-/// shortcut: affichage seul ; l'envoyer à l'assistant (estimationContext) = Phase 5, à concevoir avec EGM.
+/// shortcut: affichage seul ; l'envoyer à l'assistant (estimationId) = Phase 5, à concevoir avec EGM.
 class EstimationReminder extends StatelessWidget {
   const EstimationReminder({super.key});
 

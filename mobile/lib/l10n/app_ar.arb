@@ -38,6 +38,7 @@
   "errorNotFound": "العنصر غير موجود",
   "errorServer": "يواجه الخادم مشكلة. حاول لاحقًا.",
   "errorUnknown": "حدث خطأ غير متوقع",
+  "errorLimitReached": "بلغت الحد الأقصى للرسائل اليوم. حاول مرة أخرى غدًا.",
   "amountMad": "{amount} درهم",
   "estimationTakePhoto": "التقاط صورة",
   "estimationNewParts": "قطع جديدة",

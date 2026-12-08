@@ -125,6 +125,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get errorUnknown => 'Une erreur inattendue est survenue';
 
   @override
+  String get errorLimitReached =>
+      'Limite de messages atteinte pour aujourd\'hui. Réessayez demain.';
+
+  @override
   String amountMad(String amount) {
     return '$amount DH';
   }
