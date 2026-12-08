@@ -75,7 +75,7 @@ flutter pub get
 ### 5. Tout lancer
 Depuis la racine du projet :
 ```powershell
-.\start_autoscan.bat -Rebuild
+.\start_mascan.bat -Rebuild
 ```
 Le script démarre le serveur (http://127.0.0.1:8000), construit l'application web
 et l'ouvre dans le navigateur (http://localhost:8765). Sans `-Rebuild`, il
