@@ -56,8 +56,9 @@ async def _add_missing_column(conn: AsyncConnection, table: str, column: str) ->
 
 
 async def ensure_part_columns(conn: AsyncConnection) -> None:
-    """Ajoute les colonnes apparues après la création d'une base existante
-    (create_all ne modifie pas une table existante). Sans perte de données."""
+    """Complète une base créée avant Alembic pour qu'elle corresponde à la
+    migration 0001 (sans perte de données). Les nouveaux changements de
+    schéma passent par une migration Alembic, plus par ici."""
     await _add_missing_column(conn, "parts", "name_en")
     await _add_missing_column(conn, "estimation_lines", "side")
 
