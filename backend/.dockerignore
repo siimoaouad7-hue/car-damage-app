@@ -1,0 +1,9 @@
+# Jamais dans l'image : secrets, base locale, photos des clients, compte de test.
+.env
+.env.*
+*.db
+uploads/
+dev_test_account.json
+.venv/
+__pycache__/
+.pytest_cache/
