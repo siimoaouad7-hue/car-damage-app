@@ -61,7 +61,6 @@
   "authEyebrowLogin": "CLIENT AREA",
   "authEyebrowRegister": "CREATE AN ACCOUNT",
   "loginForgotPassword": "Forgot password?",
-  "loginForgotSoon": "Password reset is coming soon.",
   "fieldPhone": "Mobile number",
   "errorPasswordMismatch": "Passwords do not match",
   "errorNameShort": "At least 2 letters",
@@ -111,7 +110,6 @@
   "verifyOpenMailbox": "Open my mailbox",
   "verifyResendIn": "Resend the link in {time}",
   "verifyResend": "Resend the link",
-  "verifyResendSoon": "Resending the link is coming soon.",
   "navHome": "Home",
   "navScans": "My scans",
   "navGarages": "Garages",
@@ -173,5 +171,10 @@
   "reportConsent": "I agree that my photo may be used to improve MaScan",
   "reportSend": "Send",
   "reportThanks": "Thank you, your report has been sent.",
-  "reportAlreadySent": "You have already reported this estimate."
+  "reportAlreadySent": "You have already reported this estimate.",
+  "authContinueWithGoogle": "Continue with Google",
+  "loginForgotNeedEmail": "Enter your email address first, then tap “Forgot password?”.",
+  "loginForgotSent": "If an account exists for {email}, a link to change the password has just been sent there.",
+  "verifyResent": "A new confirmation link has just been sent.",
+  "errorTooManyAttempts": "Too many attempts. Try again in a few minutes."
 }

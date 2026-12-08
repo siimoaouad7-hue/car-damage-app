@@ -16,6 +16,7 @@ import '../widgets/auth_footer_link.dart';
 import '../widgets/auth_input_formatters.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_text_field.dart';
+import '../widgets/google_sign_in_button.dart';
 import '../widgets/form_field_check.dart';
 import '../widgets/password_field.dart';
 
@@ -60,6 +61,16 @@ class _LoginPageState extends State<LoginPage> {
         ));
   }
 
+  /// Le lien est envoyé à l'adresse saisie ; sans adresse valide, on la demande.
+  void _forgotPassword() {
+    if (AuthValidators.email(_emailCtrl.text) != null) {
+      showAppInfo(context, AppLocalizations.of(context)!.loginForgotNeedEmail);
+      _emailFocus.requestFocus();
+      return;
+    }
+    context.read<AuthBloc>().add(PasswordResetRequested(AuthValidators.normalizeEmail(_emailCtrl.text)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -102,7 +113,7 @@ class _LoginPageState extends State<LoginPage> {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
-              onPressed: () => showAppInfo(context, l.loginForgotSoon),
+              onPressed: _forgotPassword,
               child: Text(l.loginForgotPassword, style: MsText.label(context, color: MsColors.goldDark)),
             ),
           ),
@@ -118,6 +129,8 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
           ),
+          const SizedBox(height: MsSize.sm),
+          const GoogleSignInButton(),
           const SizedBox(height: MsSize.lg),
           AuthFooterLink(
             text: l.loginNoAccount,

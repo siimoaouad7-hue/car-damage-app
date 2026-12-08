@@ -3,11 +3,6 @@ import 'package:car_damage_app/core/design_system/ms_theme.dart';
 import 'package:car_damage_app/core/di/injection.dart';
 import 'package:car_damage_app/core/media/photo_picker.dart';
 import 'package:car_damage_app/features/auth/domain/repositories/auth_repository.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/get_current_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/login_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/logout_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/register_user.dart';
-import 'package:car_damage_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:car_damage_app/features/chat/domain/repositories/chat_repository.dart';
 import 'package:car_damage_app/features/chat/domain/usecases/send_chat_message.dart';
 import 'package:car_damage_app/features/chat/presentation/cubit/chat_cubit.dart';
@@ -27,6 +22,8 @@ import 'package:car_damage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/auth_bloc_for.dart';
 
 class _Repo implements EstimationRepository, ChatRepository, AuthRepository, PhotoPicker {
   @override
@@ -48,7 +45,7 @@ void main() {
       ..registerSingleton<PendingPhoto>(PendingPhoto());
     addTearDown(getIt.reset);
     await tester.pumpWidget(BlocProvider(
-      create: (_) => AuthBloc(loginUser: LoginUser(r), registerUser: RegisterUser(r), logoutUser: LogoutUser(r), getCurrentUser: GetCurrentUser(r)),
+      create: (_) => authBlocFor(r),
       child: MaterialApp(
         theme: MsTheme.light,
         locale: const Locale('fr'),

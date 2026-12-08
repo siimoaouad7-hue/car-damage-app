@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,15 +16,18 @@ import '../media/photo_picker.dart';
 import '../network/api_client.dart';
 import '../network/dio_api_client.dart';
 import '../router/app_router.dart';
-import '../storage/secure_token_storage.dart';
-import '../storage/token_storage.dart';
+import '../auth/auth_session.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/auth/data/datasources/firebase_auth_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/email_verification.dart';
 import '../../features/auth/domain/usecases/get_current_user.dart';
 import '../../features/auth/domain/usecases/login_user.dart';
 import '../../features/auth/domain/usecases/logout_user.dart';
 import '../../features/auth/domain/usecases/register_user.dart';
+import '../../features/auth/domain/usecases/send_password_reset.dart';
+import '../../features/auth/domain/usecases/sign_in_with_google.dart';
 import '../../features/auth/domain/validation/password_strength.dart';
 import '../../features/auth/presentation/cubit/register_form_cubit.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
@@ -55,14 +58,14 @@ final getIt = GetIt.instance;
 
 /// Seul endroit où l'on instancie les services (composition root).
 /// Chaque classe reçoit ses dépendances par constructeur ; elle ne dépend
-/// que d'interfaces (TokenStorage, ApiClient, *Repository).
+/// que d'interfaces (AuthSession, ApiClient, *Repository).
 Future<void> setupInjection() async {
   // ── Infrastructure ────────────────────────────────────────────────────────
   final prefs = await SharedPreferences.getInstance();
   getIt
     ..registerSingleton<SharedPreferences>(prefs)
-    ..registerSingleton<TokenStorage>(
-        const SecureTokenStorage(FlutterSecureStorage()))
+    ..registerSingleton<FirebaseAuthDataSource>(FirebaseAuthDataSourceImpl(FirebaseAuth.instance))
+    ..registerSingleton<AuthSession>(getIt<FirebaseAuthDataSource>())
     ..registerLazySingleton<ApiClient>(() => DioApiClient(
           dio: Dio(BaseOptions(
             baseUrl: ApiConstants.baseUrl,
@@ -70,13 +73,13 @@ Future<void> setupInjection() async {
             receiveTimeout: ApiConstants.receiveTimeout,
             headers: {'Content-Type': 'application/json'},
           )),
-          tokenStorage: getIt<TokenStorage>(),
+          session: getIt<AuthSession>(),
         ))
     ..registerLazySingleton<PhotoPicker>(() => ImagePickerPhotoPicker(ImagePicker()))
     ..registerLazySingleton<PendingPhoto>(PendingPhoto.new)
     ..registerFactory<LiveCamera>(CameraLiveCamera.new)
     ..registerLazySingleton<ExternalLinks>(() => const UrlLauncherExternalLinks())
-    ..registerLazySingleton<GoRouter>(() => createAppRouter(getIt<TokenStorage>()));
+    ..registerLazySingleton<GoRouter>(() => createAppRouter(getIt<AuthSession>()));
 
   // ── Paramètres ────────────────────────────────────────────────────────────
   getIt
@@ -89,13 +92,16 @@ Future<void> setupInjection() async {
     ..registerLazySingleton<AuthRemoteDataSource>(
         () => AuthRemoteDataSourceImpl(getIt<ApiClient>()))
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
+          firebase: getIt<FirebaseAuthDataSource>(),
           remote: getIt<AuthRemoteDataSource>(),
-          tokenStorage: getIt<TokenStorage>(),
         ))
     ..registerLazySingleton(() => LoginUser(getIt<AuthRepository>()))
     ..registerLazySingleton(() => RegisterUser(getIt<AuthRepository>()))
     ..registerLazySingleton(() => LogoutUser(getIt<AuthRepository>()))
     ..registerLazySingleton(() => GetCurrentUser(getIt<AuthRepository>()))
+    ..registerLazySingleton(() => SignInWithGoogle(getIt<AuthRepository>()))
+    ..registerLazySingleton(() => SendPasswordReset(getIt<AuthRepository>()))
+    ..registerLazySingleton(() => EmailVerification(getIt<AuthRepository>()))
     ..registerLazySingleton<PasswordStrengthEvaluator>(() => const PasswordStrengthEvaluator())
     ..registerFactory<RegisterFormCubit>(() => RegisterFormCubit(getIt<PasswordStrengthEvaluator>()))
     ..registerFactory<AuthBloc>(() => AuthBloc(
@@ -103,6 +109,9 @@ Future<void> setupInjection() async {
           registerUser: getIt<RegisterUser>(),
           logoutUser: getIt<LogoutUser>(),
           getCurrentUser: getIt<GetCurrentUser>(),
+          signInWithGoogle: getIt<SignInWithGoogle>(),
+          sendPasswordReset: getIt<SendPasswordReset>(),
+          emailVerification: getIt<EmailVerification>(),
         ));
 
   // ── Estimation + historique ───────────────────────────────────────────────

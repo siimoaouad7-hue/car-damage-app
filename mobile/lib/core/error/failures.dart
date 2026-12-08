@@ -40,6 +40,11 @@ class NotFoundFailure extends Failure {
   const NotFoundFailure();
 }
 
+/// Trop d'essais de connexion : Firebase bloque un moment.
+class TooManyAttemptsFailure extends Failure {
+  const TooManyAttemptsFailure();
+}
+
 /// Plafond atteint (ex. messages à l'assistant pour aujourd'hui).
 class LimitReachedFailure extends Failure {
   const LimitReachedFailure();

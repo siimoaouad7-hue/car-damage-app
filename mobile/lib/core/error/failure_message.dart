@@ -11,6 +11,7 @@ extension FailureMessage on Failure {
         ValidationFailure() => l.errorValidation,
         NotFoundFailure() => l.errorNotFound,
         LimitReachedFailure() => l.errorLimitReached,
+        TooManyAttemptsFailure() => l.errorTooManyAttempts,
         ServerFailure() => l.errorServer,
         UnknownFailure() => l.errorUnknown,
       };

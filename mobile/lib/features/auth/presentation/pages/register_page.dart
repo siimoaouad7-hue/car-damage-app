@@ -18,6 +18,7 @@ import '../widgets/auth_footer_link.dart';
 import '../widgets/auth_input_formatters.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_text_field.dart';
+import '../widgets/google_sign_in_button.dart';
 import '../widgets/password_field.dart';
 import '../widgets/password_strength_meter.dart';
 import '../widgets/form_field_check.dart';
@@ -143,6 +144,8 @@ class _RegisterViewState extends State<_RegisterView> {
               ),
             ),
           ),
+          const SizedBox(height: MsSize.sm),
+          const GoogleSignInButton(),
           const SizedBox(height: MsSize.lg),
           AuthFooterLink(
             text: l.registerHasAccount,

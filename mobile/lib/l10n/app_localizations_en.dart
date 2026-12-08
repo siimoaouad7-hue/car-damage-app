@@ -206,9 +206,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginForgotPassword => 'Forgot password?';
 
   @override
-  String get loginForgotSoon => 'Password reset is coming soon.';
-
-  @override
   String get fieldPhone => 'Mobile number';
 
   @override
@@ -365,9 +362,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifyResend => 'Resend the link';
-
-  @override
-  String get verifyResendSoon => 'Resending the link is coming soon.';
 
   @override
   String get navHome => 'Home';
@@ -576,4 +570,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportAlreadySent => 'You have already reported this estimate.';
+
+  @override
+  String get authContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get loginForgotNeedEmail =>
+      'Enter your email address first, then tap “Forgot password?”.';
+
+  @override
+  String loginForgotSent(String email) {
+    return 'If an account exists for $email, a link to change the password has just been sent there.';
+  }
+
+  @override
+  String get verifyResent => 'A new confirmation link has just been sent.';
+
+  @override
+  String get errorTooManyAttempts =>
+      'Too many attempts. Try again in a few minutes.';
 }

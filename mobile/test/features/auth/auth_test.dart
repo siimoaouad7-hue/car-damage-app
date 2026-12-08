@@ -1,78 +1,97 @@
 import 'package:car_damage_app/core/error/failures.dart';
-import 'package:car_damage_app/core/storage/token_storage.dart';
 import 'package:car_damage_app/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:car_damage_app/features/auth/data/models/auth_session_model.dart';
+import 'package:car_damage_app/features/auth/data/datasources/firebase_auth_data_source.dart';
+import 'package:car_damage_app/features/auth/data/models/user_profile_model.dart';
 import 'package:car_damage_app/features/auth/data/repositories/auth_repository_impl.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/get_current_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/login_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/logout_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/register_user.dart';
 import 'package:car_damage_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:car_damage_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:car_damage_app/features/auth/presentation/bloc/auth_state.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _MemoryTokens implements TokenStorage {
-  String? token;
-  @override
-  Future<void> saveSession({required String token, required String userId, required String fullName}) async =>
-      this.token = token;
-  @override
-  Future<String?> readToken() async => token;
-  @override
-  Future<({String id, String fullName})?> readUser() async => token == null ? null : (id: 'u1', fullName: 'Test');
-  @override
-  Future<void> clear() async => token = null;
-}
+import '../../helpers/auth_bloc_for.dart';
 
-class _FakeRemote implements AuthRemoteDataSource {
+/// Firebase en mémoire : un compte, confirmé ou non.
+class _FakeFirebase extends ChangeNotifier implements FirebaseAuthDataSource {
+  FirebaseAccount? account;
+  bool verifiedOnReload = false;
   Failure? fail;
-  String? lastEmail;
-  static const _session = AuthSessionModel(
-      accessToken: 'tok', userId: 'u1', fullName: 'Test', email: 'a@b.ma');
+  String? lastEmail, resetSentTo;
+  int verificationsSent = 0;
 
   @override
-  Future<AuthSessionModel> login(String email, String password) async {
+  FirebaseAccount? get current => account;
+  @override
+  bool get isSignedIn => account?.emailVerified ?? false;
+  @override
+  Future<String?> idToken() async => account == null ? null : 'tok';
+  @override
+  Future<void> signOut() async => account = null;
+
+  @override
+  Future<FirebaseAccount> signIn(String email, String password) async {
     lastEmail = email;
     if (fail != null) throw fail!;
-    return _session;
+    return account = (email: email, displayName: 'Test', emailVerified: true);
   }
 
   @override
-  Future<AuthSessionModel> register(String email, String password, String fullName) async {
+  Future<FirebaseAccount> register(String email, String password, String fullName) async {
     if (fail != null) throw fail!;
-    return _session;
+    verificationsSent++;
+    return account = (email: email, displayName: fullName, emailVerified: false);
+  }
+
+  @override
+  Future<FirebaseAccount?> signInWithGoogle() async => account;
+  @override
+  Future<void> sendPasswordReset(String email) async => resetSentTo = email;
+  @override
+  Future<void> resendVerification() async => verificationsSent++;
+  @override
+  Future<bool> reloadVerified() async {
+    if (verifiedOnReload) account = (email: account!.email, displayName: account!.displayName, emailVerified: true);
+    return verifiedOnReload;
+  }
+}
+
+/// Serveur MaScan : compte existant ou à créer.
+class _FakeServer implements AuthRemoteDataSource {
+  UserProfileModel? profile;
+  String? createdWithName;
+
+  @override
+  Future<UserProfileModel> me() async => profile ?? (throw const NotFoundFailure());
+
+  @override
+  Future<UserProfileModel> createProfile(String fullName, {String accountType = 'client'}) async {
+    createdWithName = fullName;
+    return profile = UserProfileModel(id: 'u1', fullName: fullName, email: 'a@b.ma');
   }
 }
 
 void main() {
-  late _FakeRemote remote;
-  late _MemoryTokens tokens;
+  late _FakeFirebase firebase;
+  late _FakeServer server;
   late AuthBloc bloc;
 
   setUp(() {
-    remote = _FakeRemote();
-    tokens = _MemoryTokens();
-    final repo = AuthRepositoryImpl(remote: remote, tokenStorage: tokens);
-    bloc = AuthBloc(
-      loginUser: LoginUser(repo),
-      registerUser: RegisterUser(repo),
-      logoutUser: LogoutUser(repo),
-      getCurrentUser: GetCurrentUser(repo),
-    );
+    firebase = _FakeFirebase();
+    server = _FakeServer();
+    bloc = authBlocFor(AuthRepositoryImpl(firebase: firebase, remote: server));
   });
 
   tearDown(() => bloc.close());
 
-  test('connexion réussie : jeton enregistré, email nettoyé, AuthSuccess', () async {
+  test('connexion : e-mail nettoyé, compte MaScan créé à la première connexion', () async {
     bloc.add(LoginRequested(email: '  a@b.ma ', password: 'secret1'));
     await expectLater(bloc.stream, emitsInOrder([isA<AuthLoading>(), isA<AuthSuccess>()]));
-    expect(tokens.token, 'tok');
-    expect(remote.lastEmail, 'a@b.ma');
+    expect(firebase.lastEmail, 'a@b.ma');
+    expect(server.createdWithName, 'Test');
   });
 
-  test('401 à la connexion → identifiants incorrects', () async {
-    remote.fail = const SessionExpiredFailure();
+  test('identifiants incorrects → InvalidCredentialsFailure', () async {
+    firebase.fail = const InvalidCredentialsFailure();
     bloc.add(LoginRequested(email: 'a@b.ma', password: 'x'));
     await expectLater(
       bloc.stream,
@@ -83,9 +102,23 @@ void main() {
     );
   });
 
-  test('email déjà utilisé à l\'inscription → ConflictFailure', () async {
-    remote.fail = const ConflictFailure();
-    bloc.add(RegisterRequested(email: 'a@b.ma', password: 'secret1', fullName: 'T'));
+  test('inscription : lien envoyé, puis accueil dès que l\'e-mail est confirmé', () async {
+    bloc.add(RegisterRequested(email: 'a@b.ma', password: 'secret12', fullName: 'Ali'));
+    await expectLater(bloc.stream,
+        emitsInOrder([isA<AuthLoading>(), const AuthNeedsVerification('a@b.ma')]));
+    expect(firebase.verificationsSent, 1);
+    expect(server.profile, isNull); // pas de compte MaScan avant confirmation
+
+    bloc.add(EmailVerificationChecked()); // pas encore confirmé : rien ne change
+    firebase.verifiedOnReload = true;
+    bloc.add(EmailVerificationChecked());
+    await expectLater(
+        bloc.stream, emits(isA<AuthSuccess>().having((s) => s.user.fullName, 'nom', 'Ali')));
+  });
+
+  test('e-mail déjà utilisé à l\'inscription → ConflictFailure', () async {
+    firebase.fail = const ConflictFailure();
+    bloc.add(RegisterRequested(email: 'a@b.ma', password: 'secret12', fullName: 'T'));
     await expectLater(
       bloc.stream,
       emitsInOrder([
@@ -95,17 +128,46 @@ void main() {
     );
   });
 
-  test('déconnexion : jeton effacé', () async {
-    tokens.token = 'tok';
-    bloc.add(LogoutRequested());
-    await expectLater(bloc.stream, emits(isA<AuthInitial>()));
-    expect(tokens.token, isNull);
+  test('mot de passe oublié : lien envoyé à l\'adresse nettoyée', () async {
+    bloc.add(PasswordResetRequested(' a@b.ma '));
+    await expectLater(bloc.stream, emitsInOrder([isA<AuthLoading>(), const AuthLinkSent('a@b.ma')]));
+    expect(firebase.resetSentTo, 'a@b.ma');
   });
 
-  test('démarrage avec une session enregistrée : AuthSuccess avec le nom', () async {
-    tokens.token = 'tok';
+  test('Google : fenêtre fermée → rien ; compte existant → AuthSuccess', () async {
+    bloc.add(GoogleSignInRequested());
+    await expectLater(bloc.stream, emitsInOrder([isA<AuthLoading>(), isA<AuthInitial>()]));
+    firebase.account = (email: 'a@b.ma', displayName: 'Ali', emailVerified: true);
+    server.profile = const UserProfileModel(id: 'u1', fullName: 'Ali Ben', email: 'a@b.ma');
+    bloc.add(GoogleSignInRequested());
+    await expectLater(bloc.stream, emitsInOrder([
+      isA<AuthLoading>(),
+      isA<AuthSuccess>().having((s) => s.user.fullName, 'nom du serveur', 'Ali Ben'),
+    ]));
+  });
+
+  test('déconnexion : session fermée', () async {
+    firebase.account = (email: 'a@b.ma', displayName: 'Test', emailVerified: true);
+    bloc.add(LogoutRequested());
+    await expectLater(bloc.stream, emits(isA<AuthInitial>()));
+    expect(firebase.isSignedIn, isFalse);
+  });
+
+  test('démarrage : session confirmée → AuthSuccess ; non confirmée → vérification', () async {
+    firebase.account = (email: 'a@b.ma', displayName: 'Test', emailVerified: true);
     bloc.add(AuthStarted());
     await expectLater(
         bloc.stream, emits(isA<AuthSuccess>().having((s) => s.user.fullName, 'nom', 'Test')));
+    firebase.account = (email: 'a@b.ma', displayName: 'Test', emailVerified: false);
+    bloc.add(AuthStarted());
+    await expectLater(bloc.stream, emits(const AuthNeedsVerification('a@b.ma')));
+  });
+
+  test('codes d\'erreur Firebase → Failure typées', () {
+    expect(mapFirebaseAuthError('invalid-credential'), isA<InvalidCredentialsFailure>());
+    expect(mapFirebaseAuthError('email-already-in-use'), isA<ConflictFailure>());
+    expect(mapFirebaseAuthError('too-many-requests'), isA<TooManyAttemptsFailure>());
+    expect(mapFirebaseAuthError('network-request-failed'), isA<NetworkFailure>());
+    expect(mapFirebaseAuthError('weak-password'), isA<ValidationFailure>());
   });
 }

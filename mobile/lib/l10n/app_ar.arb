@@ -61,7 +61,6 @@
   "authEyebrowLogin": "فضاء العملاء",
   "authEyebrowRegister": "حساب جديد",
   "loginForgotPassword": "نسيت كلمة المرور؟",
-  "loginForgotSoon": "استعادة كلمة المرور ستتوفر قريبًا.",
   "fieldPhone": "رقم الهاتف المحمول",
   "errorPasswordMismatch": "كلمتا المرور غير متطابقتين",
   "errorNameShort": "حرفان على الأقل",
@@ -111,7 +110,6 @@
   "verifyOpenMailbox": "فتح بريدي",
   "verifyResendIn": "إعادة إرسال الرابط بعد {time}",
   "verifyResend": "إعادة إرسال الرابط",
-  "verifyResendSoon": "إعادة إرسال الرابط ستتوفر قريبًا.",
   "navHome": "الرئيسية",
   "navScans": "فحوصاتي",
   "navGarages": "الميكانيكيون",
@@ -173,5 +171,10 @@
   "reportConsent": "أوافق على استخدام صورتي لتحسين MaScan",
   "reportSend": "إرسال",
   "reportThanks": "شكرًا، تم إرسال بلاغك.",
-  "reportAlreadySent": "لقد أبلغت عن هذا التقدير من قبل."
+  "reportAlreadySent": "لقد أبلغت عن هذا التقدير من قبل.",
+  "authContinueWithGoogle": "المتابعة عبر Google",
+  "loginForgotNeedEmail": "أدخل بريدك الإلكتروني أولاً، ثم اضغط على « نسيت كلمة المرور؟ ».",
+  "loginForgotSent": "إذا كان هناك حساب للعنوان {email}، فقد أُرسل إليه للتو رابط لتغيير كلمة المرور.",
+  "verifyResent": "تم إرسال رابط تأكيد جديد.",
+  "errorTooManyAttempts": "محاولات كثيرة جدًا. حاول مرة أخرى بعد بضع دقائق."
 }

@@ -210,9 +210,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginForgotPassword => 'نسيت كلمة المرور؟';
 
   @override
-  String get loginForgotSoon => 'استعادة كلمة المرور ستتوفر قريبًا.';
-
-  @override
   String get fieldPhone => 'رقم الهاتف المحمول';
 
   @override
@@ -367,9 +364,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get verifyResend => 'إعادة إرسال الرابط';
-
-  @override
-  String get verifyResendSoon => 'إعادة إرسال الرابط ستتوفر قريبًا.';
 
   @override
   String get navHome => 'الرئيسية';
@@ -578,4 +572,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportAlreadySent => 'لقد أبلغت عن هذا التقدير من قبل.';
+
+  @override
+  String get authContinueWithGoogle => 'المتابعة عبر Google';
+
+  @override
+  String get loginForgotNeedEmail =>
+      'أدخل بريدك الإلكتروني أولاً، ثم اضغط على « نسيت كلمة المرور؟ ».';
+
+  @override
+  String loginForgotSent(String email) {
+    return 'إذا كان هناك حساب للعنوان $email، فقد أُرسل إليه للتو رابط لتغيير كلمة المرور.';
+  }
+
+  @override
+  String get verifyResent => 'تم إرسال رابط تأكيد جديد.';
+
+  @override
+  String get errorTooManyAttempts =>
+      'محاولات كثيرة جدًا. حاول مرة أخرى بعد بضع دقائق.';
 }

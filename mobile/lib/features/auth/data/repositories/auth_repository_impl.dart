@@ -1,54 +1,65 @@
 import '../../../../core/error/failures.dart';
-import '../../../../core/storage/token_storage.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_remote_data_source.dart';
-import '../models/auth_session_model.dart';
+import '../datasources/firebase_auth_data_source.dart';
 
+/// Firebase prouve qui est l'utilisateur ; le serveur MaScan tient son compte.
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl({
-    required AuthRemoteDataSource remote,
-    required TokenStorage tokenStorage,
-  })  : _remote = remote,
-        _tokens = tokenStorage;
+  const AuthRepositoryImpl({required FirebaseAuthDataSource firebase, required AuthRemoteDataSource remote})
+      : _firebase = firebase,
+        _remote = remote;
 
+  final FirebaseAuthDataSource _firebase;
   final AuthRemoteDataSource _remote;
-  final TokenStorage _tokens;
 
   @override
   Future<AuthUser> login({required String email, required String password}) async {
-    try {
-      return await _persist(await _remote.login(email, password));
-    } on SessionExpiredFailure {
-      // Un 401 à la connexion signifie « identifiants incorrects ».
-      throw const InvalidCredentialsFailure();
-    }
+    final account = await _firebase.signIn(email, password);
+    if (!account.emailVerified) return unverifiedUser(account);
+    return _profile(account.displayName);
   }
 
   @override
-  Future<AuthUser> register({
-    required String email,
-    required String password,
-    required String fullName,
-  }) async =>
-      _persist(await _remote.register(email, password, fullName));
+  Future<AuthUser> register({required String email, required String password, required String fullName}) async =>
+      unverifiedUser(await _firebase.register(email, password, fullName));
 
   @override
-  Future<void> logout() => _tokens.clear();
+  Future<AuthUser?> signInWithGoogle() async {
+    final account = await _firebase.signInWithGoogle();
+    return account == null ? null : _profile(account.displayName); // Google : e-mail déjà confirmé
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) => _firebase.sendPasswordReset(email);
+
+  @override
+  Future<void> resendVerificationEmail() => _firebase.resendVerification();
+
+  @override
+  Future<AuthUser?> checkEmailVerified() async {
+    if (!await _firebase.reloadVerified()) return null;
+    return _profile(_firebase.current?.displayName ?? '');
+  }
+
+  @override
+  Future<void> logout() => _firebase.signOut();
 
   @override
   Future<AuthUser?> currentUser() async {
-    final u = await _tokens.readUser();
-    // L'e-mail n'est pas gardé sur le téléphone : seul le nom sert à l'accueil.
-    return u == null ? null : AuthUser(id: u.id, fullName: u.fullName, email: '');
+    final account = _firebase.current;
+    if (account == null) return null;
+    if (!account.emailVerified) return unverifiedUser(account);
+    // Hors ligne au démarrage : on garde le nom connu par Firebase.
+    return AuthUser(id: '', fullName: account.displayName, email: account.email);
   }
 
-  Future<AuthUser> _persist(AuthSessionModel session) async {
-    await _tokens.saveSession(
-      token: session.accessToken,
-      userId: session.userId,
-      fullName: session.fullName,
-    );
-    return session.toEntity();
+  /// Compte MaScan : le retrouve, ou le crée à la première connexion confirmée.
+  Future<AuthUser> _profile(String fullName) async {
+    try {
+      return (await _remote.me()).toEntity();
+    } on NotFoundFailure {
+      return (await _remote.createProfile(fullName)).toEntity();
+    }
   }
 }

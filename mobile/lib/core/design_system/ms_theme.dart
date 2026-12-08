@@ -63,6 +63,8 @@ abstract final class MsDurations {
   static const countUp = Duration(milliseconds: 1100);
   static const introCornersDelay = Duration(milliseconds: 2400);
   static const resendDelay = Duration(seconds: 45); // renvoi du lien e-mail
+  /// Intervalle entre deux vérifications « lien de confirmation ouvert ? ».
+  static const verifyPoll = Duration(seconds: 4);
   static const analysisStep = Duration(milliseconds: 1400); // étape suivante de l'analyse
   static const readyHold = Duration(milliseconds: 900); // « Estimation prête » avant le résultat
 }

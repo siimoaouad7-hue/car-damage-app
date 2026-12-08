@@ -6,17 +6,14 @@ import 'package:car_damage_app/core/media/pending_photo.dart';
 import 'package:car_damage_app/core/media/photo_picker.dart';
 import 'package:car_damage_app/features/auth/domain/entities/auth_user.dart';
 import 'package:car_damage_app/features/auth/domain/repositories/auth_repository.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/get_current_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/login_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/logout_user.dart';
-import 'package:car_damage_app/features/auth/domain/usecases/register_user.dart';
-import 'package:car_damage_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:car_damage_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:car_damage_app/features/capture/presentation/pages/scanner_page.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/auth_bloc_for.dart';
 import 'package:go_router/go_router.dart';
 
 const _photo = PickedPhoto(bytes: [1, 2, 3], filename: 'degat.jpg');
@@ -77,9 +74,7 @@ Future<void> _pump(WidgetTester t, {required LiveCamera camera, AuthUser? user, 
   ]);
   await t.pumpWidget(BlocProvider(
     lazy: false,
-    create: (_) => AuthBloc(
-        loginUser: LoginUser(r), registerUser: RegisterUser(r), logoutUser: LogoutUser(r),
-        getCurrentUser: GetCurrentUser(r))
+    create: (_) => authBlocFor(r)
       ..add(AuthStarted()),
     child: MaterialApp.router(
       theme: MsTheme.light,

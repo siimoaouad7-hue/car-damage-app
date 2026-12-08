@@ -78,7 +78,6 @@
   "authEyebrowLogin": "ESPACE CLIENT",
   "authEyebrowRegister": "CRÉER UN COMPTE",
   "loginForgotPassword": "Mot de passe oublié ?",
-  "loginForgotSoon": "La réinitialisation du mot de passe arrive bientôt.",
   "fieldPhone": "Numéro de mobile",
   "errorPasswordMismatch": "Les mots de passe ne correspondent pas",
   "errorNameShort": "Au moins 2 lettres",
@@ -142,7 +141,6 @@
     }
   },
   "verifyResend": "Renvoyer le lien",
-  "verifyResendSoon": "Le renvoi du lien arrive bientôt.",
   "navHome": "Accueil",
   "navScans": "Mes scans",
   "navGarages": "Garagistes",
@@ -242,5 +240,17 @@
   "reportConsent": "J'accepte que ma photo serve à améliorer MaScan",
   "reportSend": "Envoyer",
   "reportThanks": "Merci, votre signalement a été envoyé.",
-  "reportAlreadySent": "Vous avez déjà signalé cette estimation."
+  "reportAlreadySent": "Vous avez déjà signalé cette estimation.",
+  "authContinueWithGoogle": "Continuer avec Google",
+  "loginForgotNeedEmail": "Saisissez d'abord votre adresse e-mail, puis touchez « Mot de passe oublié ? ».",
+  "loginForgotSent": "Si un compte existe pour {email}, un lien pour changer le mot de passe vient d'y être envoyé.",
+  "@loginForgotSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyResent": "Un nouveau lien de confirmation vient d'être envoyé.",
+  "errorTooManyAttempts": "Trop de tentatives. Réessayez dans quelques minutes."
 }

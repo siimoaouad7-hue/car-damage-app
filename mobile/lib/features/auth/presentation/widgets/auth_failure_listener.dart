@@ -12,6 +12,7 @@ import '../bloc/auth_bloc.dart';
 import '../bloc/auth_state.dart';
 
 /// Réagit aux résultats d'authentification : succès → accueil connecté,
+/// e-mail à confirmer → écran de vérification, lien envoyé → confirmation,
 /// échec → message traduit (jamais le texte brut du serveur).
 class AuthResultListener extends StatelessWidget {
   const AuthResultListener({super.key, required this.child});
@@ -21,9 +22,16 @@ class AuthResultListener extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (ctx, state) {
+        final l = AppLocalizations.of(ctx)!;
         if (state is AuthSuccess) ctx.go(AppRoutes.home);
+        if (state is AuthNeedsVerification) {
+          ctx.go(Uri(path: AppRoutes.verifyEmail, queryParameters: {'email': state.email}).toString());
+        }
+        if (state is AuthLinkSent) {
+          showAppInfo(ctx, state.email.isEmpty ? l.verifyResent : l.loginForgotSent(state.email));
+        }
         if (state is AuthFailure) {
-          showAppError(ctx, _message(state.failure, AppLocalizations.of(ctx)!));
+          showAppError(ctx, _message(state.failure, l));
         }
       },
       child: child,

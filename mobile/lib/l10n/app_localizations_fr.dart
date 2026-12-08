@@ -208,10 +208,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loginForgotPassword => 'Mot de passe oublié ?';
 
   @override
-  String get loginForgotSoon =>
-      'La réinitialisation du mot de passe arrive bientôt.';
-
-  @override
   String get fieldPhone => 'Numéro de mobile';
 
   @override
@@ -371,9 +367,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get verifyResend => 'Renvoyer le lien';
-
-  @override
-  String get verifyResendSoon => 'Le renvoi du lien arrive bientôt.';
 
   @override
   String get navHome => 'Accueil';
@@ -583,4 +576,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportAlreadySent => 'Vous avez déjà signalé cette estimation.';
+
+  @override
+  String get authContinueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get loginForgotNeedEmail =>
+      'Saisissez d\'abord votre adresse e-mail, puis touchez « Mot de passe oublié ? ».';
+
+  @override
+  String loginForgotSent(String email) {
+    return 'Si un compte existe pour $email, un lien pour changer le mot de passe vient d\'y être envoyé.';
+  }
+
+  @override
+  String get verifyResent =>
+      'Un nouveau lien de confirmation vient d\'être envoyé.';
+
+  @override
+  String get errorTooManyAttempts =>
+      'Trop de tentatives. Réessayez dans quelques minutes.';
 }

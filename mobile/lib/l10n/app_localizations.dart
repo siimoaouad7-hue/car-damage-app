@@ -466,12 +466,6 @@ abstract class AppLocalizations {
   /// **'Mot de passe oublié ?'**
   String get loginForgotPassword;
 
-  /// No description provided for @loginForgotSoon.
-  ///
-  /// In fr, this message translates to:
-  /// **'La réinitialisation du mot de passe arrive bientôt.'**
-  String get loginForgotSoon;
-
   /// No description provided for @fieldPhone.
   ///
   /// In fr, this message translates to:
@@ -765,12 +759,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Renvoyer le lien'**
   String get verifyResend;
-
-  /// No description provided for @verifyResendSoon.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le renvoi du lien arrive bientôt.'**
-  String get verifyResendSoon;
 
   /// No description provided for @navHome.
   ///
@@ -1143,6 +1131,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vous avez déjà signalé cette estimation.'**
   String get reportAlreadySent;
+
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get authContinueWithGoogle;
+
+  /// No description provided for @loginForgotNeedEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez d\'abord votre adresse e-mail, puis touchez « Mot de passe oublié ? ».'**
+  String get loginForgotNeedEmail;
+
+  /// No description provided for @loginForgotSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si un compte existe pour {email}, un lien pour changer le mot de passe vient d\'y être envoyé.'**
+  String loginForgotSent(String email);
+
+  /// No description provided for @verifyResent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un nouveau lien de confirmation vient d\'être envoyé.'**
+  String get verifyResent;
+
+  /// No description provided for @errorTooManyAttempts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de tentatives. Réessayez dans quelques minutes.'**
+  String get errorTooManyAttempts;
 }
 
 class _AppLocalizationsDelegate

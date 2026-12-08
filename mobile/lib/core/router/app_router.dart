@@ -8,7 +8,7 @@ import '../../features/garages/presentation/pages/garage_detail_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/onboarding/presentation/pages/welcome_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
-import '../storage/token_storage.dart';
+import '../auth/auth_session.dart';
 
 /// Chemins de navigation (un seul endroit pour les écrire).
 abstract final class AppRoutes {
@@ -21,19 +21,21 @@ abstract final class AppRoutes {
   static const scan = '/scan';
   // Fiche garage : le garage est passé en `extra` (sans lui, retour à l'accueil).
   static const garage = '/garage';
-  // Branché sur le parcours avec Firebase (Phase 2) ; ?email=… affiche l'adresse.
+  // Après l'inscription par e-mail ; ?email=… affiche l'adresse.
   static const verifyEmail = '/verify-email';
 }
 
-/// Construit le routeur. La session est lue via [TokenStorage] injecté.
-GoRouter createAppRouter(TokenStorage tokens) {
+/// Construit le routeur. Il se met à jour à chaque changement de [session]
+/// (connexion, déconnexion, e-mail confirmé).
+GoRouter createAppRouter(AuthSession session) {
   const publicRoutes = {
     AppRoutes.splash, AppRoutes.welcome, AppRoutes.login, AppRoutes.register, AppRoutes.verifyEmail,
   };
   return GoRouter(
     initialLocation: AppRoutes.splash,
-    redirect: (context, state) async {
-      final loggedIn = await tokens.readToken() != null;
+    refreshListenable: session,
+    redirect: (context, state) {
+      final loggedIn = session.isSignedIn;
       if (state.matchedLocation == AppRoutes.scan) return null;
       final isPublic = publicRoutes.contains(state.matchedLocation);
       if (!loggedIn && !isPublic) return AppRoutes.splash;

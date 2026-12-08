@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 import '../error/failures.dart';
-import '../storage/token_storage.dart';
+import '../auth/auth_session.dart';
 import 'api_client.dart';
 
 /// Implémentation Dio de [ApiClient] : ajoute le jeton et convertit les
 /// erreurs Dio en [Failure] typées.
 class DioApiClient implements ApiClient {
-  DioApiClient({required Dio dio, required TokenStorage tokenStorage})
+  DioApiClient({required Dio dio, required AuthSession session})
       : _dio = dio {
-    _dio.interceptors.add(_AuthInterceptor(tokenStorage));
+    _dio.interceptors.add(_AuthInterceptor(session));
   }
 
   final Dio _dio;
@@ -80,17 +80,26 @@ Failure mapDioException(DioException e) {
 }
 
 class _AuthInterceptor extends Interceptor {
-  _AuthInterceptor(this._tokens);
+  _AuthInterceptor(this._session);
 
-  final TokenStorage _tokens;
+  final AuthSession _session;
 
   @override
   Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await _tokens.readToken();
+    // Jeton Firebase frais (renouvelé tout seul avant ses 1 h d'expiration).
+    final token = await _session.idToken();
     if (token != null) options.headers['Authorization'] = 'Bearer $token';
     handler.next(options);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    // Jeton refusé par le serveur : on ferme la session, le routeur ramène à
+    // l'accueil au lieu de laisser chaque écran échouer.
+    if (err.response?.statusCode == 401) _session.signOut();
+    handler.next(err);
   }
 }

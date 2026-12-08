@@ -1,10 +1,13 @@
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/network/api_client.dart';
-import '../models/auth_session_model.dart';
+import '../models/user_profile_model.dart';
 
+/// Compte MaScan côté serveur (le jeton Firebase est ajouté par le client réseau).
 abstract interface class AuthRemoteDataSource {
-  Future<AuthSessionModel> login(String email, String password);
-  Future<AuthSessionModel> register(String email, String password, String fullName);
+  /// NotFoundFailure si le compte MaScan n'est pas encore créé.
+  Future<UserProfileModel> me();
+
+  Future<UserProfileModel> createProfile(String fullName, {String accountType = 'client'});
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -12,20 +15,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final ApiClient _api;
 
   @override
-  Future<AuthSessionModel> login(String email, String password) async {
-    final data = await _api.post(
-      ApiConstants.authLogin,
-      data: {'email': email, 'password': password},
-    );
-    return AuthSessionModel.fromJson(data as Map<String, dynamic>);
-  }
+  Future<UserProfileModel> me() async =>
+      UserProfileModel.fromJson(await _api.get(ApiConstants.authMe) as Map<String, dynamic>);
 
   @override
-  Future<AuthSessionModel> register(String email, String password, String fullName) async {
-    final data = await _api.post(
-      ApiConstants.authRegister,
-      data: {'email': email, 'password': password, 'full_name': fullName},
-    );
-    return AuthSessionModel.fromJson(data as Map<String, dynamic>);
-  }
+  Future<UserProfileModel> createProfile(String fullName, {String accountType = 'client'}) async =>
+      UserProfileModel.fromJson(await _api.post(ApiConstants.authProfile, data: {
+        'full_name': fullName,
+        'account_type': accountType,
+      }) as Map<String, dynamic>);
 }
