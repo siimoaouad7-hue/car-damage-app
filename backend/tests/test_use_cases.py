@@ -2,43 +2,16 @@ import pytest
 
 from app.domain.entities.damage import DetectedDamage
 from app.domain.entities.part import Part
-from app.domain.exceptions import EmailAlreadyUsedError, InvalidCredentialsError, NotFoundError
+from app.domain.exceptions import NotFoundError
 from app.domain.use_cases.analyze_damage import AnalyzeDamageUseCase
-from app.domain.use_cases.auth import LoginUserUseCase, RegisterUserUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase
 from app.domain.use_cases.parts import GetPartUseCase
 from tests.fakes import (
-    FakeDetector, FakeEstimations, FakeHasher, FakeParts,
-    FakeStorage, FakeTokens, FakeUsers, JPEG,
+    FakeDetector, FakeEstimations, FakeParts, FakeStorage, JPEG,
 )
 
 BUMPER = Part("p1", "Pare-choc avant", "البامبر", "carrosserie", 2500.0, 800.0, "front_bumper", "Front bumper")
 HOOD = Part("p2", "Capot", "الكاباو", "carrosserie", 3500.0, 1200.0, "hood")
-
-
-async def test_register_then_login():
-    users, hasher, tokens = FakeUsers(), FakeHasher(), FakeTokens()
-    reg = await RegisterUserUseCase(users, hasher, tokens).execute("a@b.ma", "secret1", "  Ali ")
-    assert reg.user.full_name == "Ali"
-    assert reg.access_token == "tok-" + reg.user.id
-    log = await LoginUserUseCase(users, hasher, tokens).execute("a@b.ma", "secret1")
-    assert log.user.id == reg.user.id
-
-
-async def test_register_duplicate_email():
-    users, hasher, tokens = FakeUsers(), FakeHasher(), FakeTokens()
-    uc = RegisterUserUseCase(users, hasher, tokens)
-    await uc.execute("a@b.ma", "secret1", "Ali")
-    with pytest.raises(EmailAlreadyUsedError):
-        await uc.execute("a@b.ma", "autre12", "Ali")
-
-
-@pytest.mark.parametrize("email,password", [("a@b.ma", "mauvais"), ("x@b.ma", "secret1")])
-async def test_login_invalid_credentials(email, password):
-    users, hasher, tokens = FakeUsers(), FakeHasher(), FakeTokens()
-    await RegisterUserUseCase(users, hasher, tokens).execute("a@b.ma", "secret1", "Ali")
-    with pytest.raises(InvalidCredentialsError):
-        await LoginUserUseCase(users, hasher, tokens).execute(email, password)
 
 
 async def test_analyze_prices_known_parts_and_saves():

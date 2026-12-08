@@ -1,59 +1,31 @@
-from typing import Callable
+from typing import Literal
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, ConfigDict, field_validator
 from pydantic_core import PydanticCustomError
 
 from app.core import validation as rules
 
 
-def _apply(rule: Callable[[str], str], value: str) -> str:
-    """Applique une règle pure ; son code devient le type d'erreur Pydantic,
-    renvoyé tel quel au mobile dans la réponse 422."""
-    try:
-        return rule(value)
-    except rules.FieldRuleError as e:
-        raise PydanticCustomError(e.code, e.code) from None
-
-
-class RegisterRequest(BaseModel):
-    email: str
-    password: str
+class ProfileRequest(BaseModel):
+    """Création du compte MaScan. L'e-mail et l'identité viennent du jeton
+    Firebase vérifié, jamais de ce corps ; le rôle est déduit par le serveur."""
     full_name: str
-
-    @field_validator("email")
-    @classmethod
-    def _email(cls, v: str) -> str:
-        return _apply(rules.normalize_email, v)
-
-    @field_validator("password")
-    @classmethod
-    def _password(cls, v: str) -> str:
-        return _apply(rules.check_new_password, v)
+    account_type: Literal["client", "garagiste"] = "client"
 
     @field_validator("full_name")
     @classmethod
     def _name(cls, v: str) -> str:
-        return _apply(rules.normalize_name, v)
+        try:
+            return rules.normalize_name(v)
+        except rules.FieldRuleError as e:
+            # Son code devient le type d'erreur, renvoyé tel quel au mobile (422).
+            raise PydanticCustomError(e.code, e.code) from None
 
 
-class LoginRequest(BaseModel):
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
     email: str
-    password: str
-
-    @field_validator("email")
-    @classmethod
-    def _email(cls, v: str) -> str:
-        return _apply(rules.normalize_email, v)
-
-    @field_validator("password")
-    @classmethod
-    def _password(cls, v: str) -> str:
-        return _apply(rules.check_login_password, v)
-
-
-class TokenResponse(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
-    user_id: str
     full_name: str
-    email: str
+    role: str

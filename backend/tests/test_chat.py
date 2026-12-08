@@ -71,7 +71,7 @@ async def test_sql_quota_counts_per_user_and_per_day(tmp_path):
     Session = async_sessionmaker(engine, expire_on_commit=False)
     async with Session() as s:
         for uid in ("u1", "u2"):
-            s.add(UserModel(id=uid, email=f"{uid}@b.ma", full_name="A", hashed_password="x"))
+            s.add(UserModel(id=uid, email=f"{uid}@b.ma", full_name="A"))
         await s.commit()
         repo = SqlChatQuotaRepository(s)
         today, tomorrow = date(2026, 12, 8), date(2026, 12, 9)

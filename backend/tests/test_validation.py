@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.v1.error_handlers import register_error_handlers
-from app.api.v1.schemas.auth import LoginRequest, RegisterRequest
+from app.api.v1.schemas.auth import ProfileRequest
 from app.api.v1.schemas.chat import ChatRequest
 from app.core import validation as v
 
@@ -54,29 +54,6 @@ def test_name_rules():
     assert _code(v.normalize_name, "a" * 51) == "name_too_long"
 
 
-# ── Mot de passe ──────────────────────────────────────────────────────────
-def test_new_password_rules():
-    assert v.check_new_password("abcdefg1") == "abcdefg1"
-    assert v.check_new_password("tigrebleu") == "tigrebleu"  # plus de règle lettre + chiffre
-    assert v.check_new_password("93710582") == "93710582"
-    assert _code(v.check_new_password, "") == "required"
-    assert _code(v.check_new_password, "abc1234") == "password_too_short"
-    assert _code(v.check_new_password, "123456789") == "password_common"
-    assert _code(v.check_new_password, "Azerty123") == "password_common"  # sans tenir compte des majuscules
-    assert _code(v.check_new_password, " abcdefg1") == "password_edge_spaces"
-    assert _code(v.check_new_password, "a1" + "b" * 63) == "password_too_long"
-
-
-def test_password_bcrypt_byte_limit():
-    # 40 lettres arabes = 80 octets : au-delà des 72 octets de bcrypt.
-    assert _code(v.check_new_password, "ب" * 40 + "1") == "password_too_long"
-
-
-def test_login_password_only_required():
-    assert v.check_login_password("123456") == "123456"
-    assert _code(v.check_login_password, "") == "required"
-
-
 # ── Téléphone et OTP ──────────────────────────────────────────────────────
 @pytest.mark.parametrize("raw", ["0612345678", "+212 6 12 34 56 78", "612345678", "06-12-34-56-78"])
 def test_phone_ok(raw):
@@ -99,13 +76,9 @@ def _client() -> TestClient:
     app = FastAPI()
     register_error_handlers(app)
 
-    @app.post("/register")
-    def register(data: RegisterRequest):
+    @app.post("/profile")
+    def profile(data: ProfileRequest):
         return data.model_dump()
-
-    @app.post("/login")
-    def login(data: LoginRequest):
-        return {"email": data.email}
 
     @app.post("/chat")
     def chat(data: ChatRequest):
@@ -114,31 +87,28 @@ def _client() -> TestClient:
     return TestClient(app)
 
 
-def test_register_valid_is_normalized():
-    r = _client().post("/register", json={
-        "email": " Ali@Site.MA ", "password": "abcdefg1", "full_name": " Ali   Ben ",
-    })
+def test_profile_valid_is_normalized():
+    r = _client().post("/profile", json={"full_name": " Ali   Ben ", "account_type": "garagiste"})
     assert r.status_code == 200
-    assert r.json() == {"email": "ali@site.ma", "password": "abcdefg1", "full_name": "Ali Ben"}
+    assert r.json() == {"full_name": "Ali Ben", "account_type": "garagiste"}
+    assert _client().post("/profile", json={"full_name": "Ali"}).json()["account_type"] == "client"
 
 
-def test_register_invalid_returns_codes_without_echoing_input():
-    r = _client().post("/register", json={
-        "email": "ali@site", "password": "secret", "full_name": "A2",
-    })
+def test_profile_invalid_returns_codes():
+    r = _client().post("/profile", json={"full_name": "A2", "account_type": "admin"})
     assert r.status_code == 422
     body = r.json()
     assert body["detail"] == "Données invalides"
+    # On ne peut pas se donner le rôle admin (ni garagiste validé) soi-même.
     assert {e["field"]: e["code"] for e in body["errors"]} == {
-        "email": "email_invalid", "password": "password_too_short", "full_name": "name_invalid_chars",
+        "full_name": "name_invalid_chars", "account_type": "account_type_invalid",
     }
-    assert "secret" not in r.text  # le mot de passe saisi n'est jamais renvoyé
 
 
 def test_missing_field_is_required():
-    r = _client().post("/login", json={"email": "ali@site.ma"})
+    r = _client().post("/profile", json={})
     assert r.status_code == 422
-    assert r.json()["errors"] == [{"field": "password", "code": "required"}]
+    assert r.json()["errors"] == [{"field": "full_name", "code": "required"}]
 
 
 def test_chat_message_rules():
@@ -153,11 +123,3 @@ def test_codes_match_the_app():
     dart = Path(__file__).resolve().parents[2] / "mobile/lib/features/auth/domain/validation/auth_field_error.dart"
     app_codes = set(re.findall(r"\w+\('([a-z_]+)'\)", dart.read_text(encoding="utf-8")))
     assert v.RULE_CODES <= app_codes
-
-
-def test_common_passwords_match_the_app():
-    """La liste des mots de passe trop courants est la même des deux côtés."""
-    dart = Path(__file__).resolve().parents[2] / "mobile/lib/features/auth/domain/validation/common_passwords.dart"
-    app_list = set(re.findall(r"'([^']+)'", dart.read_text(encoding="utf-8").split("{", 1)[1]))
-    assert len(v.COMMON_PASSWORDS) >= 200
-    assert v.COMMON_PASSWORDS == app_list

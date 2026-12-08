@@ -1,26 +1,29 @@
 from fastapi import APIRouter, Depends, status
 
-from app.api.v1.dependencies import get_login_use_case, get_register_use_case
-from app.api.v1.schemas.auth import LoginRequest, RegisterRequest, TokenResponse
-from app.domain.use_cases.auth import AuthResult, LoginUserUseCase, RegisterUserUseCase
+from app.api.v1.dependencies import (
+    get_create_profile_use_case,
+    get_current_user_use_case,
+    get_identity,
+)
+from app.api.v1.schemas.auth import ProfileRequest, UserOut
+from app.domain.services.security import VerifiedIdentity
+from app.domain.use_cases.auth import CreateProfileUseCase, GetCurrentUserUseCase
 
 router = APIRouter()
 
 
-def _to_response(result: AuthResult) -> TokenResponse:
-    u = result.user
-    return TokenResponse(
-        access_token=result.access_token, user_id=u.id, full_name=u.full_name, email=u.email
-    )
-
-
-@router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
-async def register(
-    data: RegisterRequest, use_case: RegisterUserUseCase = Depends(get_register_use_case)
+@router.get("/me", response_model=UserOut)
+async def me(
+    identity: VerifiedIdentity = Depends(get_identity),
+    use_case: GetCurrentUserUseCase = Depends(get_current_user_use_case),
 ):
-    return _to_response(await use_case.execute(data.email, data.password, data.full_name))
+    return await use_case.execute(identity)
 
 
-@router.post("/login", response_model=TokenResponse)
-async def login(data: LoginRequest, use_case: LoginUserUseCase = Depends(get_login_use_case)):
-    return _to_response(await use_case.execute(data.email, data.password))
+@router.post("/profile", response_model=UserOut, status_code=status.HTTP_201_CREATED)
+async def create_profile(
+    data: ProfileRequest,
+    identity: VerifiedIdentity = Depends(get_identity),
+    use_case: CreateProfileUseCase = Depends(get_create_profile_use_case),
+):
+    return await use_case.execute(identity, data.full_name, data.account_type)

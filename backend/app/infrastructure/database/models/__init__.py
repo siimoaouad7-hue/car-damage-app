@@ -9,9 +9,13 @@ class UserModel(Base):
     __tablename__ = "users"
 
     id = Column(String, primary_key=True, default=lambda: str(uuid4()))
+    # Identifiant Firebase (NULL pour un compte d'avant Firebase, rattaché à
+    # sa première connexion par son adresse confirmée).
+    firebase_uid = Column(String, unique=True, nullable=True, index=True)
     email = Column(String, unique=True, nullable=False, index=True)
     full_name = Column(String, nullable=False)
-    hashed_password = Column(String, nullable=False)
+    # client | garagiste_pending | garagiste | admin — décidé par le serveur seul.
+    role = Column(String, nullable=False, default="client", server_default="client")
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 

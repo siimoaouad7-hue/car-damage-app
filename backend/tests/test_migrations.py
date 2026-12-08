@@ -36,18 +36,30 @@ async def test_new_database_matches_the_models(engine):
         assert await conn.run_sync(_differences) == []
 
 
+def _schema_before_alembic(connection):
+    """Base telle que create_all la produisait avant Alembic (schéma 0001)."""
+    from alembic import command
+    from alembic.config import Config
+
+    from app.infrastructure.database.migrations import _BACKEND_DIR
+
+    cfg = Config()
+    cfg.set_main_option("script_location", str(_BACKEND_DIR / "alembic"))
+    cfg.attributes["connection"] = connection
+    command.upgrade(cfg, "0001")
+
+
 async def test_database_from_before_alembic_keeps_its_data(engine):
     async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-        # Base ancienne : ni name_en, ni les tables ajoutées depuis (migrations > 0001).
-        await conn.execute(text("ALTER TABLE parts DROP COLUMN name_en"))
-        await conn.execute(text("DROP TABLE chat_usage"))
+        await conn.run_sync(_schema_before_alembic)
+        await conn.execute(text("DROP TABLE alembic_version"))
+        await conn.execute(text("ALTER TABLE parts DROP COLUMN name_en"))  # base encore plus ancienne
         await conn.execute(text(
             "INSERT INTO users (id, email, full_name, hashed_password) VALUES ('u1', 'a@b.ma', 'A', 'x')"
         ))
     await _migrate(engine)
     async with engine.connect() as conn:
-        users = (await conn.execute(text("SELECT email FROM users"))).scalars().all()
-        assert users == ["a@b.ma"]
+        users = (await conn.execute(text("SELECT email, role FROM users"))).all()
+        assert users == [("a@b.ma", "client")]  # ancien compte gardé, rôle client par défaut
         assert "alembic_version" in await conn.run_sync(lambda c: inspect(c).get_table_names())
         assert await conn.run_sync(_differences) == []

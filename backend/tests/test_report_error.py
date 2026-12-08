@@ -10,7 +10,9 @@ from app.domain.entities.estimation import Estimation
 from app.domain.exceptions import AlreadyReportedError, InvalidReportError, NotFoundError
 from app.domain.use_cases.estimations import GetEstimationUseCase
 from app.domain.use_cases.report_error import ReportEstimationErrorUseCase
-from tests.fakes import FakeEstimations, FakeReports, FakeTokens
+from app.api.v1.dependencies import get_current_user_use_case
+from app.domain.use_cases.auth import GetCurrentUserUseCase
+from tests.fakes import FakeEstimations, FakeReports, FakeTokens, FakeUsers, user
 
 
 def _uc():
@@ -59,6 +61,7 @@ def _client() -> TestClient:
     app.include_router(estimation.router, prefix="/estimations")
     app.dependency_overrides[get_services] = lambda: _Services()
     app.dependency_overrides[get_report_error_use_case] = lambda: uc
+    app.dependency_overrides[get_current_user_use_case] = lambda: GetCurrentUserUseCase(FakeUsers(user("u1")))
     return TestClient(app)
 
 

@@ -5,12 +5,16 @@ class DomainError(Exception):
     """Base de toutes les erreurs métier."""
 
 
-class EmailAlreadyUsedError(DomainError):
-    pass
+class ProfileAlreadyExistsError(DomainError):
+    """Le compte MaScan de cet utilisateur existe déjà (rôle non modifiable)."""
 
 
-class InvalidCredentialsError(DomainError):
-    pass
+class EmailNotVerifiedError(DomainError):
+    """Adresse e-mail pas encore confirmée (lien de vérification non cliqué)."""
+
+
+class ProfileMissingError(DomainError):
+    """Jeton valide, mais le compte MaScan n'est pas encore créé."""
 
 
 class InvalidTokenError(DomainError):

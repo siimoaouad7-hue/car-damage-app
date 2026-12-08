@@ -1,25 +1,19 @@
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 
 
-class PasswordHasher(ABC):
-    @abstractmethod
-    def hash(self, password: str) -> str: ...
-
-    @abstractmethod
-    def verify(self, password: str, hashed: str) -> bool: ...
-
-
-class TokenIssuer(ABC):
-    """Crée un jeton d'accès pour un utilisateur."""
-
-    @abstractmethod
-    def issue(self, user_id: str) -> str: ...
+@dataclass(frozen=True)
+class VerifiedIdentity:
+    """Ce que garantit un jeton vérifié (Firebase) : qui est l'utilisateur."""
+    uid: str
+    email: str
+    email_verified: bool
+    name: str = ""
 
 
 class TokenVerifier(ABC):
-    """Vérifie un jeton et retourne l'identifiant utilisateur.
-    Lève InvalidTokenError si le jeton est invalide ou expiré.
-    (Phase 2 : implémentation Firebase ID token.)"""
+    """Vérifie un jeton de connexion à chaque requête (jamais de confiance à l'app).
+    Lève InvalidTokenError si le jeton est invalide, expiré ou révoqué."""
 
     @abstractmethod
-    def verify(self, token: str) -> str: ...
+    def verify(self, token: str) -> VerifiedIdentity: ...

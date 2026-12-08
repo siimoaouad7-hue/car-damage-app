@@ -19,41 +19,47 @@ from app.domain.repositories.user_repository import AbstractUserRepository
 from app.domain.services.chat_assistant import ChatAssistant
 from app.domain.services.damage_detector import DamageDetector
 from app.domain.services.image_storage import ImageStorage
-from app.domain.services.security import PasswordHasher, TokenIssuer, TokenVerifier
+from app.domain.services.security import TokenVerifier, VerifiedIdentity
 
 
 class FakeUsers(AbstractUserRepository):
-    def __init__(self):
-        self.by_email: Dict[str, User] = {}
+    def __init__(self, *users: User):
+        self.users: List[User] = list(users)
 
-    async def create(self, email, full_name, hashed_password):
-        user = User(str(len(self.by_email) + 1), email, full_name, hashed_password, True, datetime(2026, 1, 1))
-        self.by_email[email] = user
+    async def create(self, firebase_uid, email, full_name, role):
+        user = User(str(len(self.users) + 1), email, full_name, role, firebase_uid, True, datetime(2026, 1, 1))
+        self.users.append(user)
         return user
 
+    async def get_by_firebase_uid(self, firebase_uid):
+        return next((u for u in self.users if u.firebase_uid == firebase_uid), None)
+
     async def get_by_email(self, email):
-        return self.by_email.get(email)
+        return next((u for u in self.users if u.email == email), None)
 
-    async def get_by_id(self, user_id):
-        return next((u for u in self.by_email.values() if u.id == user_id), None)
-
-
-class FakeHasher(PasswordHasher):
-    def hash(self, password):
-        return "h:" + password
-
-    def verify(self, password, hashed):
-        return hashed == "h:" + password
+    async def link_firebase_uid(self, user_id, firebase_uid):
+        user = next(u for u in self.users if u.id == user_id)
+        user.firebase_uid = firebase_uid
+        return user
 
 
-class FakeTokens(TokenIssuer, TokenVerifier):
-    def issue(self, user_id):
-        return "tok-" + user_id
+def user(uid: str, role: str = "client") -> User:
+    """Compte MaScan déjà créé, d'identifiant = uid Firebase (pratique en test)."""
+    return User(uid, f"{uid}@b.ma", "Ali", role, uid, True, datetime(2026, 1, 1))
+
+
+def identity(uid: str = "u1", verified: bool = True, email: str = "") -> VerifiedIdentity:
+    return VerifiedIdentity(uid=uid, email=email or f"{uid}@b.ma", email_verified=verified)
+
+
+class FakeTokens(TokenVerifier):
+    """« tok-<uid> » est un jeton valide ; « tok-unverified-<uid> » : e-mail non confirmé."""
 
     def verify(self, token):
         if not token.startswith("tok-"):
             raise InvalidTokenError()
-        return token[4:]
+        uid = token[4:]
+        return identity(uid.removeprefix("unverified-"), verified=not uid.startswith("unverified-"))
 
 
 class FakeParts(AbstractPartRepository):

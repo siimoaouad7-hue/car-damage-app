@@ -2,7 +2,7 @@
 
 Les use cases lèvent des erreurs métier (sans rien savoir de HTTP) ; ici on
 choisit le code de statut. Le mobile mappe ensuite le code vers un message
-traduit (409 → « email déjà utilisé », 401 → « identifiants incorrects »…).
+traduit (404 sur /auth/me → « compte à créer », 403 → « e-mail non confirmé »…).
 """
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -13,17 +13,19 @@ from app.domain.exceptions import (
     AlreadyReportedError,
     ChatQuotaExceededError,
     DomainError,
-    EmailAlreadyUsedError,
-    InvalidCredentialsError,
+    EmailNotVerifiedError,
     InvalidImageError,
     InvalidReportError,
     InvalidTokenError,
     NotFoundError,
+    ProfileAlreadyExistsError,
+    ProfileMissingError,
 )
 
 _STATUS = {
-    EmailAlreadyUsedError: (409, "Email déjà utilisé"),
-    InvalidCredentialsError: (401, "Email ou mot de passe incorrect"),
+    ProfileAlreadyExistsError: (409, "Compte déjà créé"),
+    EmailNotVerifiedError: (403, "Adresse e-mail non confirmée"),
+    ProfileMissingError: (404, "Compte à créer"),
     InvalidTokenError: (401, "Token invalide"),
     NotFoundError: (404, "Ressource introuvable"),
     AlreadyReportedError: (409, "Estimation déjà signalée"),

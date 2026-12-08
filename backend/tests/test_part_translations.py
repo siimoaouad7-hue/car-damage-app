@@ -35,7 +35,7 @@ async def test_saved_estimation_returns_names_in_three_languages(engine):
     Session = async_sessionmaker(engine, expire_on_commit=False)
     async with Session() as s:
         await seed_parts(s)
-        s.add(UserModel(id="u1", email="a@b.ma", full_name="A", hashed_password="x",
+        s.add(UserModel(id="u1", email="a@b.ma", full_name="A",
                         is_active=True, created_at=datetime(2026, 1, 1)))
         await s.commit()
         repo = SqlEstimationRepository(s)
@@ -71,7 +71,7 @@ async def test_side_is_saved_and_shown_in_three_languages(engine):
     Session = async_sessionmaker(engine, expire_on_commit=False)
     async with Session() as s:
         await seed_parts(s)
-        s.add(UserModel(id="u1", email="a@b.ma", full_name="A", hashed_password="x",
+        s.add(UserModel(id="u1", email="a@b.ma", full_name="A",
                         is_active=True, created_at=datetime(2026, 1, 1)))
         await s.commit()
         repo = SqlEstimationRepository(s)

@@ -14,7 +14,8 @@ from app.core.container import Services
 from app.core.database import get_db
 from app.domain.exceptions import InvalidTokenError
 from app.domain.use_cases.analyze_damage import AnalyzeDamageUseCase
-from app.domain.use_cases.auth import LoginUserUseCase, RegisterUserUseCase
+from app.domain.services.security import VerifiedIdentity
+from app.domain.use_cases.auth import CreateProfileUseCase, GetCurrentUserUseCase
 from app.domain.use_cases.chat import ChatWithAssistantUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase, GetUserEstimationsUseCase
 from app.domain.use_cases.parts import GetPartUseCase, ListPartsUseCase
@@ -32,26 +33,31 @@ def get_services(request: Request) -> Services:
     return request.app.state.services
 
 
-def get_current_user(
+def get_identity(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
     services: Services = Depends(get_services),
-) -> str:
+) -> VerifiedIdentity:
+    """Jeton Firebase vérifié à CHAQUE requête : l'app n'est jamais crue sur parole."""
     if credentials is None:
         raise InvalidTokenError()
     return services.token_verifier.verify(credentials.credentials)
 
 
-# ── Auth ──────────────────────────────────────────────────────────────────────
-def get_register_use_case(
-    db: AsyncSession = Depends(get_db), s: Services = Depends(get_services)
-) -> RegisterUserUseCase:
-    return RegisterUserUseCase(SqlUserRepository(db), s.hasher, s.token_issuer)
+# ── Comptes ───────────────────────────────────────────────────────────────────
+def get_current_user_use_case(db: AsyncSession = Depends(get_db)) -> GetCurrentUserUseCase:
+    return GetCurrentUserUseCase(SqlUserRepository(db))
 
 
-def get_login_use_case(
-    db: AsyncSession = Depends(get_db), s: Services = Depends(get_services)
-) -> LoginUserUseCase:
-    return LoginUserUseCase(SqlUserRepository(db), s.hasher, s.token_issuer)
+def get_create_profile_use_case(db: AsyncSession = Depends(get_db)) -> CreateProfileUseCase:
+    return CreateProfileUseCase(SqlUserRepository(db))
+
+
+async def get_current_user(
+    identity: VerifiedIdentity = Depends(get_identity),
+    use_case: GetCurrentUserUseCase = Depends(get_current_user_use_case),
+) -> str:
+    """Identifiant MaScan de l'utilisateur connecté (e-mail confirmé, compte créé)."""
+    return (await use_case.execute(identity)).id
 
 
 # ── Estimations ───────────────────────────────────────────────────────────────

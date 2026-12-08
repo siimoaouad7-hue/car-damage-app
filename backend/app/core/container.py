@@ -10,7 +10,7 @@ from app.core.config import Settings
 from app.domain.services.chat_assistant import ChatAssistant
 from app.domain.services.damage_detector import DamageDetector
 from app.domain.services.image_storage import ImageStorage
-from app.domain.services.security import PasswordHasher, TokenIssuer, TokenVerifier
+from app.domain.services.security import TokenVerifier
 
 _PLACEHOLDERS = {"", "placeholder", "your-anthropic-api-key-here", None}
 
@@ -23,14 +23,11 @@ class Services:
     detector_name: str  # "yolo" | "mock" (exposé par /health)
     storage: ImageStorage
     assistant: ChatAssistant
-    hasher: PasswordHasher
-    token_issuer: TokenIssuer
     token_verifier: TokenVerifier
 
 
 def build_services(settings: Settings) -> Services:
-    from app.infrastructure.security.bcrypt_hasher import BcryptPasswordHasher
-    from app.infrastructure.security.jwt_tokens import JwtTokenService
+    from app.infrastructure.security.firebase_verifier import FirebaseTokenVerifier
 
     detector, detector_name = build_detector(settings)
 
@@ -52,17 +49,12 @@ def build_services(settings: Settings) -> Services:
         from app.infrastructure.ai.claude_assistant import ClaudeChatAssistant
         assistant = ClaudeChatAssistant(settings.ANTHROPIC_API_KEY, settings.CLAUDE_MODEL)
 
-    tokens = JwtTokenService(
-        settings.SECRET_KEY, settings.ALGORITHM, settings.ACCESS_TOKEN_EXPIRE_MINUTES
-    )
     return Services(
         detector=detector,
         detector_name=detector_name,
         storage=storage,
         assistant=assistant,
-        hasher=BcryptPasswordHasher(),
-        token_issuer=tokens,
-        token_verifier=tokens,
+        token_verifier=FirebaseTokenVerifier(settings.FIREBASE_PROJECT_ID),
     )
 
 
