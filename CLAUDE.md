@@ -40,7 +40,7 @@ Cible finale : téléphone (Android / iOS). Flutter Web sert seulement à tester
 - Montants : toujours formatés en MAD avec intl (NumberFormat), jamais en dur.
 
 ## 3. Design (VALIDÉ le 7 décembre 2026 — charte « MaScan » noir et or)
-Nom visible de l'app : **MaScan** (le dépôt et start_autoscan.bat gardent leur nom).
+Nom visible de l'app : **MaScan** (le dépôt garde son nom ; lancement local : start_mascan.bat).
 
 - Thème : un seul fichier central `core/design_system/ms_theme.dart` (tailles, rayons,
   durées, styles de texte, ThemeData) + la classe de couleurs `ms_colors.dart` (MsColors).

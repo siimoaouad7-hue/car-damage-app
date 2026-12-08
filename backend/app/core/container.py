@@ -14,7 +14,7 @@ from app.domain.services.security import TokenVerifier
 
 _PLACEHOLDERS = {"", "placeholder", "your-anthropic-api-key-here", None}
 
-logger = logging.getLogger("autoscan")
+logger = logging.getLogger("mascan")
 
 
 @dataclass(frozen=True)

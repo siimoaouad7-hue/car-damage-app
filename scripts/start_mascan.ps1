@@ -7,8 +7,8 @@
   - Construit l'app web si mobile/build/web n'existe pas (ou avec -Rebuild).
   - Pour tout arrêter : fermer les deux fenêtres « MaScan - ... ».
 
-  Usage : double-clic sur start_autoscan.bat (à la racine du projet),
-          ou  powershell -ExecutionPolicy Bypass -File scripts\start_autoscan.ps1 [-Rebuild] [-NoBrowser]
+  Usage : double-clic sur start_mascan.bat (à la racine du projet),
+          ou  powershell -ExecutionPolicy Bypass -File scripts\start_mascan.ps1 [-Rebuild] [-NoBrowser]
 #>
 param(
     [switch]$Rebuild,   # reconstruit l'app web même si elle existe

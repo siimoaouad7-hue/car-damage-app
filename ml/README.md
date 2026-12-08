@@ -127,14 +127,13 @@ dataset = project.version(1).download("yolov8")
 
 ```
 ml/
-├── train.py              # Script original (détection dégâts, YOLOv8n)
 ├── train_parts.py        # Module 1 : détection pièces (YOLOv8s-seg)
 ├── models/
 │   └── parts/
-│       ├── run_test/     # Résultats du test 1 epoch
-│       └── run_full/     # Résultats de l'entraînement complet
+│       ├── run_full/     # Ancien entraînement (comparé par compare_runs.py)
+│       └── run_v2/       # Entraînement utilisé par le serveur
 │           └── weights/
-│               ├── best.pt   ← modèle à déployer dans le backend
+│               ├── best.pt   ← modèle déployé dans le backend
 │               └── last.pt
 └── datasets/             # Créé automatiquement par Ultralytics
 ```

@@ -96,7 +96,7 @@ Stockage : dossier privé, jamais dans git (comme `best.pt`).
 
 ### 4.3 Entraînement
 - Même outil que le modèle pièces : **YOLOv8s-seg (ultralytics)**, à partir des poids
-  pré-entraînés. Pourquoi : déjà installé, déjà maîtrisé (`ml/train.py`), et des
+  pré-entraînés. Pourquoi : déjà installé, déjà maîtrisé (`ml/train_parts.py`), et des
   masques sont nécessaires pour mesurer la surface du dégât (§5).
 - Taille d'image 640 au départ ; essai à 1024 si les rayures fines sont ratées.
 - Retournement horizontal autorisé (les dégâts n'ont pas de côté).
