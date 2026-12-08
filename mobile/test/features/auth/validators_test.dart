@@ -75,11 +75,6 @@ void main() {
       expect(AuthValidators.loginPassword(''), AuthFieldError.required);
       expect(AuthValidators.loginPassword('123456'), isNull);
     });
-    test('confirmation', () {
-      expect(AuthValidators.confirmPassword('', 'x'), AuthFieldError.required);
-      expect(AuthValidators.confirmPassword('abcdefg1', 'abcdefg2'), AuthFieldError.passwordMismatch);
-      expect(AuthValidators.confirmPassword('abcdefg1', 'abcdefg1'), isNull);
-    });
   });
 
   group('code de vérification (OTP)', () {

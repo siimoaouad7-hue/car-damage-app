@@ -1,17 +1,7 @@
-# car_damage_app
+# MaScan — application mobile
 
-A new Flutter project.
+Application Flutter de MaScan : photographier une voiture endommagée et obtenir
+une estimation du coût de réparation en dirhams (MAD). Langues : français, arabe, anglais.
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Installation et lancement : voir le [README du projet](../README.md)
+(`start_mascan.bat` à la racine).

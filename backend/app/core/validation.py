@@ -123,12 +123,3 @@ def normalize_moroccan_phone(value: str) -> str:
     if not _MOROCCAN_PHONE.match(d):
         raise FieldRuleError("phone_invalid")
     return MOROCCO_DIAL_CODE + d
-
-
-def check_otp(value: str) -> str:
-    v = value.strip()
-    if not v:
-        raise FieldRuleError("required")
-    if not re.fullmatch(r"\d{6}", v):
-        raise FieldRuleError("otp_invalid")
-    return v

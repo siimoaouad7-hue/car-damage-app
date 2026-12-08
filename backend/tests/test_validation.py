@@ -88,12 +88,6 @@ def test_phone_invalid(raw):
     assert _code(v.normalize_moroccan_phone, raw) == "phone_invalid"
 
 
-def test_otp():
-    assert v.check_otp("123456") == "123456"
-    for bad in ["12345", "1234567", "12a456"]:
-        assert _code(v.check_otp, bad) == "otp_invalid"
-
-
 # ── API : réponse 422 ─────────────────────────────────────────────────────
 def _client() -> TestClient:
     app = FastAPI()

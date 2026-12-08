@@ -86,12 +86,6 @@ abstract final class AuthValidators {
   static AuthFieldError? loginPassword(String? value) =>
       (value ?? '').isEmpty ? AuthFieldError.required : null;
 
-  static AuthFieldError? confirmPassword(String? value, String original) {
-    final v = value ?? '';
-    if (v.isEmpty) return AuthFieldError.required;
-    return v == original ? null : AuthFieldError.passwordMismatch;
-  }
-
   static AuthFieldError? phone(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return AuthFieldError.required;
