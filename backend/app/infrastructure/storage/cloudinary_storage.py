@@ -2,6 +2,7 @@ import asyncio
 import io
 
 from app.domain.services.image_storage import ImageStorage
+from app.infrastructure.storage.strip_metadata import strip_metadata
 
 
 class CloudinaryImageStorage(ImageStorage):
@@ -16,7 +17,7 @@ class CloudinaryImageStorage(ImageStorage):
     async def upload(self, image_bytes: bytes) -> str:
         result = await asyncio.to_thread(
             self._uploader.upload,
-            io.BytesIO(image_bytes),
+            io.BytesIO(strip_metadata(image_bytes)),
             folder=self._folder,
             resource_type="image",
         )

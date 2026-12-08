@@ -3,6 +3,7 @@ import uuid
 from pathlib import Path
 
 from app.domain.services.image_storage import ImageStorage
+from app.infrastructure.storage.strip_metadata import strip_metadata
 
 
 class LocalImageStorage(ImageStorage):
@@ -13,7 +14,7 @@ class LocalImageStorage(ImageStorage):
 
     async def upload(self, image_bytes: bytes) -> str:
         path = self._dir / f"{uuid.uuid4()}.jpg"
-        await asyncio.to_thread(self._write, path, image_bytes)
+        await asyncio.to_thread(self._write, path, strip_metadata(image_bytes))
         return path.as_posix()
 
     def _write(self, path: Path, data: bytes) -> None:
