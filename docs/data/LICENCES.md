@@ -25,7 +25,7 @@ Bases validées le 8 déc. 2026. Rien n'est encore téléchargé : la date sera 
 | Lien | https://www.kaggle.com/datasets/humansintheloop/car-parts-and-car-damages (page officielle : https://humansintheloop.org/resources/datasets/car-parts-and-car-damages-dataset/) |
 | Licence exacte | CC0 1.0 Universal (domaine public) |
 | Auteur | Humans in the Loop (annotation par les stagiaires de Beetroot Academy) |
-| Nombre d'images | 1 812 en tout, dont **814 photos de dégâts** (on garde seulement la partie dégâts) |
+| Nombre d'images | 1 812 en tout : **814 photos de dégâts** + 998 photos de la partie pièces |
 | Types de dégâts | Dent, Cracked, Scratch, Flaking, Broken part, Paint chip, Missing part, Corrosion |
 | Annotations | Polygones (masques) |
 | Date de téléchargement | 2026-12-08 |
@@ -102,6 +102,20 @@ Bases validées le 8 déc. 2026. Rien n'est encore téléchargé : la date sera 
 
 À ajouter quand les photos seront collectées (accord écrit du garage à garder).
 
+## 6. Photos sans dégât — Open Images V7
+
+| Champ | Valeur |
+|---|---|
+| Lien | https://storage.googleapis.com/openimages/web/index.html |
+| Rôle | Voitures intactes (étiquette vide, environ 10 %) : le modèle apprend à ne rien détecter quand il n'y a rien. Réparties 70/15/15 comme les dégâts, pour mesurer au test les fausses détections. |
+| Licence exacte | Images : **CC BY 2.0**, vérifiée image par image (seule la licence `https://creativecommons.org/licenses/by/2.0/` est acceptée). Annotations : CC BY 4.0 (Google LLC). |
+| Auteur | Les auteurs Flickr de chaque photo, listés un par un dans [open_images_intactes.csv](open_images_intactes.csv) |
+| Nombre d'images | **190** gardées (134 entraînement, 28 validation, 28 test) sur 449 candidates. Retirées après examen visuel : 6 dégâts, 14 doutes, 68 hors sujet, 94 voitures de collection ; après vérification Flickr : 77 (licence changée, page disparue ou non vérifiable). Le détail est dans le CSV (colonnes `statut`, `raison`, `ensemble`). |
+| Sélection | Classe « Car » (/m/0k4j), voiture entière (ni coupée, ni cachée, ni dessin, ni vue de l'intérieur), au moins 25 % de l'image, au plus 2 voitures. Exclues : doublons, photos proches d'une photo de dégâts ou d'une photo de test de l'app. |
+| Date de téléchargement | 2026-12-08 |
+| Comment citer | Obligatoire (CC BY) : pour chaque photo, titre, auteur et lien Flickr (colonnes du CSV), plus « Open Images Dataset V7, Google LLC, CC BY 4.0 » pour les annotations. |
+| Réserve | Google indique que les images sont seulement « listées » sous CC BY 2.0, sans garantie. Sondage fait le 2026-12-08 sur 20 pages Flickr tirées au hasard : 18 pages toujours en CC BY 2.0, 1 passée en « tous droits réservés » (n° 45), 1 page disparue (n° 328). Puis, le même jour, vérification automatique de la page Flickr de toutes les photos restantes après le tri visuel : seules celles encore affichées en CC BY 2.0 sont gardées (colonnes `verif_flickr` et `statut` du CSV). |
+
 ## Réserve juridique
 
-Sur Roboflow et Kaggle, la licence est choisie par la personne qui met la base en ligne. Personne ne vérifie qu'elle a les droits sur les photos. Les bases 2, 3 et 4 sont à faire valider dans l'avis juridique prévu. CC BY impose de citer l'auteur (par exemple dans une page « Crédits » de l'app).
+Sur Roboflow et Kaggle, la licence est choisie par la personne qui met la base en ligne. Personne ne vérifie qu'elle a les droits sur les photos. Les bases 2, 3, 4 et 6 sont à faire valider dans l'avis juridique prévu. CC BY impose de citer l'auteur (par exemple dans une page « Crédits » de l'app).

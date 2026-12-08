@@ -1,0 +1,38 @@
+# Correspondance : classe d'origine de chaque base -> nos 6 types de dégâts.
+# Une classe absente de cette liste est retirée. Une photo qui n'a plus aucun dégât est écartée.
+# L'ordre de `types` donne les numéros de classe YOLO (0 = dent, ...) : ne pas le changer après un entraînement.
+
+types:
+  - dent
+  - scratch
+  - crack            # faible : 67 photos seulement (HITL). À compléter (garage d'Oujda).
+  - glass_shatter
+  - lamp_broken
+  - tire_flat
+
+weak:
+  crack: "faible (67 photos)"
+
+mapping:
+  hitl:
+    Dent: dent
+    Scratch: scratch
+    Cracked: crack
+  cardamageproject:
+    dent: dent
+    bumper_dent: dent
+    door_dent: dent
+    total_dent: dent
+    scratch: scratch
+    bumper_scratch: scratch
+    door scratch: scratch
+    door_scratch: scratch
+    Glass shatter: glass_shatter
+    glass shatter: glass_shatter
+    glass_shatter: glass_shatter
+    broken headlamp: lamp_broken
+    broken tail lamp: lamp_broken
+  cracked_lamp:
+    Lamp-Crack-From-Lamp-Dataset: lamp_broken
+  tire_flat:
+    tire-flat: tire_flat
