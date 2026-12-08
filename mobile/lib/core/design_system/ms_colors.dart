@@ -16,7 +16,7 @@ abstract final class MsColors {
   static const background = Color(0xFFF6F6F4);
   static const card = Color(0xFFFFFFFF);
   static const textSecondary = Color(0xFF55534E);
-  static const textMuted = Color(0xFF77746D);
+  static const textMuted = Color(0xFF716E67);
 
   /// Bordures : noir à 9 %.
   static const border = Color(0x170B0B0C);
