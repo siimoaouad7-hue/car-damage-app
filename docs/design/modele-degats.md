@@ -168,7 +168,7 @@ Architecture (Clean Architecture conservée) :
 2. **Prix de réparation, main-d'œuvre et peinture** par pièce : à obtenir et valider
    avec un carrossier (Alpha Automotive).
 3. **Réponse du PIC Lab** sur l'usage commercial de CarDD.
-4. **Avis juridique** : licences des bases, loi 09-08, déclaration CNDP ; licences Open Images (images seulement « listées » CC BY 2.0 par Google, sans garantie — sondage Flickr fait le 2026-12-08).
+4. **Avis juridique** : licences des bases, loi 09-08, déclaration CNDP ; licences Open Images (images seulement « listées » CC BY 2.0 par Google, sans garantie — sondage Flickr fait le 2026-12-08) ; comptes utilisateurs chez Google (Firebase Authentication), donc hors du Maroc : transfert de données à déclarer à la CNDP (ajouté le 2026-12-08).
 5. Seuil « sûr » de 0,7 et règle « pièce coupée au bord » (§3.1) : à régler sur des
    photos réelles.
 
