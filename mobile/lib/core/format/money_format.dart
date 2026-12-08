@@ -10,12 +10,6 @@ String formatMad(BuildContext context, double amount) {
   return AppLocalizations.of(context)!.amountMad(number.format(amount));
 }
 
-/// Pourcentage localisé (0.87 → « 87 % »).
-String formatPercent(BuildContext context, double ratio) {
-  final locale = Localizations.localeOf(context).languageCode;
-  return NumberFormat.percentPattern(locale).format(ratio);
-}
-
 /// Date courte localisée (« 5 déc. 2026 »).
 /// Au Maroc, l'arabe s'écrit avec les chiffres latins (comme les montants) :
 /// on désactive donc les chiffres arabes-orientaux (٢٠٢٦) pour la date.
