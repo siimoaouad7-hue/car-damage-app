@@ -44,7 +44,6 @@ app.add_middleware(
     allow_origin_regex=(
         settings.DEV_ORIGIN_REGEX if settings.ENVIRONMENT == "development" else None
     ),
-    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
