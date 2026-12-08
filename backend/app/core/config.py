@@ -21,6 +21,8 @@ class Settings(BaseSettings):
 
     ANTHROPIC_API_KEY: str
     CLAUDE_MODEL: str = "claude-sonnet-4-6"
+    # Messages à l'assistant par utilisateur et par jour (limite le coût de Claude).
+    CHAT_DAILY_LIMIT: int = 30
 
     # Ancien réglage (modèle de dégâts jamais livré) : conservé pour ne pas casser
     # un .env existant, mais plus utilisé.

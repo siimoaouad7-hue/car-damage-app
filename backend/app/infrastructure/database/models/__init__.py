@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, Column, String, Float, Boolean, DateTime, ForeignKey, Integer
+from sqlalchemy import JSON, Column, Date, String, Float, Boolean, DateTime, ForeignKey, Integer
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from uuid import uuid4
@@ -74,3 +74,12 @@ class ErrorReportModel(Base):
     photo_url = Column(String, nullable=True)      # seulement avec l'accord de l'utilisateur
     status = Column(String, nullable=False, default="pending")  # vérification humaine
     created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class ChatUsageModel(Base):
+    """Messages envoyés à l'assistant par utilisateur et par jour (plafond anti-abus)."""
+    __tablename__ = "chat_usage"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    day = Column(Date, primary_key=True)
+    count = Column(Integer, nullable=False, default=0)

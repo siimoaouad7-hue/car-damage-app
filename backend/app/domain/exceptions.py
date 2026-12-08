@@ -40,3 +40,7 @@ class InvalidReportError(DomainError):
     def __init__(self, code: str):
         super().__init__(code)
         self.code = code
+
+
+class ChatQuotaExceededError(DomainError):
+    """Plafond de messages à l'assistant atteint pour aujourd'hui."""

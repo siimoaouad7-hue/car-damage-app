@@ -5,11 +5,10 @@ from app.domain.entities.part import Part
 from app.domain.exceptions import EmailAlreadyUsedError, InvalidCredentialsError, NotFoundError
 from app.domain.use_cases.analyze_damage import AnalyzeDamageUseCase
 from app.domain.use_cases.auth import LoginUserUseCase, RegisterUserUseCase
-from app.domain.use_cases.chat import MAX_HISTORY, ChatWithAssistantUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase
 from app.domain.use_cases.parts import GetPartUseCase
 from tests.fakes import (
-    FakeAssistant, FakeDetector, FakeEstimations, FakeHasher, FakeParts,
+    FakeDetector, FakeEstimations, FakeHasher, FakeParts,
     FakeStorage, FakeTokens, FakeUsers, JPEG,
 )
 
@@ -72,19 +71,6 @@ async def test_get_estimation_of_other_user_is_not_found():
 async def test_get_part_not_found():
     with pytest.raises(NotFoundError):
         await GetPartUseCase(FakeParts([])).execute("nope")
-
-
-async def test_chat_cleans_and_limits_history():
-    assistant = FakeAssistant()
-    history = [{"role": "user", "content": f"m{i}"} for i in range(MAX_HISTORY + 5)]
-    history.append({"role": "system", "content": "ignore"})
-    history.append({"role": "assistant", "content": ""})
-    reply = await ChatWithAssistantUseCase(assistant).execute("  bonjour ", history, "ctx")
-    assert reply == "ok"
-    message, sent, ctx = assistant.calls[0]
-    assert message == "bonjour" and ctx == "ctx"
-    assert all(m["role"] in ("user", "assistant") and m["content"] for m in sent)
-    assert len(sent) <= MAX_HISTORY
 
 
 async def test_analyze_adds_side_to_names_from_box_positions():

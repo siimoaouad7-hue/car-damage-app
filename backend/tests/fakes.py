@@ -12,6 +12,7 @@ from app.domain.entities.estimation import Estimation
 from app.domain.entities.part import Part
 from app.domain.entities.user import User
 from app.domain.exceptions import InvalidTokenError
+from app.domain.repositories.chat_quota_repository import AbstractChatQuotaRepository
 from app.domain.repositories.estimation_repository import AbstractEstimationRepository
 from app.domain.repositories.part_repository import AbstractPartRepository
 from app.domain.repositories.user_repository import AbstractUserRepository
@@ -129,3 +130,15 @@ class FakeReports(AbstractErrorReportRepository):
 
     async def exists_for_estimation(self, estimation_id):
         return any(r.estimation_id == estimation_id for r in self.saved)
+
+
+class FakeQuota(AbstractChatQuotaRepository):
+    def __init__(self):
+        self.counts = {}
+
+    async def try_consume(self, user_id, day, limit):
+        key = (user_id, day)
+        if self.counts.get(key, 0) >= limit:
+            return False
+        self.counts[key] = self.counts.get(key, 0) + 1
+        return True

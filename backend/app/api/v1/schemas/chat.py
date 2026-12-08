@@ -14,7 +14,9 @@ class ChatTurn(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(max_length=CHAT_MESSAGE_MAX_LENGTH)
     history: List[ChatTurn] = Field(default=[], max_length=50)
-    estimation_context: Optional[str] = Field(default=None, max_length=8000)
+    # Seulement l'identifiant : le serveur relit l'estimation et écrit lui-même
+    # le contexte donné à l'assistant (jamais de texte libre venant de l'app).
+    estimation_id: Optional[str] = Field(default=None, max_length=64)
 
     @field_validator("message")
     @classmethod

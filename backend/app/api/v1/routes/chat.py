@@ -10,12 +10,13 @@ router = APIRouter()
 @router.post("/", response_model=ChatResponse)
 async def chat(
     request: ChatRequest,
-    _: str = Depends(get_current_user),  # réservé aux utilisateurs connectés (coût API)
+    user_id: str = Depends(get_current_user),  # réservé aux utilisateurs connectés (coût API)
     use_case: ChatWithAssistantUseCase = Depends(get_chat_use_case),
 ):
     reply = await use_case.execute(
+        user_id=user_id,
         message=request.message,
         history=[t.model_dump() for t in request.history],
-        estimation_context=request.estimation_context or "",
+        estimation_id=request.estimation_id,
     )
     return ChatResponse(reply=reply)

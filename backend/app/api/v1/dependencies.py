@@ -9,6 +9,7 @@ from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.container import Services
 from app.core.database import get_db
 from app.domain.exceptions import InvalidTokenError
@@ -18,6 +19,7 @@ from app.domain.use_cases.chat import ChatWithAssistantUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase, GetUserEstimationsUseCase
 from app.domain.use_cases.parts import GetPartUseCase, ListPartsUseCase
 from app.domain.use_cases.report_error import ReportEstimationErrorUseCase
+from app.infrastructure.database.chat_quota_repository import SqlChatQuotaRepository
 from app.infrastructure.database.error_report_repository import SqlErrorReportRepository
 from app.infrastructure.database.estimation_repository import SqlEstimationRepository
 from app.infrastructure.database.part_repository import SqlPartRepository
@@ -88,5 +90,12 @@ def get_part_use_case(db: AsyncSession = Depends(get_db)) -> GetPartUseCase:
 
 
 # ── Chat ──────────────────────────────────────────────────────────────────────
-def get_chat_use_case(s: Services = Depends(get_services)) -> ChatWithAssistantUseCase:
-    return ChatWithAssistantUseCase(s.assistant)
+def get_chat_use_case(
+    db: AsyncSession = Depends(get_db), s: Services = Depends(get_services)
+) -> ChatWithAssistantUseCase:
+    return ChatWithAssistantUseCase(
+        s.assistant,
+        SqlChatQuotaRepository(db),
+        GetEstimationUseCase(SqlEstimationRepository(db)),
+        settings.CHAT_DAILY_LIMIT,
+    )

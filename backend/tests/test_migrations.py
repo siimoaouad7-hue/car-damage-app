@@ -39,7 +39,9 @@ async def test_new_database_matches_the_models(engine):
 async def test_database_from_before_alembic_keeps_its_data(engine):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-        await conn.execute(text("ALTER TABLE parts DROP COLUMN name_en"))  # base ancienne
+        # Base ancienne : ni name_en, ni les tables ajoutées depuis (migrations > 0001).
+        await conn.execute(text("ALTER TABLE parts DROP COLUMN name_en"))
+        await conn.execute(text("DROP TABLE chat_usage"))
         await conn.execute(text(
             "INSERT INTO users (id, email, full_name, hashed_password) VALUES ('u1', 'a@b.ma', 'A', 'x')"
         ))

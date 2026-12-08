@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from app.core.validation import RULE_CODES
 from app.domain.exceptions import (
     AlreadyReportedError,
+    ChatQuotaExceededError,
     DomainError,
     EmailAlreadyUsedError,
     InvalidCredentialsError,
@@ -26,6 +27,7 @@ _STATUS = {
     InvalidTokenError: (401, "Token invalide"),
     NotFoundError: (404, "Ressource introuvable"),
     AlreadyReportedError: (409, "Estimation déjà signalée"),
+    ChatQuotaExceededError: (429, "Limite de messages atteinte pour aujourd'hui"),
 }
 
 
