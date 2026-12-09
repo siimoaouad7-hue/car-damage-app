@@ -12,16 +12,10 @@ normalisée ou lève FieldRuleError avec un code partagé avec l'app
 import re
 import unicodedata
 
-EMAIL_MAX_LENGTH = 254          # RFC 5321
-EMAIL_LOCAL_MAX_LENGTH = 64
 NAME_MIN_LENGTH = 2
 NAME_MAX_LENGTH = 50
 MOROCCO_DIAL_CODE = "+212"
 
-_EMAIL = re.compile(
-    r"^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*"
-    r"@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$"
-)
 _SPACES = re.compile(r"\s+")
 _MOROCCAN_PHONE = re.compile(r"^[567]\d{8}$")
 _NAME_EXTRA = set(" -'’")
@@ -31,7 +25,7 @@ _NAME_EXTRA = set(" -'’")
 RULE_CODES = frozenset({
     "required", "email_invalid", "email_too_long", "phone_invalid",
     "name_too_short", "name_too_long",
-    "name_invalid_chars", "otp_invalid",
+    "name_invalid_chars",
 })
 
 
@@ -48,17 +42,6 @@ def _is_name_char(ch: str) -> bool:
     # symboles et emojis.
     # Les signes combinants (voyelles courtes arabes, accents) sont permis.
     return ch.isalpha() or ch in _NAME_EXTRA or unicodedata.category(ch).startswith("M")
-
-
-def normalize_email(value: str) -> str:
-    v = value.strip().lower()
-    if not v:
-        raise FieldRuleError("required")
-    if len(v) > EMAIL_MAX_LENGTH:
-        raise FieldRuleError("email_too_long")
-    if not _EMAIL.match(v) or len(v.split("@")[0]) > EMAIL_LOCAL_MAX_LENGTH:
-        raise FieldRuleError("email_invalid")
-    return v
 
 
 def normalize_name(value: str) -> str:

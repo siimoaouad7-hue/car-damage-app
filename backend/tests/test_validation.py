@@ -18,26 +18,6 @@ def _code(fn, value):
     return e.value.code
 
 
-# ── Email ─────────────────────────────────────────────────────────────────
-@pytest.mark.parametrize("ok", ["ali@site.ma", " Ali.Ben@Gmail.COM ", "a+tag@sub.domaine.co"])
-def test_email_ok(ok):
-    assert v.normalize_email(ok) == ok.strip().lower()
-
-
-@pytest.mark.parametrize("bad", [
-    "ali", "ali@", "ali@site", "a li@site.ma", ".ali@site.ma", "a..li@site.ma",
-    "ali@-site.ma", "ali@site.m", "ali@@site.ma", "ali@site.123",
-])
-def test_email_invalid(bad):
-    assert _code(v.normalize_email, bad) == "email_invalid"
-
-
-def test_email_limits():
-    assert _code(v.normalize_email, "  ") == "required"
-    assert _code(v.normalize_email, "a" * 65 + "@site.ma") == "email_invalid"
-    assert _code(v.normalize_email, "a" * 250 + "@site.ma") == "email_too_long"
-
-
 # ── Nom ───────────────────────────────────────────────────────────────────
 @pytest.mark.parametrize("ok", ["Ali", "Jean-Pierre", "O'Brien", "Hélène Dubois", "محمد العلوي", "مُحَمَّد"])
 def test_name_ok(ok):

@@ -27,10 +27,6 @@ class Settings(BaseSettings):
     # Messages à l'assistant par utilisateur et par jour (limite le coût de Claude).
     CHAT_DAILY_LIMIT: int = 30
 
-    # Ancien réglage (modèle de dégâts jamais livré) : conservé pour ne pas casser
-    # un .env existant, mais plus utilisé.
-    YOLO_MODEL_PATH: str = ""
-
     # Détecteur de pièces : "auto" = YOLO si le modèle existe, sinon mock (repli) ;
     # "yolo" = YOLO obligatoire (erreur au démarrage s'il manque) ; "mock" = factice.
     DAMAGE_DETECTOR: Literal["auto", "yolo", "mock"] = "auto"
