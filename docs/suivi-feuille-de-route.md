@@ -44,8 +44,8 @@ l'ordre 2 → 4 → 5, une fois tes essais Firebase réussis.
   - Tests des cas limites (prix, filtres, rôles) : 127 tests serveur, 154 tests app.
 
 ## En attente de toi
-Voir `docs/questions.md` : essais Firebase, identifiant Android, SDK Android,
-Firebase pour Android, point 22, choix juridiques. Et ta validation des maquettes
+Voir `docs/questions.md` : essais Firebase, SDK Android,
+Firebase pour Android, relecture juridique. Et ta validation des maquettes
 de l'étape 3.
 
 ## Reste (dans l'ordre)

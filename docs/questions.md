@@ -12,10 +12,9 @@ la question ici avec ma recommandation, et je passe à la suite.
 
 ## Android (point 17)
 
-2. **Identifiant de l'app sur Google Play.** Le dossier Android utilise
-   `ma.mascan.car_damage_app`. Il ne pourra plus changer après la première
-   publication. *Recommandation :* `ma.mascan.app`, plus court et sans le nom
-   technique du dépôt. Dis-moi lequel tu gardes.
+2. ✅ **Identifiant de l'app sur Google Play : `ma.mascan.app`** (décidé le 9/12,
+   appliqué dans `mobile/android`). Il ne pourra plus changer après la première
+   publication.
 3. **SDK Android absent du PC.** Il faut installer Android Studio (gratuit, environ
    10 Go). *Recommandation :* l'installer quand tu voudras tester sur ton téléphone ;
    je te guiderai pas à pas.
@@ -26,7 +25,7 @@ la question ici avec ma recommandation, et je passe à la suite.
 
 ## Point 22 (« Material déprécié »)
 
-5. **Reporté, pas fait.** La migration automatique vers `material_ui` casse deux
+5. ✅ **Reporté (décidé le 9/12).** La migration automatique vers `material_ui` casse deux
    choses : les traductions générées par Flutter (`gen-l10n`) et `go_router`, qui
    utilisent encore l'ancien Material ; les transitions entre écrans auraient
    changé (changement visible). *Recommandation :* attendre que `go_router` et
@@ -35,7 +34,8 @@ la question ici avec ma recommandation, et je passe à la suite.
 
 ## Juridique
 
-6. Les choix marqués `[À DÉCIDER]` dans les brouillons : voir
+6. **Décidé le 9/12 : tu relis les brouillons, puis un juriste avant le lancement.**
+   Les choix marqués `[À DÉCIDER]` dans les brouillons : voir
    `docs/juridique/choix-a-trancher.md` (éditeur, âge minimum, réutilisation des
    photos, durées, tribunaux, **licence AGPL d'Ultralytics**, licence de la base
    des pièces).

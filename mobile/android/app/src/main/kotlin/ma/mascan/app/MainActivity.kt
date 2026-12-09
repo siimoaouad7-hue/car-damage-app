@@ -1,4 +1,4 @@
-package ma.mascan.car_damage_app
+package ma.mascan.app
 
 import io.flutter.embedding.android.FlutterActivity
 

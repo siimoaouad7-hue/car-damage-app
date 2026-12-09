@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "ma.mascan.car_damage_app"
+    namespace = "ma.mascan.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "ma.mascan.car_damage_app"
+        applicationId = "ma.mascan.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 23 // Firebase Authentication exige Android 6.0 au minimum
