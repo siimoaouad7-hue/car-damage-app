@@ -5,8 +5,11 @@ pydantic-settings==2.3.0
 sqlalchemy[asyncio]==2.0.30
 asyncpg==0.29.0
 alembic==1.13.1
-# Vérification des jetons de connexion Firebase.
-firebase-admin==7.8.0
+# Vérification des jetons de connexion Firebase (signature des clés publiques
+# de Google, sans clé de compte de service) ; les rôles sont dans notre base.
+google-auth==2.63.4
+cachecontrol==0.15.0
+requests==2.34.2
 python-multipart==0.0.9
 # Détection des pièces (YOLOv8). PyTorch avec CUDA 12.8 (GPU NVIDIA) :
 #   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128

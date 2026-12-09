@@ -26,9 +26,9 @@ Cible finale : téléphone (Android / iOS). Flutter Web sert seulement à tester
   Toujours utiliser ce chemin dans les commandes shell.
 - Mobile : Flutter, flutter_bloc, go_router, Dio, get_it
 - Backend : FastAPI, SQLAlchemy async, YOLOv8 (ultralytics), Cloudinary, API Claude (chat)
-- Authentification : Firebase Authentication (vérification email + OTP SMS).
+- Authentification : Firebase Authentication (e-mail vérifié + Google).
   Le mobile s'authentifie avec Firebase ; le backend vérifie le Firebase ID token
-  (firebase-admin) et crée/retrouve l'utilisateur dans sa base.
+  (google-auth, clés publiques de Google) et crée/retrouve l'utilisateur dans sa base.
   Ce choix est caché derrière l'interface AuthRepository : on doit pouvoir le remplacer
   sans toucher aux écrans ni aux use cases.
 - Langues : flutter_localizations + gen-l10n, fichiers ARB dans mobile/lib/l10n/
