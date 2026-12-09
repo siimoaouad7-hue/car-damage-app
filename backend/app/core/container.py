@@ -42,9 +42,12 @@ def build_services(settings: Settings) -> Services:
             settings.CLOUDINARY_API_SECRET,
         )
 
-    if settings.ANTHROPIC_API_KEY in _PLACEHOLDERS:
+    if settings.IA_CHATBOT == "ollama":
+        from app.infrastructure.ai.ollama_assistant import OllamaChatAssistant
+        assistant: ChatAssistant = OllamaChatAssistant(settings.OLLAMA_URL, settings.OLLAMA_MODEL)
+    elif settings.ANTHROPIC_API_KEY in _PLACEHOLDERS:
         from app.infrastructure.ai.mock_assistant import MockChatAssistant
-        assistant: ChatAssistant = MockChatAssistant()
+        assistant = MockChatAssistant()
     else:
         from app.infrastructure.ai.claude_assistant import ClaudeChatAssistant
         assistant = ClaudeChatAssistant(settings.ANTHROPIC_API_KEY, settings.CLAUDE_MODEL)

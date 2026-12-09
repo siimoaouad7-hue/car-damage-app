@@ -1,4 +1,5 @@
 """Assistant : contexte écrit par le serveur et plafond de messages par jour."""
+import json
 from datetime import date, datetime
 
 import pytest
@@ -99,6 +100,43 @@ def test_langue_refusee_si_inconnue():
 
 
 def test_consigne_de_langue_dans_le_prompt_claude():
-    from app.infrastructure.ai.claude_assistant import LANGUAGE_RULES
+    from app.infrastructure.ai.prompt import LANGUAGE_RULES
 
     assert set(LANGUAGE_RULES) == {"fr", "ar", "en"}
+
+
+async def test_ollama_envoie_consigne_historique_et_message(monkeypatch):
+    import httpx
+
+    from app.infrastructure.ai.ollama_assistant import OllamaChatAssistant
+
+    sent = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent["url"], sent["body"] = str(request.url), json.loads(request.content)
+        return httpx.Response(200, json={"message": {"role": "assistant", "content": "مرحبا"}})
+
+    real = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handler), **kw))
+    answer = await OllamaChatAssistant("http://localhost:11434/", "qwen2.5:7b").reply(
+        "صدام؟", [{"role": "user", "content": "avant"}], "Pare-choc : 2500 MAD", language="ar")
+    assert answer == "مرحبا"
+    assert sent["url"] == "http://localhost:11434/api/chat"
+    body = sent["body"]
+    assert body["model"] == "qwen2.5:7b" and body["stream"] is False
+    assert body["messages"][0]["role"] == "system" and "arabe" in body["messages"][0]["content"]
+    assert "2500 MAD" in body["messages"][0]["content"]
+    assert [m["content"] for m in body["messages"][1:]] == ["avant", "صدام؟"]
+
+
+def test_ia_chatbot_choisit_le_fournisseur():
+    from app.core.config import Settings
+    from app.core.container import build_services
+    from app.infrastructure.ai.mock_assistant import MockChatAssistant
+    from app.infrastructure.ai.ollama_assistant import OllamaChatAssistant
+
+    base = dict(DATABASE_URL="sqlite://", CLOUDINARY_CLOUD_NAME="x", CLOUDINARY_API_KEY="",
+                CLOUDINARY_API_SECRET="", DAMAGE_DETECTOR="mock", _env_file=None)
+    assert isinstance(build_services(Settings(**base)).assistant, OllamaChatAssistant)  # par défaut
+    claude_sans_cle = Settings(**base, IA_CHATBOT="claude", ANTHROPIC_API_KEY="")
+    assert isinstance(build_services(claude_sans_cle).assistant, MockChatAssistant)

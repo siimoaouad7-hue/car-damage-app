@@ -18,7 +18,11 @@ class Settings(BaseSettings):
     CLOUDINARY_API_KEY: str
     CLOUDINARY_API_SECRET: str
 
-    ANTHROPIC_API_KEY: str
+    # Assistant : "ollama" (gratuit, local, pour le développement) ou "claude".
+    IA_CHATBOT: Literal["ollama", "claude"] = "ollama"
+    OLLAMA_URL: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = "qwen2.5:7b"
+    ANTHROPIC_API_KEY: str = ""
     CLAUDE_MODEL: str = "claude-sonnet-4-6"
     # Messages à l'assistant par utilisateur et par jour (limite le coût de Claude).
     CHAT_DAILY_LIMIT: int = 30
