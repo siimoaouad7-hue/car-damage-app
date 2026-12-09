@@ -76,8 +76,8 @@ void main() {
     await t.tap(find.text('Garage Al Amal'));
     await t.pump();
     await t.pump(const Duration(seconds: 2));
-    expect(find.text('⁦45 rue des Palmiers, Gauthier, Casablanca⁩'), findsOneWidget);
-    expect(find.text('⁦09:00 – 18:30⁩'), findsOneWidget);
+    expect(find.text('\u206645 rue des Palmiers, Gauthier, Casablanca\u2069'), findsOneWidget);
+    expect(find.text('\u206609:00 – 18:30\u2069'), findsOneWidget);
     expect(find.text('Envoyez votre estimation au garage avant de venir.'), findsOneWidget);
     await t.tap(find.byTooltip('Retour'));
     await t.pump();

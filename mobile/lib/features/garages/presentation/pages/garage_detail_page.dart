@@ -45,7 +45,7 @@ class GarageDetailPage extends StatelessWidget {
             Text('${specialtyLabel(l, g.specialty)} · ★ $rating · ${formatKm(context, g.distanceKm)}',
                 style: MsText.label(context)),
             // Adresse en lettres latines : isolée de gauche à droite (sinon « … Casablanca 45 » en arabe).
-            Text('⁦${g.address}⁩', style: MsText.body(context)),
+            Text('\u2066${g.address}\u2069', style: MsText.body(context)),
             const SizedBox(height: MsSize.md),
             Align(alignment: AlignmentDirectional.centerStart, child: _OpenBadge(garage: g)),
             const SizedBox(height: MsSize.xl),
@@ -124,7 +124,7 @@ class _HoursRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: MsSize.xs),
         child: Row(children: [
           Expanded(child: Text(day, style: MsText.body(context))),
-          Text('⁦$hours⁩', style: MsText.label(context, color: MsColors.black)),
+          Text('\u2066$hours\u2069', style: MsText.label(context, color: MsColors.black)),
         ]),
       );
 }
