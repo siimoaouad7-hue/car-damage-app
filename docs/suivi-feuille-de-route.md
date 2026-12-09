@@ -15,9 +15,10 @@ seulement si tout passe. Les numéros renvoient à l'audit trié du 8/12
 | 2 — Firebase | `claude/etape2-firebase` | Code fait, configuré pour le web. Attend tes 3 essais avant fusion. |
 | 4 — Juridique | `claude/etape4-juridique` | Fait. |
 | 5 — Points 🟠 et ajouts du 9/12 | `claude/etape5-points-orange` | Fait (sauf 22, reporté). |
+| 6 — Test global, bugs Firebase, Ollama | `claude/etape6-test-global` | Fait ; attend ton essai réel de 2 minutes. |
 
 Rien n'est encore fusionné dans `main` depuis le lot 1 : la fusion se fera dans
-l'ordre 2 → 4 → 5, une fois tes essais Firebase réussis.
+l'ordre 2 → 4 → 5 → 6, une fois tes essais Firebase réussis.
 
 ## Fait
 - Lot 1 de l'audit : 3, 21, 12, 4, 2, et 18 (gris #716E67). Fusionné dans `main`.
@@ -42,6 +43,12 @@ l'ordre 2 → 4 → 5, une fois tes essais Firebase réussis.
   - Guide de collecte des photos d'Oujda : `docs/data/guide-collecte-oujda.md`.
   - Document d'architecture pour le PFE : `docs/rapport/architecture.md`.
   - Tests des cas limites (prix, filtres, rôles) : 127 tests serveur, 154 tests app.
+
+- 9/12 après-midi (étape 6) :
+  - Émulateur Firebase local + parcours complet automatique : 11 étapes sur 11 OK.
+  - Bug « vérification d'e-mail » : plus d'erreur avalée (message + console).
+  - Bug Google : code d'erreur journalisé ; fenêtre gardée (recommandation Firebase).
+  - Assistant : Ollama `qwen2.5:7b` par défaut (`IA_CHATBOT=ollama`), Claude en option.
 
 ## En attente de toi
 Voir `docs/questions.md` : essais Firebase, SDK Android,
