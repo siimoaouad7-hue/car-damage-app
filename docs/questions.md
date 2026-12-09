@@ -5,10 +5,28 @@ la question ici avec ma recommandation, et je passe à la suite.
 
 ## Firebase et comptes
 
-1. **Tes 3 essais Firebase** (inscription par e-mail, Google, mot de passe oublié) sur
-   http://localhost:8765. Sans eux, l'étape 2 n'est pas fusionnée dans `main`.
+1. **Ton essai réel de 2 minutes (Google + ton e-mail).** Tout le parcours a été
+   testé automatiquement le 9/12 avec l'émulateur Firebase (faux comptes) : les
+   11 étapes passent (inscription, lien, scan, neuf / occasion, garagistes,
+   historique, assistant Ollama, arabe, Google). Il reste à vérifier le **vrai**
+   Firebase, ce que seul ton compte peut faire.
+   - Avant : ferme la fenêtre du serveur MaScan (port 8000, il tourne encore
+     l'ancien code), puis lance `start_mascan.bat -Rebuild` sur la branche
+     `claude/etape6-test-global`.
+   - Pendant : touche F12 → onglet Console. En cas d'échec, une ligne
+     `[auth] ...` donne la cause exacte (code Firebase ou erreur du serveur).
+   - **Google : fais l'essai dans Edge ou Chrome, pas dans Brave.** Brave bloque
+     le stockage tiers, ce qui peut faire échouer la fenêtre Google en silence
+     (hypothèse la plus probable, pas encore prouvée).
+   - Si Google échoue quand même avec `popup-closed-by-user` : *recommandation*,
+     servir `/__/auth/` depuis notre propre adresse (option 3 de Firebase). Il
+     faut alors ajouter `http://localhost:8765/__/auth/handler` dans les
+     « URI de redirection autorisés » du client OAuth (Google Cloud, ton compte).
+   - Pourquoi pas la redirection : Firebase la déconseille sur les navigateurs
+     qui bloquent le stockage tiers ; elle y échoue aussi, et sur `localhost`
+     l'adresse de connexion (`firebaseapp.com`) est toujours « tierce ».
    Profites-en pour regarder Réglages → « Crédits et licences » et « Supprimer mon
-   compte » (branche `claude/etape4-juridique`).
+   compte ».
 
 ## Android (point 17)
 
