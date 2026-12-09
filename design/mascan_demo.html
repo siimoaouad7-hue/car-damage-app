@@ -1,0 +1,3120 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaScan — Démonstration UI/UX Interactive (26 Écrans)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — RÈGLE 60 / 30 / 10 & GRILLE 8 PX
+       ========================================================================== */
+    :root {
+      /* 60 % — Fonds */
+      --bg-dark: #0B0B0C;
+      --bg-light: #F6F6F4;
+
+      /* 30 % — Surfaces & Textes */
+      --surface: #FFFFFF;
+      --text-primary: #0B0B0C;
+      --text-secondary: #55534E;
+      --text-muted: #716E67;
+      --border-subtle: rgba(11, 11, 12, 0.09);
+      --border-strong: rgba(11, 11, 12, 0.18);
+
+      /* 10 % max — Accents fonctionnels stricts */
+      --gold-dark-bg: #D4AF37;   /* Uniquement sur #0B0B0C ou sur photo */
+      --gold-light-bg: #8A6D1A;  /* Uniquement texte / trait sur #F6F6F4 ou #FFFFFF */
+      --valid-green: #1E7A4C;    /* Uniquement « validé » / « vérifié » */
+      --damage-red: #9A2C14;     /* Uniquement dégâts / alertes */
+      --damage-bg: #FBE7E1;
+
+      /* Typographie */
+      --font-fr: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: 'IBM Plex Sans Arabic', sans-serif;
+
+      /* Rayons & Élévation */
+      --radius-card: 16px;
+      --radius-input: 12px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 2px 10px rgba(11, 11, 12, 0.03);
+      --shadow-float: 0 8px 24px rgba(11, 11, 12, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-fr);
+      background-color: #EAEAE6;
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       BARRE DE NAVIGATION SUPÉRIEURE DE LA DÉMO (4 ONGLETS + OUTILS)
+       ========================================================================== */
+    .demo-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(246, 246, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .demo-brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-dark);
+      color: var(--gold-dark-bg);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .demo-brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .demo-brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .demo-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ECECE8;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+    }
+
+    .demo-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-fr);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 36px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .demo-tab.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-tool-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-fr);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .demo-tool-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       CONTENEUR DE GALERIE DES TÉLÉPHONES (390 × 844 PX)
+       ========================================================================== */
+    .stage-wrapper {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light-bg);
+    }
+
+    .section-title {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(390px, 390px));
+      justify-content: center;
+      gap: 40px 32px;
+    }
+
+    .phone-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phone-unit.hidden-part {
+      display: none;
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      border-radius: 44px;
+      background: var(--bg-light);
+      color: var(--text-primary);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 8px solid #1C1C1E;
+      box-shadow: 0 24px 60px rgba(11, 11, 12, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .phone-frame.focused-screen {
+      box-shadow: 0 0 0 3px var(--gold-dark-bg), 0 24px 60px rgba(11, 11, 12, 0.2);
+    }
+
+    .phone-frame.theme-dark {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .phone-caption {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .phone-caption strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       BARRE D'ÉTAT IPHONE & ZONES SÛRES
+       ========================================================================== */
+    .ios-statusbar {
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .theme-dark .ios-statusbar {
+      color: #FFFFFF;
+    }
+
+    .ios-notch {
+      width: 112px;
+      height: 24px;
+      background: #000000;
+      border-radius: 999px;
+    }
+
+    .ios-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ios-home-indicator {
+      height: 24px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .ios-home-bar {
+      width: 134px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(11, 11, 12, 0.24);
+    }
+
+    .theme-dark .ios-home-bar {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    /* ==========================================================================
+       CONTENU D'ÉCRAN & GRILLE 8 PX
+       ========================================================================== */
+    .screen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: none;
+    }
+
+    .screen-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .theme-dark .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* Typographie stricte */
+    .t-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .t-subtitle {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+    }
+
+    .t-body {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 400;
+    }
+
+    .t-caption {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .t-kicker {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gold-text-light {
+      color: var(--gold-light-bg);
+      font-weight: 600;
+    }
+
+    .gold-text-dark {
+      color: var(--gold-dark-bg);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       CARTES, BOUTONS PILULE (54 PX), CHAMPS & CASES À COCHER
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      width: 100%;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 54px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      font-family: var(--font-fr);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .theme-dark .btn-primary {
+      background: #FFFFFF;
+      color: var(--bg-dark);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 54px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-fr);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .theme-dark .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .btn-valid {
+      width: 100%;
+      height: 54px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--valid-green);
+      color: #FFFFFF;
+      font-family: var(--font-fr);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-valid:active {
+      transform: scale(0.98);
+    }
+
+    .btn-danger-outline {
+      width: 100%;
+      height: 54px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(154, 44, 20, 0.3);
+      background: var(--damage-bg);
+      color: var(--damage-red);
+      font-family: var(--font-fr);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-fr);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Champs de formulaire */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input-box {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: var(--radius-input);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      font-family: var(--font-fr);
+      font-size: 15px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-box:focus {
+      border-color: var(--bg-dark);
+      box-shadow: 0 0 0 3px rgba(11, 11, 12, 0.06);
+    }
+
+    .textarea-box {
+      width: 100%;
+      min-height: 84px;
+      padding: 12px 16px;
+      border-radius: var(--radius-input);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      font-family: var(--font-fr);
+      font-size: 15px;
+      color: var(--text-primary);
+      resize: none;
+      outline: none;
+    }
+
+    .textarea-box:focus {
+      border-color: var(--bg-dark);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--damage-red);
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* Case à cocher dorée */
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 4px 0;
+    }
+
+    .gold-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gold-checkbox.checked {
+      background: var(--gold-light-bg);
+      border-color: var(--gold-light-bg);
+      color: #FFFFFF;
+    }
+
+    .inline-link {
+      color: var(--text-primary);
+      text-decoration: underline;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       BADGES (VERT VALIDÉ / ROUGE DÉGÂTS / NEUTRE)
+       ========================================================================== */
+    .badge-valid {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 122, 76, 0.1);
+      color: var(--valid-green);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-damage {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--damage-bg);
+      color: var(--damage-red);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-neutral {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 11, 12, 0.06);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       TRAITEMENT UNIQUE DES PHOTOS + VISEUR 4 COINS DORÉS
+       ========================================================================== */
+    .photo-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      background: #141416;
+    }
+
+    .photo-box.fullscreen {
+      border-radius: 0;
+    }
+
+    .mascan-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* Traitement unique : ton chaud légèrement désaturé, contraste doux */
+      filter: sepia(0.12) saturate(0.88) contrast(0.96) brightness(0.94);
+    }
+
+    /* Léger vignettage sombre + voile noir en bas pour lisibilité texte */
+    .photo-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, transparent 52%, rgba(11, 11, 12, 0.42) 100%),
+        linear-gradient(to top, rgba(11, 11, 12, 0.78) 0%, rgba(11, 11, 12, 0.15) 45%, transparent 100%);
+    }
+
+    /* Viseur 4 coins dorés (élément signature) */
+    .viewfinder-corners {
+      position: absolute;
+      inset: 16px;
+      pointer-events: none;
+      transition: inset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .viewfinder-corners.tight {
+      inset: 34px 28px;
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--gold-dark-bg);
+      border-style: solid;
+    }
+
+    .vf-tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 4px; }
+    .vf-tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 4px; }
+    .vf-bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 4px; }
+    .vf-br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 4px; }
+
+    /* Zones abîmées entourées en rouge fin */
+    .damage-zone-ring {
+      position: absolute;
+      border: 1.5px solid var(--damage-red);
+      background: rgba(251, 231, 225, 0.22);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Points dorés interactifs (Écran 12 & 26) */
+    .gold-pin {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      margin-top: -10px;
+      border-radius: 50%;
+      background: var(--gold-dark-bg);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(11, 11, 12, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--bg-dark);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       ÉCRAN 1 — INTRO CINÉMATIQUE DE 5 SECONDES
+       ========================================================================== */
+    .intro-stage {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .intro-photo-frame {
+      position: absolute;
+      inset: 96px 24px 230px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .intro-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.12) saturate(0.88) contrast(0.96) brightness(0.9);
+      opacity: 0;
+      transform: scale(1);
+    }
+
+    .intro-stage.playing .intro-photo-img {
+      animation: introPhotoFadeKenBurns 4s ease-out 1s forwards;
+    }
+
+    .intro-stage.instant .intro-photo-img {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    @keyframes introPhotoFadeKenBurns {
+      0% { opacity: 0; transform: scale(1); }
+      25% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1.07); }
+    }
+
+    /* Dessin trait par trait des 4 coins dorés à 0.3s */
+    .intro-corners {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .intro-corner-svg {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+    }
+
+    .intro-corner-svg path {
+      fill: none;
+      stroke: var(--gold-dark-bg);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+    }
+
+    .intro-stage.playing .intro-corner-svg path {
+      animation: drawCorner 0.7s ease-out 0.3s forwards;
+    }
+
+    .intro-stage.instant .intro-corner-svg path {
+      stroke-dashoffset: 0;
+    }
+
+    @keyframes drawCorner {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Ligne dorée de scan à 2.0s */
+    .intro-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-dark-bg) 50%, transparent 100%);
+      box-shadow: 0 0 12px var(--gold-dark-bg);
+      opacity: 0;
+      z-index: 5;
+    }
+
+    .intro-stage.playing .intro-scanline {
+      animation: scanSweep 1.2s ease-in-out 2s forwards;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 6%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 94%; opacity: 0; }
+    }
+
+    /* Logo + phrase à 3.0s */
+    .intro-copy {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .intro-stage.playing .intro-copy {
+      animation: fadeUpIntro 0.7s ease-out 3s forwards;
+    }
+
+    .intro-stage.instant .intro-copy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bouton Commencer à 4.0s */
+    .intro-cta-wrap {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .intro-stage.playing .intro-cta-wrap {
+      animation: fadeUpIntro 0.7s ease-out 4s forwards;
+    }
+
+    .intro-stage.instant .intro-cta-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUpIntro {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Barre de scan continue sur Écran 10 */
+    .live-scanline {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark-bg), transparent);
+      animation: continuousScan 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes continuousScan {
+      0% { top: 20%; }
+      100% { top: 80%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-photo-img { opacity: 1 !important; transform: none !important; animation: none !important; }
+      .intro-corner-svg path { stroke-dashoffset: 0 !important; animation: none !important; }
+      .intro-scanline, .live-scanline { display: none !important; }
+      .intro-copy, .intro-cta-wrap { opacity: 1 !important; transform: none !important; animation: none !important; }
+    }
+
+    /* ==========================================================================
+       BARRES DE NAVIGATION INFÉRIEURES (CLIENT & GARAGISTE)
+       ========================================================================== */
+    .bottom-nav {
+      height: 64px;
+      background: var(--surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 56px;
+      min-height: 48px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: var(--font-fr);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .nav-item.active {
+      color: var(--gold-light-bg);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       ÉTATS UI (CHARGEMENT SQUELETTE, VIDE, ERREUR, SUCCÈS)
+       ========================================================================== */
+    .skeleton-line {
+      background: linear-gradient(90deg, #ECECE8 25%, #E2E2DD 50%, #ECECE8 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .state-banner {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .state-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: var(--font-fr);
+    }
+
+    .state-pill.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    /* ==========================================================================
+       CARTE SCHÉMATIQUE D'OUJDA (ÉCRANS 13, 18, 25)
+       ========================================================================== */
+    .oujda-map {
+      position: relative;
+      height: 164px;
+      border-radius: var(--radius-card);
+      background: #ECECE7;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .map-pin-marker {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-float);
+      cursor: pointer;
+    }
+
+    .map-pin-marker.verified {
+      border: 1.5px solid var(--valid-green);
+    }
+
+    /* ==========================================================================
+       BULLE ARABE RTL (ÉCRAN 15)
+       ========================================================================== */
+    .rtl-arabic {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-ar);
+      line-height: 24px;
+    }
+
+    /* ==========================================================================
+       MODALE DE CHARGEMENT DES 4 PHOTOS LOCALES
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 11, 12, 0.55);
+      display: none;
+      place-items: center;
+      z-index: 2000;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-float);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE SUPÉRIEURE DE NAVIGATION DES 4 PARTIES -->
+  <header class="demo-topbar">
+    <div class="demo-brand">
+      <div class="demo-brand-mark">M</div>
+      <div>
+        <div class="demo-brand-title">MaScan — Prototype Interactif Complet</div>
+        <div class="demo-brand-sub">26 écrans · Cadres 390 × 844 px · Grille 8 px · Règle 60/30/10</div>
+      </div>
+    </div>
+
+    <nav class="demo-tabs" aria-label="Parties de l'application">
+      <button class="demo-tab active" data-part="all" onclick="filterPart('all', this)">Tous (26)</button>
+      <button class="demo-tab" data-part="commun" onclick="filterPart('commun', this)">Commun (1–7)</button>
+      <button class="demo-tab" data-part="client" onclick="filterPart('client', this)">Client (8–17)</button>
+      <button class="demo-tab" data-part="garagiste" onclick="filterPart('garagiste', this)">Garagiste (18–23)</button>
+      <button class="demo-tab" data-part="admin" onclick="filterPart('admin', this)">Admin (24–26)</button>
+    </nav>
+
+    <div class="demo-actions">
+      <button class="demo-tool-btn" onclick="openPhotoModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Injecter mes 4 photos
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker" id="current-part-kicker">Vue d'ensemble</div>
+        <h1 class="section-title" id="current-part-title">Les 26 écrans de l'application MaScan</h1>
+      </div>
+      <div class="t-caption">Cliquez sur les boutons dans chaque téléphone pour naviguer entre les écrans.</div>
+    </div>
+
+    <div class="phones-grid" id="phones-grid">
+
+      <!-- ======================================================================
+           PARTIE 1 — COMMUN (ÉCRANS 1 À 7)
+           ====================================================================== -->
+
+      <!-- ÉCRAN 1 : INTRO ANIMÉE -->
+      <div class="phone-unit" data-part="commun" id="unit-1">
+        <div class="phone-frame theme-dark" id="screen-1">
+          <div class="intro-stage playing" id="intro-stage">
+            <div class="ios-statusbar">
+              <span>9:41</span>
+              <div class="ios-notch"></div>
+              <div class="ios-icons">
+                <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+                <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+
+            <!-- Bouton Passer en haut à droite dès la 1ère seconde -->
+            <div style="padding: 8px 24px 0; display:flex; justify-content:flex-end; z-index:15;">
+              <button class="link-btn" style="color:rgba(255,255,255,0.75); text-decoration:none; font-size:13px;" onclick="skipIntroToWelcome()">Passer</button>
+            </div>
+
+            <!-- Cadre central avec les 4 coins dorés dessinés à 0.3s + intro-atelier à 1.0s + scan à 2.0s -->
+            <div class="intro-photo-frame">
+              <img class="intro-photo-img" data-asset="intro-atelier" alt="Atelier automobile MaScan" />
+              <div class="photo-vignette"></div>
+              <div class="intro-scanline"></div>
+              <div class="intro-corners">
+                <svg class="intro-corner-svg" style="top:12px; left:12px;" viewBox="0 0 32 32"><path d="M2 24V4a2 2 0 0 1 2-2h20"/></svg>
+                <svg class="intro-corner-svg" style="top:12px; right:12px;" viewBox="0 0 32 32"><path d="M8 2h20a2 2 0 0 1 2 2v20"/></svg>
+                <svg class="intro-corner-svg" style="bottom:12px; left:12px;" viewBox="0 0 32 32"><path d="M2 8v20a2 2 0 0 0 2 2h20"/></svg>
+                <svg class="intro-corner-svg" style="bottom:12px; right:12px;" viewBox="0 0 32 32"><path d="M30 8v20a2 2 0 0 1-2 2H8"/></svg>
+              </div>
+            </div>
+
+            <!-- Bas : Logo + Slogan (3.0s) et Bouton Commencer (4.0s) -->
+            <div style="padding: 0 24px 8px; z-index:15; display:flex; flex-direction:column; gap:20px;">
+              <div class="intro-copy" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div style="width:28px; height:28px; border:1.5px solid #D4AF37; border-radius:6px; display:grid; place-items:center; color:#D4AF37; font-weight:600; font-size:14px;">M</div>
+                  <span style="font-size:20px; font-weight:600; letter-spacing:-0.01em; color:#FFFFFF;">MaScan</span>
+                </div>
+                <p class="t-title" style="color:#FFFFFF;">Votre réparation, estimée en un instant</p>
+              </div>
+
+              <div class="intro-cta-wrap">
+                <button class="btn-primary" onclick="completeIntro()">Commencer</button>
+              </div>
+            </div>
+
+            <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <div class="phone-caption"><strong>1. Intro animée</strong> — Ouverture 5 s</div>
+          <button class="demo-tool-btn" onclick="replayIntro()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Rejouer l'intro
+          </button>
+        </div>
+      </div>
+
+      <!-- ÉCRAN 2 : BIENVENUE -->
+      <div class="phone-unit" data-part="commun" id="unit-2">
+        <div class="phone-frame theme-dark" id="screen-2">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="screen-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="gold-text-dark" style="font-size:16px;">MaScan</span>
+                </div>
+                <span class="t-caption" style="color:rgba(255,255,255,0.6);">Oujda · Maroc</span>
+              </div>
+
+              <div class="photo-box" style="height:290px;">
+                <img class="mascan-photo" data-asset="bienvenue-mecanicien" alt="Mécanicien expert MaScan" />
+                <div class="photo-vignette"></div>
+                <div class="viewfinder-corners">
+                  <div class="vf-corner vf-tl"></div>
+                  <div class="vf-corner vf-tr"></div>
+                  <div class="vf-corner vf-bl"></div>
+                  <div class="vf-corner vf-br"></div>
+                </div>
+                <div style="position:absolute; left:16px; right:16px; bottom:16px;">
+                  <span class="t-caption" style="color:#D4AF37; font-weight:600;">Diagnostic &amp; Réseau vérifié</span>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <h2 class="t-title" style="color:#FFFFFF;">Bienvenue sur MaScan</h2>
+                <p class="t-body" style="color:rgba(255,255,255,0.72);">Choisissez votre profil pour accéder à l'estimation des dégâts ou gérer votre atelier.</p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn-primary" onclick="selectRoleAndGo('client')">Je suis un particulier</button>
+              <button class="btn-secondary" onclick="selectRoleAndGo('garagiste')">Je suis un garagiste</button>
+              <div style="text-align:center;">
+                <button class="link-btn" style="color:rgba(255,255,255,0.75);" onclick="goToScreen(6)">Déjà inscrit ? Se connecter</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>2. Bienvenue</strong> — Choix du profil</div>
+      </div>
+
+      <!-- ÉCRAN 3 : INSCRIPTION -->
+      <div class="phone-unit" data-part="commun" id="unit-3">
+        <div class="phone-frame" id="screen-3">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(2)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="badge-neutral" id="signup-role-badge">Compte Particulier</span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <h2 class="t-title">Créer un compte</h2>
+              <p class="t-caption">Renseignez vos informations pour sauvegarder vos estimations.</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="field-group">
+                <label class="field-label" for="reg-name">Nom complet</label>
+                <input class="input-box" id="reg-name" type="text" value="Youssef Bennani" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="reg-email">Adresse e-mail</label>
+                <input class="input-box" id="reg-email" type="email" value="youssef.bennani@gmail.com" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="reg-pass">Mot de passe</label>
+                <input class="input-box" id="reg-pass" type="password" value="••••••••••••" />
+              </div>
+            </div>
+
+            <!-- Case à cocher dorée -->
+            <div class="checkbox-row" onclick="toggleSignupConsent()">
+              <div class="gold-checkbox" id="signup-checkbox" role="checkbox" aria-checked="false" tabindex="0">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <div class="t-caption" style="color:var(--text-primary);">
+                J'accepte les <span class="inline-link" onclick="event.stopPropagation(); goToScreen(4)">Conditions d'utilisation</span> et la <span class="inline-link" onclick="event.stopPropagation(); goToScreen(4)">Politique de confidentialité</span>.
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:auto;">
+              <button class="btn-primary" id="btn-create-account" disabled onclick="submitSignup()">Créer mon compte</button>
+              <button class="btn-secondary" onclick="goToScreen(5)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                Continuer avec Google
+              </button>
+              <div style="text-align:center;">
+                <button class="link-btn" onclick="goToScreen(6)">J'ai déjà un compte · Se connecter</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>3. Inscription</strong> — Validation CGU dorée</div>
+      </div>
+
+      <!-- ÉCRAN 4 : LECTURE DES CONDITIONS D'UTILISATION -->
+      <div class="phone-unit" data-part="commun" id="unit-4">
+        <div class="phone-frame" id="screen-4">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(3)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="t-kicker">Mentions légales · Maroc</span>
+            </div>
+
+            <h2 class="t-title">Conditions d'utilisation</h2>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+              <div>
+                <div class="t-subtitle" style="margin-bottom:4px;">1. Objet du service MaScan</div>
+                <p class="t-caption">MaScan fournit une estimation indicative des réparations de carrosserie au Maroc à partir des photographies transmises par l'utilisateur. Cette estimation ne remplace pas une expertise physique en atelier.</p>
+              </div>
+              <div class="divider"></div>
+              <div>
+                <div class="t-subtitle" style="margin-bottom:4px;">2. Garagistes vérifiés</div>
+                <p class="t-caption">Chaque atelier partenaire fait l'objet d'un contrôle manuel de son identifiant commun de l'entreprise (ICE), de sa localisation et de ses installations avant toute publication sur la plateforme.</p>
+              </div>
+              <div class="divider"></div>
+              <div>
+                <div class="t-subtitle" style="margin-bottom:4px;">3. Protection des données (Loi 09-08)</div>
+                <p class="t-caption">Conformément à la loi marocaine n° 09-08, vos photographies de véhicule et données personnelles sont utilisées exclusivement pour le diagnostic et le chiffrage auprès des garages sélectionnés.</p>
+              </div>
+              <div class="divider"></div>
+              <div>
+                <div class="t-subtitle" style="margin-bottom:4px;">4. Suppression du compte</div>
+                <p class="t-caption">Vous pouvez demander la suppression définitive de votre compte et de l'historique de vos scans à tout moment depuis l'écran Profil.</p>
+              </div>
+            </div>
+
+            <button class="btn-secondary" onclick="goToScreen(3)">Retour à l'inscription</button>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>4. Conditions d'utilisation</strong> — Lecture</div>
+      </div>
+
+      <!-- ÉCRAN 5 : ACCORD APRÈS CONNEXION GOOGLE -->
+      <div class="phone-unit" data-part="commun" id="unit-5">
+        <div class="phone-frame" id="screen-5">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="screen-header">
+                <button class="icon-btn" aria-label="Retour" onclick="goToScreen(3)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="t-kicker">Compte Google lié</span>
+              </div>
+
+              <h2 class="t-title">Finalisez votre accès</h2>
+              <p class="t-body" style="color:var(--text-secondary);">Votre compte Google est prêt. Veuillez confirmer votre accord avant d'accéder à MaScan.</p>
+
+              <div class="card" style="display:flex; align-items:center; gap:12px;">
+                <div style="width:44px; height:44px; border-radius:999px; background:var(--bg-light); border:1px solid var(--border-subtle); display:grid; place-items:center; font-weight:600;">YB</div>
+                <div>
+                  <div class="t-subtitle">Youssef Bennani</div>
+                  <div class="t-caption">youssef.bennani@gmail.com</div>
+                </div>
+              </div>
+
+              <div class="checkbox-row" onclick="toggleGoogleConsent()">
+                <div class="gold-checkbox" id="google-checkbox" role="checkbox" aria-checked="false" tabindex="0">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <div class="t-caption" style="color:var(--text-primary);">
+                  J'accepte les <span class="inline-link" onclick="event.stopPropagation(); goToScreen(4)">Conditions d'utilisation</span> et la <span class="inline-link" onclick="event.stopPropagation(); goToScreen(4)">Politique de confidentialité</span>.
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="btn-google-continue" disabled onclick="completeRoleDestination()">Continuer</button>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>5. Accord Google</strong> — Consentement requis</div>
+      </div>
+
+      <!-- ÉCRAN 6 : CONNEXION -->
+      <div class="phone-unit" data-part="commun" id="unit-6">
+        <div class="phone-frame" id="screen-6">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="screen-header">
+                <button class="icon-btn" aria-label="Retour" onclick="goToScreen(2)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="t-kicker">Espace membre</span>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <h2 class="t-title">Connexion</h2>
+                <p class="t-caption">Accédez à vos diagnostics et devis en cours.</p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="login-email">Adresse e-mail</label>
+                <input class="input-box" id="login-email" type="email" value="youssef.bennani@gmail.com" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="login-pass">Mot de passe</label>
+                <input class="input-box" id="login-pass" type="password" value="••••••••••••" />
+              </div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button class="link-btn" onclick="triggerForgotPassword()">Mot de passe oublié ?</button>
+              </div>
+
+              <div id="forgot-msg" class="card" style="display:none; border-color:var(--valid-green);">
+                <div class="t-caption" style="color:var(--valid-green); font-weight:500;">Un lien de réinitialisation vient d'être envoyé à youssef.bennani@gmail.com.</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn-primary" onclick="goToScreen(8)">Se connecter</button>
+              <button class="btn-secondary" onclick="goToScreen(5)">Continuer avec Google</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>6. Connexion</strong> — Mot de passe oublié</div>
+      </div>
+
+      <!-- ÉCRAN 7 : VÉRIFICATION DE L'E-MAIL -->
+      <div class="phone-unit" data-part="commun" id="unit-7">
+        <div class="phone-frame" id="screen-7">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:24px; padding-top:24px;">
+              <div style="width:56px; height:56px; border-radius:16px; background:var(--surface); border:1px solid var(--border-subtle); display:grid; place-items:center; color:var(--gold-light-bg);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <h2 class="t-title">Vérifiez votre boîte e-mail</h2>
+                <p class="t-body" style="color:var(--text-secondary);">Nous avons envoyé un lien de confirmation à <strong style="color:var(--text-primary); font-weight:500;" id="verify-email-display">youssef.bennani@gmail.com</strong>.</p>
+              </div>
+
+              <div class="card">
+                <p class="t-caption">Ouvrez l'e-mail reçu puis appuyez sur « J'ai confirmé » pour activer votre espace.</p>
+              </div>
+
+              <div id="resend-feedback" class="t-caption" style="color:var(--valid-green); display:none;">E-mail renvoyé à l'instant.</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn-primary" onclick="completeRoleDestination()">J'ai confirmé</button>
+              <button class="link-btn" onclick="document.getElementById('resend-feedback').style.display='block'">Renvoyer l'e-mail</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>7. Vérification de l'e-mail</strong> — Activation</div>
+      </div>
+
+      <!-- ======================================================================
+           PARTIE 2 — ESPACE CLIENT (ÉCRANS 8 À 17)
+           ====================================================================== -->
+
+      <!-- ÉCRAN 8 : ACCUEIL CLIENT -->
+      <div class="phone-unit" data-part="client" id="unit-8">
+        <div class="phone-frame" id="screen-8">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <div>
+                <div class="t-caption">Bonjour, Youssef</div>
+                <div class="t-subtitle">Dacia Logan · 48219-A-48</div>
+              </div>
+              <button class="icon-btn" aria-label="Profil" onclick="goToScreen(17)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+              </button>
+            </div>
+
+            <!-- Carte d'action principale sans photo (règle : photos uniquement aux endroits définis) -->
+            <div class="card" style="padding:24px; display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span class="t-kicker">Diagnostic IA</span>
+                <span class="gold-text-light" style="font-size:12px;">Oujda · MAD</span>
+              </div>
+              <h2 class="t-title">Estimez les dégâts de votre véhicule</h2>
+              <p class="t-caption">Prenez une photo nette de la zone touchée pour obtenir le coût pièces et main-d'œuvre.</p>
+              <button class="btn-primary" onclick="goToScreen(9)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+                Scanner ma voiture
+              </button>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span class="t-subtitle">Derniers scans</span>
+              <button class="link-btn" style="min-height:32px;" onclick="goToScreen(16)">Tout voir</button>
+            </div>
+
+            <div class="card" style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;" onclick="goToScreen(11)">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width:44px; height:44px; border-radius:12px; background:var(--damage-bg); color:var(--damage-red); display:grid; place-items:center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/></svg>
+                </div>
+                <div>
+                  <div class="t-body" style="font-weight:500;">Pare-chocs avant</div>
+                  <div class="t-caption">Dacia Logan · Aujourd'hui</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div class="t-body tabular" style="font-weight:600;">1 650 MAD</div>
+                <span class="badge-damage">Enfoncement</span>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;" onclick="goToScreen(16)">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width:44px; height:44px; border-radius:12px; background:rgba(30,122,76,0.1); color:var(--valid-green); display:grid; place-items:center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <div>
+                  <div class="t-body" style="font-weight:500;">Aile arrière droite</div>
+                  <div class="t-caption">Peugeot 208 · 14 nov.</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div class="t-body tabular" style="font-weight:600;">950 MAD</div>
+                <span class="badge-valid">Réparé</span>
+              </div>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigation Client">
+            <button class="nav-item active" onclick="goToScreen(8)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              Accueil
+            </button>
+            <button class="nav-item" onclick="goToScreen(16)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              Scans
+            </button>
+            <button class="nav-item" onclick="goToScreen(13)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+              Garagistes
+            </button>
+            <button class="nav-item" onclick="goToScreen(15)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Assistant
+            </button>
+            <button class="nav-item" onclick="goToScreen(17)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+              Profil
+            </button>
+          </nav>
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>8. Accueil Client</strong> — Tableau de bord</div>
+      </div>
+
+      <!-- ÉCRAN 9 : SCANNER -->
+      <div class="phone-unit" data-part="client" id="unit-9">
+        <div class="phone-frame" id="screen-9">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="screen-header">
+                <button class="icon-btn" aria-label="Retour" onclick="goToScreen(8)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="t-subtitle">Scanner le dégât</span>
+                <div style="width:44px;"></div>
+              </div>
+
+              <!-- Cadre de visée avec 4 coins dorés -->
+              <div style="position:relative; height:400px; border-radius:16px; background:#141416; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center;">
+                <div class="viewfinder-corners">
+                  <div class="vf-corner vf-tl"></div>
+                  <div class="vf-corner vf-tr"></div>
+                  <div class="vf-corner vf-bl"></div>
+                  <div class="vf-corner vf-br"></div>
+                </div>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" style="margin-bottom:12px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <div class="t-body" style="color:#FFFFFF; font-weight:500;">Placez la pièce abîmée dans le cadre doré</div>
+                <div class="t-caption" style="color:rgba(255,255,255,0.65); margin-top:4px;">Distance recommandée : 1,5 mètre en plein jour</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn-primary" onclick="startAnalysisDemo()">Prendre une photo</button>
+              <button class="btn-secondary" onclick="startAnalysisDemo()">Galerie</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>9. Scanner</strong> — Viseur aux 4 coins dorés</div>
+      </div>
+
+      <!-- ÉCRAN 10 : ANALYSE EN COURS -->
+      <div class="phone-unit" data-part="client" id="unit-10">
+        <div class="phone-frame" id="screen-10">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="screen-header">
+                <span class="t-kicker">Traitement IA</span>
+                <span class="gold-text-light" style="font-size:13px;">Dacia Logan</span>
+              </div>
+
+              <!-- Photo degat-parechoc avec coins dorés qui se referment -->
+              <div class="photo-box" style="height:360px;">
+                <img class="mascan-photo" data-asset="degat-parechoc" alt="Pare-chocs avant en cours d'analyse" />
+                <div class="photo-vignette"></div>
+                <div class="live-scanline"></div>
+                <div class="viewfinder-corners tight" id="analysis-corners">
+                  <div class="vf-corner vf-tl"></div>
+                  <div class="vf-corner vf-tr"></div>
+                  <div class="vf-corner vf-bl"></div>
+                  <div class="vf-corner vf-br"></div>
+                </div>
+                <div style="position:absolute; left:16px; right:16px; bottom:16px;">
+                  <div class="t-subtitle" style="color:#FFFFFF;">Analyse des dégâts…</div>
+                  <div class="t-caption" style="color:rgba(255,255,255,0.75);">Identification des pièces et calcul du barème MAD</div>
+                </div>
+              </div>
+
+              <!-- Squelettes gris animés (état de chargement) -->
+              <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="skeleton-line" style="height:16px; width:55%;"></div>
+                <div class="skeleton-line" style="height:14px; width:85%;"></div>
+                <div class="skeleton-line" style="height:14px; width:40%;"></div>
+              </div>
+            </div>
+
+            <button class="btn-secondary" onclick="goToScreen(11)">Voir le résultat de l'analyse</button>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>10. Analyse en cours</strong> — Viseur resserré</div>
+      </div>
+
+      <!-- ÉCRAN 11 : ESTIMATION -->
+      <div class="phone-unit" data-part="client" id="unit-11">
+        <div class="phone-frame" id="screen-11">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(8)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="t-subtitle">Estimation détaillée</span>
+              <div style="width:44px;"></div>
+            </div>
+
+            <!-- Photo degat-parechoc avec 4 coins dorés + zones abîmées entourées en rouge fin -->
+            <div class="photo-box" style="height:200px;">
+              <img class="mascan-photo" data-asset="degat-parechoc" alt="Dégâts détectés sur le pare-chocs" />
+              <div class="photo-vignette"></div>
+              <div class="viewfinder-corners">
+                <div class="vf-corner vf-tl"></div>
+                <div class="vf-corner vf-tr"></div>
+                <div class="vf-corner vf-bl"></div>
+                <div class="vf-corner vf-br"></div>
+              </div>
+              <div class="damage-zone-ring" style="left:24%; top:46%; width:38%; height:34%;"></div>
+              <div class="damage-zone-ring" style="left:65%; top:52%; width:18%; height:24%;"></div>
+            </div>
+
+            <!-- Choix Réparer / Remplacer -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#ECECE8; padding:4px; border-radius:999px;">
+              <button id="mode-reparer" class="demo-tab active" style="width:100%;" onclick="setEstimateMode('reparer')">Réparer</button>
+              <button id="mode-remplacer" class="demo-tab" style="width:100%;" onclick="setEstimateMode('remplacer')">Remplacer</button>
+            </div>
+
+            <!-- Liste des pièces -->
+            <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div class="t-body" style="font-weight:500;">Pare-chocs avant</div>
+                  <div class="t-caption" id="bumper-desc">Enfoncement · Redressage + peinture</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="t-body tabular" style="font-weight:600;" id="bumper-price">1 200 MAD</div>
+                  <span class="badge-damage">Enfoncement</span>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div class="t-body" style="font-weight:500;">Grille inférieure avant</div>
+                  <div class="t-caption">Fixation fissurée · Remplacement</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="t-body tabular" style="font-weight:600;">450 MAD</div>
+                  <span class="badge-damage">Fissure</span>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-subtitle">Total estimé</span>
+                <span class="t-title tabular gold-text-light" style="font-size:24px;" id="total-estimate">1 650 MAD</span>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToScreen(13)">Trouver un garagiste</button>
+            <div style="text-align:center;">
+              <button class="link-btn" onclick="goToScreen(12)">Ce n'est pas correct ?</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>11. Estimation</strong> — Réparer / Remplacer en MAD</div>
+      </div>
+
+      <!-- ÉCRAN 12 : SIGNALER UNE ERREUR -->
+      <div class="phone-unit" data-part="client" id="unit-12">
+        <div class="phone-frame" id="screen-12">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(11)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="t-subtitle">Signaler une erreur</span>
+              <span class="gold-text-light tabular" id="pin-counter">2 / 5</span>
+            </div>
+
+            <p class="t-caption">Touchez la photo pour placer jusqu'à 5 points dorés sur les zones mal détectées.</p>
+
+            <!-- Photo interactive : toucher pour placer jusqu'à 5 points dorés -->
+            <div class="photo-box" id="report-photo-box" style="height:185px; cursor:crosshair;" onclick="addGoldPin(event)">
+              <img class="mascan-photo" data-asset="degat-parechoc" alt="Touchez pour placer un repère doré" />
+              <div class="photo-vignette"></div>
+              <div class="viewfinder-corners">
+                <div class="vf-corner vf-tl"></div>
+                <div class="vf-corner vf-tr"></div>
+                <div class="vf-corner vf-bl"></div>
+                <div class="vf-corner vf-br"></div>
+              </div>
+              <div class="gold-pin" style="left:38%; top:62%;">1</div>
+              <div class="gold-pin" style="left:68%; top:58%;">2</div>
+            </div>
+
+            <!-- 3 cases à cocher -->
+            <div class="card" style="display:flex; flex-direction:column; gap:4px; padding:12px 16px;">
+              <div class="checkbox-row" onclick="toggleSimpleCheck(this)">
+                <div class="gold-checkbox checked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+                <span class="t-body">Pièce mal identifiée</span>
+              </div>
+              <div class="divider"></div>
+              <div class="checkbox-row" onclick="toggleSimpleCheck(this)">
+                <div class="gold-checkbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M20 6L9 17l-5-5"/></svg></div>
+                <span class="t-body">Dégât non détecté sur la photo</span>
+              </div>
+              <div class="divider"></div>
+              <div class="checkbox-row" onclick="toggleSimpleCheck(this)">
+                <div class="gold-checkbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M20 6L9 17l-5-5"/></svg></div>
+                <span class="t-body">Estimation de prix incohérente</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="report-comment">Commentaire</label>
+              <textarea class="textarea-box" id="report-comment" placeholder="Précisez la pièce ou la gravité constatée…">L'antibrouillard gauche est également fissuré sous le pare-chocs.</textarea>
+            </div>
+
+            <!-- Case de consentement non cochée par défaut -->
+            <div class="checkbox-row" onclick="toggleSimpleCheck(this)">
+              <div class="gold-checkbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <span class="t-caption" style="color:var(--text-primary);">J'autorise l'équipe MaScan à utiliser cette photo annotée pour améliorer le diagnostic.</span>
+            </div>
+
+            <button class="btn-primary" onclick="goToScreen(11)">Envoyer le signalement</button>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>12. Signaler une erreur</strong> — Jusqu'à 5 points dorés</div>
+      </div>
+
+      <!-- ÉCRAN 13 : GARAGISTES -->
+      <div class="phone-unit" data-part="client" id="unit-13">
+        <div class="phone-frame" id="screen-13">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <h2 class="t-title">Garagistes</h2>
+              <span class="badge-valid">Oujda · Vérifiés</span>
+            </div>
+
+            <!-- Carte d'Oujda en haut -->
+            <div class="oujda-map" aria-label="Carte des garages vérifiés à Oujda">
+              <svg width="100%" height="100%" viewBox="0 0 342 164" fill="none">
+                <path d="M0 42H342M0 118H342M85 0V164M238 0V164M30 164L290 0" stroke="rgba(11,11,12,0.08)" stroke-width="6"/>
+                <text x="16" y="24" fill="#716E67" font-size="11" font-family="Manrope">Bd Mohammed V · Oujda</text>
+              </svg>
+              <div class="map-pin-marker verified" style="left:36%; top:58%;" onclick="goToScreen(14)">Atlas · 1 600 MAD</div>
+              <div class="map-pin-marker verified" style="left:74%; top:44%;" onclick="goToScreen(14)">Al Amal · 1 750 MAD</div>
+            </div>
+
+            <!-- Liste en dessous -->
+            <div class="card" style="display:flex; flex-direction:column; gap:12px; cursor:pointer;" onclick="goToScreen(14)">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <div class="t-subtitle">Atelier Atlas Carrosserie</div>
+                  <div class="t-caption">Bd Mohammed V, Oujda · 1,2 km</div>
+                </div>
+                <span class="badge-valid">Vérifié</span>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-caption">Note <strong style="color:var(--text-primary);">4,9</strong> (64 avis)</span>
+                <span class="t-body tabular" style="font-weight:600;">Dès 1 600 MAD</span>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px; cursor:pointer;" onclick="goToScreen(14)">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <div class="t-subtitle">Garage Al Amal Auto</div>
+                  <div class="t-caption">Quartier Lazaret, Oujda · 2,4 km</div>
+                </div>
+                <span class="badge-valid">Vérifié</span>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-caption">Note <strong style="color:var(--text-primary);">4,7</strong> (41 avis)</span>
+                <span class="t-body tabular" style="font-weight:600;">Dès 1 750 MAD</span>
+              </div>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigation Client">
+            <button class="nav-item" onclick="goToScreen(8)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              Accueil
+            </button>
+            <button class="nav-item" onclick="goToScreen(16)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              Scans
+            </button>
+            <button class="nav-item active" onclick="goToScreen(13)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+              Garagistes
+            </button>
+            <button class="nav-item" onclick="goToScreen(15)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Assistant
+            </button>
+            <button class="nav-item" onclick="goToScreen(17)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+              Profil
+            </button>
+          </nav>
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>13. Garagistes</strong> — Carte d'Oujda &amp; liste</div>
+      </div>
+
+      <!-- ÉCRAN 14 : FICHE GARAGE -->
+      <div class="phone-unit" data-part="client" id="unit-14">
+        <div class="phone-frame" id="screen-14">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(13)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="badge-valid">Vérifié MaScan</span>
+            </div>
+
+            <!-- Bannière garage-entree en haut -->
+            <div class="photo-box" style="height:176px;">
+              <img class="mascan-photo" data-asset="garage-entree" alt="Entrée Atelier Atlas Carrosserie" />
+              <div class="photo-vignette"></div>
+              <div style="position:absolute; left:16px; right:16px; bottom:16px;">
+                <div class="t-subtitle" style="color:#FFFFFF;">Atelier Atlas Carrosserie</div>
+                <div class="t-caption" style="color:rgba(255,255,255,0.8);">Bd Mohammed V, Oujda · 1,2 km</div>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between;">
+                <span class="t-caption">Horaires</span>
+                <span class="t-body" style="font-weight:500;">Lun – Sam · 08:30 – 18:30</span>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between;">
+                <span class="t-caption">Téléphone</span>
+                <span class="t-body tabular" style="font-weight:500;">+212 5 36 68 42 19</span>
+              </div>
+              <div class="divider"></div>
+              <div>
+                <div class="t-caption" style="margin-bottom:8px;">Services proposés</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="badge-neutral">Tôlerie</span>
+                  <span class="badge-neutral">Peinture cabine</span>
+                  <span class="badge-neutral">Pare-chocs &amp; optique</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="quote-sent-toast" class="card" style="display:none; border-color:var(--valid-green);">
+              <div style="display:flex; align-items:center; gap:8px; color:var(--valid-green); font-weight:600; font-size:14px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                Demande de devis envoyée à l'atelier
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn-primary" onclick="document.getElementById('quote-sent-toast').style.display='block'">Demander un devis</button>
+              <button class="btn-secondary" onclick="goToScreen(13)">Itinéraire</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>14. Fiche garage</strong> — Bannière, horaires &amp; devis</div>
+      </div>
+
+      <!-- ÉCRAN 15 : ASSISTANT (FR + ARABE RTL) -->
+      <div class="phone-unit" data-part="client" id="unit-15">
+        <div class="phone-frame" id="screen-15">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <div>
+                <h2 class="t-title">Assistant</h2>
+                <div class="t-caption">Dossier : Pare-chocs Dacia Logan · 1 650 MAD</div>
+              </div>
+            </div>
+
+            <!-- Message client FR -->
+            <div style="align-self:flex-end; max-width:82%; background:var(--bg-dark); color:#FFFFFF; padding:12px 16px; border-radius:16px 16px 4px 16px;">
+              <p class="t-body">Pour cet enfoncement sur le pare-chocs avant, vaut-il mieux réparer ou remplacer la pièce ?</p>
+            </div>
+
+            <!-- Réponse assistant FR -->
+            <div class="card" style="max-width:88%; display:flex; flex-direction:column; gap:8px;">
+              <span class="t-kicker gold-text-light">Conseil MaScan</span>
+              <p class="t-body">Les pattes de fixation étant intactes, un redressage thermique avec peinture complète (<strong class="tabular">1 200 MAD</strong>) suffit et coûte presque deux fois moins cher qu'un pare-chocs neuf.</p>
+            </div>
+
+            <!-- Message client en arabe -->
+            <div class="rtl-arabic" style="align-self:flex-end; max-width:82%; background:var(--bg-dark); color:#FFFFFF; padding:12px 16px; border-radius:16px 16px 16px 4px;">
+              <p class="t-body">شحال كياخد هاد الإصلاح ديال الوقت فالكاراج ف وجدة؟</p>
+            </div>
+
+            <!-- Réponse assistant en arabe (RTL) -->
+            <div class="card rtl-arabic" style="max-width:88%; display:flex; flex-direction:column; gap:6px;">
+              <span class="t-kicker gold-text-light">مساعد MaScan</span>
+              <p class="t-body">تستغرق عملية الإصلاح والصباغة عادة ما بين <strong>24 و 48 ساعة</strong> في الورشات المعتمدة بوجدة، مع ضمان تطابق لون الطلاء الأصلي.</p>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:auto;">
+              <input class="input-box" type="text" placeholder="Posez votre question…" />
+              <button class="icon-btn" style="background:var(--bg-dark); color:#FFFFFF; border:none;" aria-label="Envoyer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigation Client">
+            <button class="nav-item" onclick="goToScreen(8)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              Accueil
+            </button>
+            <button class="nav-item" onclick="goToScreen(16)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              Scans
+            </button>
+            <button class="nav-item" onclick="goToScreen(13)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+              Garagistes
+            </button>
+            <button class="nav-item active" onclick="goToScreen(15)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Assistant
+            </button>
+            <button class="nav-item" onclick="goToScreen(17)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+              Profil
+            </button>
+          </nav>
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>15. Assistant</strong> — Discussion FR &amp; Arabe RTL</div>
+      </div>
+
+      <!-- ÉCRAN 16 : MES SCANS (AVEC ÉTATS VIDE / ERREUR / LISTE) -->
+      <div class="phone-unit" data-part="client" id="unit-16">
+        <div class="phone-frame" id="screen-16">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <h2 class="t-title">Mes scans</h2>
+              <div class="state-banner">
+                <button class="state-pill active" onclick="setScansState('list', this)">Liste</button>
+                <button class="state-pill" onclick="setScansState('empty', this)">Vide</button>
+                <button class="state-pill" onclick="setScansState('error', this)">Erreur</button>
+              </div>
+            </div>
+
+            <!-- État Liste -->
+            <div id="scans-view-list" style="display:flex; flex-direction:column; gap:12px;">
+              <div class="card" style="display:flex; flex-direction:column; gap:12px; cursor:pointer;" onclick="goToScreen(11)">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="t-subtitle">Dacia Logan · 48219-A-48</span>
+                  <span class="badge-damage">Enfoncement</span>
+                </div>
+                <div class="t-caption">Pare-chocs avant + grille inférieure · 09 déc. 2026</div>
+                <div class="divider"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="t-caption">Devis Atlas Carrosserie reçu</span>
+                  <span class="t-body tabular gold-text-light">1 650 MAD</span>
+                </div>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="t-subtitle">Peugeot 208 · 19402-B-48</span>
+                  <span class="badge-valid">Validé</span>
+                </div>
+                <div class="t-caption">Aile arrière droite · 14 nov. 2026</div>
+                <div class="divider"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="t-caption">Réparé chez Garage Al Amal</span>
+                  <span class="t-body tabular" style="font-weight:600;">950 MAD</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- État Liste vide -->
+            <div id="scans-view-empty" class="card" style="display:none; padding:32px 24px; text-align:center; flex-direction:column; align-items:center; gap:12px;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              <div class="t-subtitle">Aucun scan enregistré</div>
+              <p class="t-caption">Photographiez un dégât sur votre véhicule pour obtenir votre première estimation en MAD.</p>
+              <button class="btn-primary" style="margin-top:8px;" onclick="goToScreen(9)">Lancer un scan</button>
+            </div>
+
+            <!-- État Erreur -->
+            <div id="scans-view-error" class="card" style="display:none; padding:24px; text-align:center; flex-direction:column; align-items:center; gap:12px;">
+              <div class="badge-damage">Connexion interrompue</div>
+              <div class="t-subtitle">Impossible de charger l'historique</div>
+              <p class="t-caption">Vérifiez votre connexion internet puis réessayez.</p>
+              <button class="btn-secondary" style="margin-top:8px;" onclick="setScansState('list', document.querySelector('#screen-16 .state-pill'))">Réessayer</button>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigation Client">
+            <button class="nav-item" onclick="goToScreen(8)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              Accueil
+            </button>
+            <button class="nav-item active" onclick="goToScreen(16)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              Scans
+            </button>
+            <button class="nav-item" onclick="goToScreen(13)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+              Garagistes
+            </button>
+            <button class="nav-item" onclick="goToScreen(15)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Assistant
+            </button>
+            <button class="nav-item" onclick="goToScreen(17)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+              Profil
+            </button>
+          </nav>
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>16. Mes scans</strong> — Historique &amp; états</div>
+      </div>
+
+      <!-- ÉCRAN 17 : PROFIL -->
+      <div class="phone-unit" data-part="client" id="unit-17">
+        <div class="phone-frame" id="screen-17">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <h2 class="t-title">Profil</h2>
+
+            <div class="card" style="display:flex; align-items:center; gap:12px;">
+              <div style="width:48px; height:48px; border-radius:999px; background:var(--bg-dark); color:#FFFFFF; display:grid; place-items:center; font-weight:600;">YB</div>
+              <div>
+                <div class="t-subtitle">Youssef Bennani</div>
+                <div class="t-caption">+212 6 61 48 92 10 · Oujda</div>
+              </div>
+            </div>
+
+            <!-- Langue FR / AR -->
+            <div class="card" style="display:flex; align-items:center; justify-content:space-between;">
+              <span class="t-body" style="font-weight:500;">Langue de l'application</span>
+              <div style="display:flex; gap:4px; background:#ECECE8; padding:4px; border-radius:999px;">
+                <button class="demo-tab active" style="min-height:30px; padding:4px 12px;" onclick="toggleAppLang(this)">FR</button>
+                <button class="demo-tab" style="min-height:30px; padding:4px 12px; font-family:var(--font-ar);" onclick="toggleAppLang(this)">العربية</button>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="goToScreen(4)">
+                <span class="t-body">Conditions d'utilisation</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="goToScreen(4)">
+                <span class="t-body">Politique de confidentialité</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+
+            <!-- Confirmation suppression compte -->
+            <div id="delete-confirm-box" class="card" style="display:none; border-color:var(--damage-red); flex-direction:column; gap:12px;">
+              <div class="t-subtitle" style="color:var(--damage-red);">Confirmer la suppression ?</div>
+              <p class="t-caption">Vos scans et devis associés seront définitivement effacés.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button class="btn-secondary" style="height:44px;" onclick="document.getElementById('delete-confirm-box').style.display='none'">Annuler</button>
+                <button class="btn-danger-outline" style="height:44px;" onclick="goToScreen(2)">Confirmer</button>
+              </div>
+            </div>
+
+            <div style="margin-top:auto;">
+              <button class="btn-danger-outline" onclick="document.getElementById('delete-confirm-box').style.display='flex'">Supprimer mon compte</button>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigation Client">
+            <button class="nav-item" onclick="goToScreen(8)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              Accueil
+            </button>
+            <button class="nav-item" onclick="goToScreen(16)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              Scans
+            </button>
+            <button class="nav-item" onclick="goToScreen(13)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+              Garagistes
+            </button>
+            <button class="nav-item" onclick="goToScreen(15)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Assistant
+            </button>
+            <button class="nav-item active" onclick="goToScreen(17)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+              Profil
+            </button>
+          </nav>
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>17. Profil</strong> — Langue FR/AR &amp; suppression</div>
+      </div>
+
+      <!-- ======================================================================
+           PARTIE 3 — ESPACE GARAGISTE (ÉCRANS 18 À 23)
+           ====================================================================== -->
+
+      <!-- ÉCRAN 18 : INSCRIPTION DU GARAGE -->
+      <div class="phone-unit" data-part="garagiste" id="unit-18">
+        <div class="phone-frame" id="screen-18">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(2)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="t-kicker">Partenaire atelier</span>
+            </div>
+
+            <h2 class="t-title">Inscription du garage</h2>
+
+            <div class="field-group">
+              <label class="field-label" for="g-name">Nom du garage</label>
+              <input class="input-box" id="g-name" type="text" value="Atelier Atlas Carrosserie" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="g-ice">Numéro ICE (obligatoire)</label>
+              <input class="input-box tabular" id="g-ice" type="text" value="002849173000054" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="g-rc">Registre de Commerce — RC (facultatif)</label>
+              <input class="input-box tabular" id="g-rc" type="text" value="RC 48921 · Oujda" />
+            </div>
+
+            <!-- Adresse placée sur la carte -->
+            <div class="field-group">
+              <label class="field-label">Emplacement sur la carte d'Oujda</label>
+              <div class="oujda-map" style="height:120px;">
+                <svg width="100%" height="100%" viewBox="0 0 342 120" fill="none">
+                  <path d="M0 36H342M0 88H342M110 0V120M240 0V120" stroke="rgba(11,11,12,0.08)" stroke-width="6"/>
+                </svg>
+                <div class="map-pin-marker" style="left:52%; top:64%;">Bd Mohammed V</div>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="field-group">
+                <label class="field-label" for="g-phone">Téléphone</label>
+                <input class="input-box tabular" id="g-phone" type="tel" value="05 36 68 42 19" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="g-hours">Horaires</label>
+                <input class="input-box" id="g-hours" type="text" value="08h30 – 18h30" />
+              </div>
+            </div>
+
+            <!-- 3 photos de l'atelier à ajouter -->
+            <div class="field-group">
+              <label class="field-label">3 photos de l'atelier (façade, pont, cabine)</label>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+                <div class="photo-box" style="height:76px;">
+                  <img class="mascan-photo" data-asset="garage-entree" alt="Façade atelier" />
+                </div>
+                <div class="photo-box" style="height:76px;">
+                  <img class="mascan-photo" data-asset="intro-atelier" alt="Intérieur atelier" />
+                </div>
+                <div style="height:76px; border-radius:16px; border:1px dashed var(--border-strong); background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer;" onclick="this.innerHTML='<img class=\'mascan-photo\' src=\''+ASSETS['bienvenue-mecanicien']+'\' style=\'width:100%;height:100%;object-fit:cover;border-radius:16px;\'/>'">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+                  <span style="font-size:11px; color:var(--text-muted);">Photo 3</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToScreen(19)">Soumettre le dossier</button>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>18. Inscription du garage</strong> — ICE, carte &amp; 3 photos</div>
+      </div>
+
+      <!-- ÉCRAN 19 : EN ATTENTE DE VALIDATION -->
+      <div class="phone-unit" data-part="garagiste" id="unit-19">
+        <div class="phone-frame" id="screen-19">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:24px; padding-top:24px;">
+              <div style="width:56px; height:56px; border-radius:16px; background:var(--surface); border:1px solid var(--border-subtle); display:grid; place-items:center; color:var(--gold-light-bg);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <span class="t-kicker gold-text-light">Vérification en cours</span>
+                <h2 class="t-title">Votre garage est en cours de vérification par l'équipe MaScan</h2>
+                <p class="t-body" style="color:var(--text-secondary);">Nous contrôlons votre numéro ICE et les photos de votre atelier à Oujda. Délai moyen : 24 heures.</p>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between;">
+                  <span class="t-caption">Atelier</span>
+                  <span class="t-body" style="font-weight:500;">Atelier Atlas Carrosserie</span>
+                </div>
+                <div class="divider"></div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span class="t-caption">ICE</span>
+                  <span class="t-body tabular" style="font-weight:500;">002849173000054</span>
+                </div>
+                <div class="divider"></div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span class="t-caption">Photos jointes</span>
+                  <span class="badge-valid">3 / 3 reçues</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn-primary" onclick="goToScreen(21)">Simuler validation Admin</button>
+              <button class="link-btn" onclick="goToScreen(20)">Simuler un refus avec motif</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>19. En attente de validation</strong> — Contrôle MaScan</div>
+      </div>
+
+      <!-- ÉCRAN 20 : REFUSÉ AVEC MOTIF -->
+      <div class="phone-unit" data-part="garagiste" id="unit-20">
+        <div class="phone-frame" id="screen-20">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:24px; padding-top:24px;">
+              <div style="width:56px; height:56px; border-radius:16px; background:var(--damage-bg); color:var(--damage-red); display:grid; place-items:center;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <span class="badge-damage" style="align-self:flex-start;">Dossier refusé</span>
+                <h2 class="t-title">Vérification incomplète</h2>
+                <p class="t-body" style="color:var(--text-secondary);">Votre demande d'inscription nécessite une correction avant activation.</p>
+              </div>
+
+              <div class="card" style="border-color:rgba(154, 44, 20, 0.25); display:flex; flex-direction:column; gap:8px;">
+                <span class="t-kicker" style="color:var(--damage-red);">Motif indiqué par l'équipe</span>
+                <div class="t-subtitle">ICE introuvable</div>
+                <p class="t-caption">Le numéro ICE saisi (002849173000054) ne correspond pas au registre actif. Vérifiez les 15 chiffres de votre attestation fiscale.</p>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToScreen(18)">Corriger et renvoyer</button>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>20. Refusé avec motif</strong> — Correction dossier</div>
+      </div>
+
+      <!-- ÉCRAN 21 : TABLEAU DE BORD GARAGISTE -->
+      <div class="phone-unit" data-part="garagiste" id="unit-21">
+        <div class="phone-frame" id="screen-21">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <div>
+                <div class="t-caption">Atelier Atlas Carrosserie</div>
+                <h2 class="t-title">Demandes</h2>
+              </div>
+              <span class="badge-valid">Vérifié</span>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px; cursor:pointer;" onclick="goToScreen(22)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-subtitle">Dacia Logan · Youssef B.</span>
+                <span class="badge-damage">Nouveau</span>
+              </div>
+              <div class="t-caption">Pare-chocs avant + grille · À 1,2 km</div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-caption">Estimation MaScan</span>
+                <span class="t-body tabular gold-text-light">1 650 MAD</span>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px; cursor:pointer;" onclick="goToScreen(22)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-subtitle">Peugeot 208 · Salma K.</span>
+                <span class="badge-damage">Nouveau</span>
+              </div>
+              <div class="t-caption">Portière avant gauche · À 2,1 km</div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-caption">Estimation MaScan</span>
+                <span class="t-body tabular gold-text-light">1 300 MAD</span>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-subtitle">Renault Clio 4 · Karim M.</span>
+                <span class="badge-valid">Devis envoyé</span>
+              </div>
+              <div class="t-caption">Aile avant droite · Offre : 1 100 MAD</div>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigation Garagiste">
+            <button class="nav-item active" onclick="goToScreen(21)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              Demandes
+            </button>
+            <button class="nav-item" onclick="goToScreen(23)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+              Ma fiche
+            </button>
+            <button class="nav-item" onclick="goToScreen(19)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>
+              Statut
+            </button>
+          </nav>
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>21. Tableau de bord</strong> — Demandes reçues</div>
+      </div>
+
+      <!-- ÉCRAN 22 : DÉTAIL D'UNE DEMANDE -->
+      <div class="phone-unit" data-part="garagiste" id="unit-22">
+        <div class="phone-frame" id="screen-22">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(21)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="t-subtitle">Demande #MS-408</span>
+              <span class="badge-damage">Nouveau</span>
+            </div>
+
+            <div class="photo-box" style="height:176px;">
+              <img class="mascan-photo" data-asset="degat-parechoc" alt="Photo du dégât client" />
+              <div class="photo-vignette"></div>
+              <div class="viewfinder-corners">
+                <div class="vf-corner vf-tl"></div>
+                <div class="vf-corner vf-tr"></div>
+                <div class="vf-corner vf-bl"></div>
+                <div class="vf-corner vf-br"></div>
+              </div>
+              <div class="damage-zone-ring" style="left:24%; top:46%; width:38%; height:34%;"></div>
+            </div>
+
+            <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div class="t-caption">Estimation MaScan</div>
+                <div class="t-body" style="font-weight:500;">Pare-chocs avant · Dacia Logan</div>
+              </div>
+              <span class="t-subtitle tabular gold-text-light">1 650 MAD</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="field-group">
+                <label class="field-label" for="offer-price">Votre prix (MAD)</label>
+                <input class="input-box tabular" id="offer-price" type="number" value="1600" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="offer-delay">Délai d'immobilisation</label>
+                <input class="input-box" id="offer-delay" type="text" value="48 heures" />
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToScreen(21)">Envoyer mon devis au client</button>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>22. Détail d'une demande</strong> — Prix &amp; délai atelier</div>
+      </div>
+
+      <!-- ÉCRAN 23 : MA FICHE GARAGE (MODIFIABLE) -->
+      <div class="phone-unit" data-part="garagiste" id="unit-23">
+        <div class="phone-frame" id="screen-23">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <h2 class="t-title">Ma fiche garage</h2>
+              <span class="badge-valid">Vérifié</span>
+            </div>
+
+            <!-- Photos d'atelier dans la fiche garagiste -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="photo-box" style="height:104px;">
+                <img class="mascan-photo" data-asset="garage-entree" alt="Entrée atelier" />
+              </div>
+              <div class="photo-box" style="height:104px;">
+                <img class="mascan-photo" data-asset="intro-atelier" alt="Espace réparation" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Nom de l'établissement</label>
+              <input class="input-box" type="text" value="Atelier Atlas Carrosserie" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Horaires d'ouverture</label>
+              <input class="input-box" type="text" value="Lun – Sam · 08:30 – 18:30" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Téléphone atelier</label>
+              <input class="input-box tabular" type="tel" value="+212 5 36 68 42 19" />
+            </div>
+
+            <div id="garage-saved-msg" class="t-caption" style="color:var(--valid-green); font-weight:500; display:none;">Modifications enregistrées.</div>
+
+            <button class="btn-primary" onclick="document.getElementById('garage-saved-msg').style.display='block'">Enregistrer les modifications</button>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigation Garagiste">
+            <button class="nav-item" onclick="goToScreen(21)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+              Demandes
+            </button>
+            <button class="nav-item active" onclick="goToScreen(23)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+              Ma fiche
+            </button>
+            <button class="nav-item" onclick="goToScreen(19)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>
+              Statut
+            </button>
+          </nav>
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>23. Ma fiche garage</strong> — Infos &amp; photos modifiables</div>
+      </div>
+
+      <!-- ======================================================================
+           PARTIE 4 — ESPACE ADMIN (ÉCRANS 24 À 26)
+           ====================================================================== -->
+
+      <!-- ÉCRAN 24 : GARAGES À VÉRIFIER (LISTE) -->
+      <div class="phone-unit" data-part="admin" id="unit-24">
+        <div class="phone-frame" id="screen-24">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <div>
+                <div class="t-kicker">Administration MaScan</div>
+                <h2 class="t-title">Garages à vérifier</h2>
+              </div>
+              <button class="icon-btn" aria-label="Signalements" onclick="goToScreen(26)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </button>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px; cursor:pointer;" onclick="goToScreen(25)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-subtitle">Atelier Atlas Carrosserie</span>
+                <span class="gold-text-light" style="font-size:12px;">En attente</span>
+              </div>
+              <div class="t-caption tabular">ICE : 002849173000054 · Oujda</div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-caption">3 photos atelier jointes</span>
+                <span class="t-body" style="font-weight:500;">Examiner →</span>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px; cursor:pointer;" onclick="goToScreen(25)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-subtitle">Carrosserie Oriental Pro</span>
+                <span class="gold-text-light" style="font-size:12px;">En attente</span>
+              </div>
+              <div class="t-caption tabular">ICE : 001938475000018 · Oujda</div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="t-caption">3 photos atelier jointes</span>
+                <span class="t-body" style="font-weight:500;">Examiner →</span>
+              </div>
+            </div>
+
+            <div style="margin-top:auto;">
+              <button class="btn-secondary" onclick="goToScreen(26)">Voir les signalements IA (1)</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>24. Garages à vérifier</strong> — File de contrôle</div>
+      </div>
+
+      <!-- ÉCRAN 25 : VÉRIFICATION D'UN GARAGE -->
+      <div class="phone-unit" data-part="admin" id="unit-25">
+        <div class="phone-frame" id="screen-25">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="screen-header">
+              <button class="icon-btn" aria-label="Retour" onclick="goToScreen(24)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="t-subtitle">Audit du garage</span>
+              <div style="width:44px;"></div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="t-subtitle">Atelier Atlas Carrosserie</div>
+              <div class="divider"></div>
+              <div style="display:flex; justify-content:space-between;"><span class="t-caption">ICE</span><span class="t-body tabular" style="font-weight:500;">002849173000054</span></div>
+              <div style="display:flex; justify-content:space-between;"><span class="t-caption">RC</span><span class="t-body tabular">RC 48921 · Oujda</span></div>
+              <div style="display:flex; justify-content:space-between;"><span class="t-caption">Téléphone</span><span class="t-body tabular">+212 5 36 68 42 19</span></div>
+            </div>
+
+            <!-- Carte -->
+            <div class="oujda-map" style="height:96px;">
+              <svg width="100%" height="100%" viewBox="0 0 342 96" fill="none">
+                <path d="M0 32H342M0 72H342M120 0V96M240 0V96" stroke="rgba(11,11,12,0.08)" stroke-width="6"/>
+              </svg>
+              <div class="map-pin-marker" style="left:50%; top:64%;">Bd Mohammed V, Oujda</div>
+            </div>
+
+            <!-- Côté Admin : seulement les photos à vérifier, en petit, sans décoration -->
+            <div>
+              <div class="t-caption" style="margin-bottom:8px;">Photos soumises à vérifier</div>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+                <img class="mascan-photo" data-asset="garage-entree" alt="Preuve 1" style="height:68px; border-radius:16px;" />
+                <img class="mascan-photo" data-asset="intro-atelier" alt="Preuve 2" style="height:68px; border-radius:16px;" />
+                <img class="mascan-photo" data-asset="bienvenue-mecanicien" alt="Preuve 3" style="height:68px; border-radius:16px;" />
+              </div>
+            </div>
+
+            <!-- Champ Motif obligatoire en cas de refus -->
+            <div class="field-group">
+              <label class="field-label" for="admin-reject-reason">Motif (obligatoire pour refuser)</label>
+              <input class="input-box" id="admin-reject-reason" type="text" placeholder="Ex. ICE introuvable" />
+              <div class="field-error" id="admin-reason-error">Veuillez saisir un motif avant de refuser ce dossier.</div>
+            </div>
+
+            <div id="admin-decision-toast" class="card" style="display:none; border-color:var(--valid-green);">
+              <div class="t-caption" style="color:var(--valid-green); font-weight:600;">Garage validé et publié sur la carte d'Oujda.</div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button class="btn-valid" onclick="document.getElementById('admin-decision-toast').style.display='block'; document.getElementById('admin-reason-error').classList.remove('visible');">Valider</button>
+              <button class="btn-danger-outline" onclick="adminRejectGarage()">Refuser</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>25. Vérification d'un garage</strong> — Valider / Refuser</div>
+      </div>
+
+      <!-- ÉCRAN 26 : SIGNALEMENTS « CE N'EST PAS CORRECT » -->
+      <div class="phone-unit" data-part="admin" id="unit-26">
+        <div class="phone-frame" id="screen-26">
+          <div class="ios-statusbar">
+            <span>9:41</span>
+            <div class="ios-notch"></div>
+            <div class="ios-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.5"/><rect x="4" y="5" width="2.5" height="6" rx="0.5"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.5"/><rect x="12" y="0" width="2.5" height="11" rx="0.5"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="18" height="9.8" rx="2.2"/><rect x="2.2" y="2.2" width="14.8" height="6.6" rx="1" fill="currentColor"/><path d="M20.5 3.8v3.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-scroll" style="justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="screen-header">
+                <button class="icon-btn" aria-label="Retour" onclick="goToScreen(24)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="t-subtitle">Signalements IA</span>
+                <span class="badge-neutral">1 / 1</span>
+              </div>
+
+              <!-- Photo avec les points dorés placés par le client -->
+              <div class="photo-box" style="height:210px;">
+                <img class="mascan-photo" data-asset="degat-parechoc" alt="Signalement client annoté" />
+                <div class="photo-vignette"></div>
+                <div class="gold-pin" style="left:38%; top:62%;">1</div>
+                <div class="gold-pin" style="left:68%; top:58%;">2</div>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="t-subtitle">Youssef Bennani</span>
+                  <span class="badge-damage">Pièce mal identifiée</span>
+                </div>
+                <p class="t-body">« L'antibrouillard gauche est également fissuré sous le pare-chocs. »</p>
+                <span class="t-caption">Dacia Logan · 2 repères dorés placés</span>
+              </div>
+
+              <div id="label-fixed-toast" class="card" style="display:none; border-color:var(--valid-green);">
+                <div class="t-caption" style="color:var(--valid-green); font-weight:600;">Étiquette corrigée et enregistrée pour l'entraînement.</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn-primary" onclick="document.getElementById('label-fixed-toast').style.display='block'">Corriger l'étiquette</button>
+              <button class="btn-secondary" onclick="goToScreen(24)">Ignorer</button>
+            </div>
+          </div>
+
+          <div class="ios-home-indicator"><div class="ios-home-bar"></div></div>
+        </div>
+        <div class="phone-caption"><strong>26. Signalements</strong> — « Ce n'est pas correct »</div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODALE D'INJECTION DES 4 PHOTOS LOCALES -->
+  <div class="modal-backdrop" id="photo-modal" onclick="if(event.target===this) closePhotoModal()">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 class="t-subtitle">Charger vos 4 photos locales</h3>
+        <button class="icon-btn" style="width:36px; height:36px;" onclick="closePhotoModal()">✕</button>
+      </div>
+      <p class="t-caption">Sélectionnez vos fichiers locaux pour remplacer instantanément les 4 visuels dans l'ensemble des 26 écrans :</p>
+      <div class="field-group">
+        <label class="field-label">1. intro-atelier</label>
+        <input type="file" accept="image/*" onchange="replaceAsset('intro-atelier', this)" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">2. bienvenue-mecanicien</label>
+        <input type="file" accept="image/*" onchange="replaceAsset('bienvenue-mecanicien', this)" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">3. degat-parechoc</label>
+        <input type="file" accept="image/*" onchange="replaceAsset('degat-parechoc', this)" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">4. garage-entree</label>
+        <input type="file" accept="image/*" onchange="replaceAsset('garage-entree', this)" />
+      </div>
+      <button class="btn-primary" onclick="closePhotoModal()">Terminer</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       SOURCES DES 4 PHOTOS (REMPLAÇABLES À TOUT MOMENT PAR VOS FICHIERS LOCAUX)
+       ========================================================================== */
+    const ASSETS = {
+      'intro-atelier': 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80',
+      'bienvenue-mecanicien': 'https://images.unsplash.com/photo-1632823471565-1ecdf5c6da36?auto=format&fit=crop&w=900&q=80',
+      'degat-parechoc': 'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=900&q=80',
+      'garage-entree': 'https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=900&q=80'
+    };
+
+    function applyAllAssets() {
+      document.querySelectorAll('img[data-asset]').forEach(img => {
+        const key = img.getAttribute('data-asset');
+        if (ASSETS[key]) img.src = ASSETS[key];
+      });
+    }
+
+    function replaceAsset(key, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        ASSETS[key] = e.target.result;
+        applyAllAssets();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openPhotoModal() { document.getElementById('photo-modal').classList.add('open'); }
+    function closePhotoModal() { document.getElementById('photo-modal').classList.remove('open'); }
+
+    /* ==========================================================================
+       INTRO CINÉMATIQUE DE 5 SECONDES (MÉMORISATION + REPLAY + REDUCED MOTION)
+       ========================================================================== */
+    let introSeen = false;
+
+    function initIntro() {
+      const stage = document.getElementById('intro-stage');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || introSeen) {
+        stage.classList.remove('playing');
+        stage.classList.add('instant');
+      } else {
+        stage.classList.remove('instant');
+        stage.classList.add('playing');
+        setTimeout(() => { introSeen = true; }, 4800);
+      }
+    }
+
+    function replayIntro() {
+      introSeen = false;
+      const stage = document.getElementById('intro-stage');
+      stage.classList.remove('playing', 'instant');
+      void stage.offsetWidth; // Force reflow pour relancer l'animation CSS
+      stage.classList.add('playing');
+      goToScreen(1);
+    }
+
+    function skipIntroToWelcome() {
+      introSeen = true;
+      const stage = document.getElementById('intro-stage');
+      stage.classList.remove('playing');
+      stage.classList.add('instant');
+      goToScreen(2);
+    }
+
+    function completeIntro() {
+      introSeen = true;
+      goToScreen(2);
+    }
+
+    /* ==========================================================================
+       NAVIGATION ENTRE LES 4 ONGLETS ET LES 26 ÉCRANS
+       ========================================================================== */
+    const PART_LABELS = {
+      all: { kicker: "Vue d'ensemble", title: "Les 26 écrans de l'application MaScan" },
+      commun: { kicker: "Partie 1 — Commun", title: "Intro, Bienvenue, Inscription & Connexion (Écrans 1 à 7)" },
+      client: { kicker: "Partie 2 — Espace Client", title: "Scan IA, Estimation MAD, Garagistes & Assistant (Écrans 8 à 17)" },
+      garagiste: { kicker: "Partie 3 — Espace Garagiste", title: "Accréditation atelier, Demandes & Devis (Écrans 18 à 23)" },
+      admin: { kicker: "Partie 4 — Espace Admin", title: "Vérification des garages & Signalements IA (Écrans 24 à 26)" }
+    };
+
+    function filterPart(part, btn) {
+      document.querySelectorAll('.demo-tab').forEach(t => {
+        if (t.hasAttribute('data-part')) t.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+
+      document.getElementById('current-part-kicker').textContent = PART_LABELS[part].kicker;
+      document.getElementById('current-part-title').textContent = PART_LABELS[part].title;
+
+      document.querySelectorAll('.phone-unit').forEach(unit => {
+        if (part === 'all' || unit.getAttribute('data-part') === part) {
+          unit.classList.remove('hidden-part');
+        } else {
+          unit.classList.add('hidden-part');
+        }
+      });
+    }
+
+    function goToScreen(num) {
+      const unit = document.getElementById('unit-' + num);
+      const frame = document.getElementById('screen-' + num);
+      if (!unit || !frame) return;
+
+      // Si l'écran cible est masqué par un filtre d'onglet, afficher son onglet
+      if (unit.classList.contains('hidden-part')) {
+        const part = unit.getAttribute('data-part');
+        const tabBtn = document.querySelector(`.demo-tab[data-part="${part}"]`);
+        filterPart(part, tabBtn);
+      }
+
+      document.querySelectorAll('.phone-frame').forEach(f => f.classList.remove('focused-screen'));
+      frame.classList.add('focused-screen');
+      unit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ==========================================================================
+       LOGIQUE INTERACTIVE DES ÉCRANS (RÔLES, CASES DORÉES, ESTIMATION, PINS)
+       ========================================================================== */
+    let selectedRole = 'client';
+    let signupConsent = false;
+    let googleConsent = false;
+
+    function selectRoleAndGo(role) {
+      selectedRole = role;
+      document.getElementById('signup-role-badge').textContent =
+        role === 'garagiste' ? 'Compte Garagiste' : 'Compte Particulier';
+      goToScreen(3);
+    }
+
+    function setCheckboxVisual(el, checked) {
+      const svg = el.querySelector('svg');
+      if (checked) {
+        el.classList.add('checked');
+        el.setAttribute('aria-checked', 'true');
+        if (svg) svg.style.display = 'block';
+      } else {
+        el.classList.remove('checked');
+        el.setAttribute('aria-checked', 'false');
+        if (svg) svg.style.display = 'none';
+      }
+    }
+
+    function toggleSignupConsent() {
+      signupConsent = !signupConsent;
+      setCheckboxVisual(document.getElementById('signup-checkbox'), signupConsent);
+      document.getElementById('btn-create-account').disabled = !signupConsent;
+    }
+
+    function toggleGoogleConsent() {
+      googleConsent = !googleConsent;
+      setCheckboxVisual(document.getElementById('google-checkbox'), googleConsent);
+      document.getElementById('btn-google-continue').disabled = !googleConsent;
+    }
+
+    function toggleSimpleCheck(row) {
+      const box = row.querySelector('.gold-checkbox');
+      const next = !box.classList.contains('checked');
+      setCheckboxVisual(box, next);
+    }
+
+    function submitSignup() {
+      const emailVal = document.getElementById('reg-email').value || 'youssef.bennani@gmail.com';
+      document.getElementById('verify-email-display').textContent = emailVal;
+      goToScreen(7);
+    }
+
+    function completeRoleDestination() {
+      if (selectedRole === 'garagiste') {
+        goToScreen(18);
+      } else {
+        goToScreen(8);
+      }
+    }
+
+    function triggerForgotPassword() {
+      document.getElementById('forgot-msg').style.display = 'block';
+    }
+
+    function startAnalysisDemo() {
+      goToScreen(10);
+      setTimeout(() => { goToScreen(11); }, 1800);
+    }
+
+    function setEstimateMode(mode) {
+      const btnRep = document.getElementById('mode-reparer');
+      const btnRemp = document.getElementById('mode-remplacer');
+      const desc = document.getElementById('bumper-desc');
+      const price = document.getElementById('bumper-price');
+      const total = document.getElementById('total-estimate');
+
+      if (mode === 'remplacer') {
+        btnRep.classList.remove('active');
+        btnRemp.classList.add('active');
+        desc.textContent = 'Pare-chocs neuf + peinture complète';
+        price.textContent = '2 450 MAD';
+        total.textContent = '2 900 MAD';
+      } else {
+        btnRemp.classList.remove('active');
+        btnRep.classList.add('active');
+        desc.textContent = 'Enfoncement · Redressage + peinture';
+        price.textContent = '1 200 MAD';
+        total.textContent = '1 650 MAD';
+      }
+    }
+
+    function addGoldPin(event) {
+      const box = document.getElementById('report-photo-box');
+      const existing = box.querySelectorAll('.gold-pin');
+      if (existing.length >= 5) return;
+
+      const rect = box.getBoundingClientRect();
+      const xPct = Math.round(((event.clientX - rect.left) / rect.width) * 100);
+      const yPct = Math.round(((event.clientY - rect.top) / rect.height) * 100);
+
+      const pin = document.createElement('div');
+      pin.className = 'gold-pin';
+      pin.style.left = xPct + '%';
+      pin.style.top = yPct + '%';
+      pin.textContent = existing.length + 1;
+      box.appendChild(pin);
+
+      document.getElementById('pin-counter').textContent = (existing.length + 1) + ' / 5';
+    }
+
+    function setScansState(state, pill) {
+      document.querySelectorAll('#screen-16 .state-pill').forEach(p => p.classList.remove('active'));
+      if (pill) pill.classList.add('active');
+
+      document.getElementById('scans-view-list').style.display = state === 'list' ? 'flex' : 'none';
+      document.getElementById('scans-view-empty').style.display = state === 'empty' ? 'flex' : 'none';
+      document.getElementById('scans-view-error').style.display = state === 'error' ? 'flex' : 'none';
+    }
+
+    function toggleAppLang(btn) {
+      btn.parentElement.querySelectorAll('.demo-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function adminRejectGarage() {
+      const reason = document.getElementById('admin-reject-reason').value.trim();
+      const err = document.getElementById('admin-reason-error');
+      if (!reason) {
+        err.classList.add('visible');
+        return;
+      }
+      err.classList.remove('visible');
+      goToScreen(20);
+    }
+
+    // Initialisation au chargement
+    applyAllAssets();
+    initIntro();
+  </script>
+</body>
+</html>
