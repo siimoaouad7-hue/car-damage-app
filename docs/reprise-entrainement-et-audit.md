@@ -58,3 +58,46 @@ Reste à faire :
 1. Afficher un message clair dans l'app quand le plafond de l'assistant est atteint.
 2. Vérifier les corrections dans le navigateur.
 3. Point 18 (contraste) : le gris proposé est `#716E67` (contraste 4,7). Il faut **le montrer à l'utilisateur avant de le changer**.
+
+## 4. Suite : run_v1 terminé, essai en 1024 px arrêté (2026-12-09)
+
+### run_v1 (images de 640 px) : c'est le modèle gardé
+- L'entraînement est allé jusqu'au bout des 100 époques. La meilleure est l'époque 67, avec un mAP50 masque de 0,435 en validation.
+- Il a été évalué une seule fois sur le **test** : mAP50 masque de 0,464. Au seuil de confiance 0,685, la précision est de 85 % et le rappel de 36 %. Aucune fausse alerte sur les 28 voitures intactes du test.
+- Les cibles (précision ≥ 85 % **et** rappel ≥ 70 %) ne sont **pas atteintes**. Le modèle n'est donc pas branché au serveur.
+
+### run_v2_1024 (images de 1024 px) : essai arrêté
+- Lancé le 2026-12-09 à 00:06 (batch 4). Le PC a planté pendant l'époque 35, vers 01:22 : écran bleu 0x0000000A (IRQL_NOT_LESS_OR_EQUAL) dans le gestionnaire de mémoire de Windows.
+- Cause probable : la mémoire vive. Au lancement, il ne restait que 0,8 Go libre sur 16 Go. La carte graphique n'est pas en cause : aucune erreur de son pilote, et seulement 4 Go utilisés sur 8.
+- L'utilisateur a choisi de **garder le 640 px** et de **ne pas reprendre** l'essai en 1024 px.
+
+### Comparaison sur la VALIDATION uniquement (le test n'a pas été réutilisé)
+Fichier complet : `ml/models/degats/run_v2_1024/comparaison_val.json`.
+
+| mAP50 masque (validation) | run_v1, 640 px (époque 67) | run_v2, 1024 px (époque 32) |
+|---|---|---|
+| dent (bosse) | **0,197** | 0,170 |
+| scratch (rayure) | **0,066** | 0,047 |
+| crack (fissure) | **0,048** | 0,032 |
+| glass_shatter (vitre) | **0,774** | 0,696 |
+| lamp_broken (phare) | **0,462** | 0,310 |
+| tire_flat (pneu) | **1,000** | 0,998 |
+| **Global** | **0,425** | 0,376 |
+
+| Seuil donnant environ 85 % de précision (5 types, sans fissure) | run_v1 | run_v2 |
+|---|---|---|
+| Seuil de confiance | 0,88 | 0,58 |
+| Rappel moyen | 31 % | 32 % |
+
+| Fausses alertes sur les 28 voitures intactes de la validation | run_v1 | run_v2 |
+|---|---|---|
+| au seuil 0,25 | 3 sur 28 | 1 sur 28 |
+| au seuil 0,685 | 1 sur 28 | 0 sur 28 |
+
+**Conclusion :** le 1024 px, arrêté à l'époque 35, fait moins bien que le 640 px sur tous les types de dégâts. On garde run_v1. Pour progresser, le levier principal reste d'ajouter des photos de bosses et de rayures (collecte au garage d'Oujda).
+
+Pour relancer un jour un entraînement en 1024 px, l'option `--imgsz` a été ajoutée à `train_damage.py` (pas encore commitée). Deux précautions :
+- garder au moins 4 Go de mémoire vive libre ;
+- réduire les processus de chargement des images (workers) à 2.
+
+Et toujours **avec l'accord de l'utilisateur**.
