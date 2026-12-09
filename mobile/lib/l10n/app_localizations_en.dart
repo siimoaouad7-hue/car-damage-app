@@ -9,9 +9,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appBrand => 'MaScan';
-
-  @override
   String get menuLanguage => 'LANGUAGE';
 
   @override
@@ -52,12 +49,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerLoginLink => 'Sign in';
-
-  @override
-  String get registerTabEmail => 'Email';
-
-  @override
-  String get registerTabPhone => 'Phone';
 
   @override
   String get fieldEmail => 'Email address';
@@ -293,12 +284,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorNameChars => 'Letters, spaces, hyphen and apostrophe only';
-
-  @override
-  String get errorOtpInvalid => 'The code has 6 digits';
-
-  @override
-  String get fieldOtp => 'Verification code';
 
   @override
   String get errorImageTooLarge => 'Photo too large (10 MB maximum).';

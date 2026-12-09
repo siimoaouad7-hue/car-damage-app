@@ -16,7 +16,6 @@ enum AuthFieldError {
   nameTooShort('name_too_short'),
   nameTooLong('name_too_long'),
   nameInvalidChars('name_invalid_chars'),
-  otpInvalid('otp_invalid'),
   termsRequired('terms_required');
 
   const AuthFieldError(this.code);

@@ -1,7 +1,5 @@
 import 'package:car_damage_app/features/auth/domain/validation/auth_validators.dart';
 import 'package:car_damage_app/features/auth/presentation/widgets/auth_input_formatters.dart';
-import 'package:car_damage_app/features/auth/presentation/widgets/otp_field.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:car_damage_app/core/design_system/ms_theme.dart';
@@ -35,13 +33,6 @@ void main() {
     test('effacer le 6 laisse le 0', () => expect(_type(f, '06', '0'), '0'));
   });
 
-  group('code OTP', () {
-    final f = AuthInputFormatters.otp;
-    test('chiffres seulement', () => expect(_type(f, '', '12a3'), '123'));
-    test('bloqué à 6', () => expect(_type(f, '123456', '1234567'), '123456'));
-    test('collage d’un SMS', () => expect(_type(f, '', 'Votre code : 123 456'), '123456'));
-  });
-
   group('nom', () {
     final f = AuthInputFormatters.name;
     test('chiffre refusé', () => expect(_type(f, 'Ali', 'Ali2'), 'Ali'));
@@ -60,20 +51,5 @@ void main() {
 
   test('mot de passe : 64 max', () {
     expect(_type(AuthInputFormatters.password, '', 'a' * 80).length, AuthValidators.passwordMaxLength);
-  });
-
-  testWidgets('OtpField : clavier numérique, bloqué à 6 chiffres', (tester) async {
-    final ctrl = TextEditingController();
-    await tester.pumpWidget(MaterialApp(
-      theme: MsTheme.light,
-      home: Scaffold(
-        body: OtpField(controller: ctrl, label: 'Code', validator: (_) => null),
-      ),
-    ));
-    await tester.enterText(find.byType(TextField), '12a34567');
-    expect(ctrl.text, '123456');
-    final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.keyboardType, TextInputType.number);
-    expect(field.autofillHints, contains(AutofillHints.oneTimeCode));
   });
 }

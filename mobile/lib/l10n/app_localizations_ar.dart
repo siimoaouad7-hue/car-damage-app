@@ -9,9 +9,6 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appBrand => 'MaScan';
-
-  @override
   String get menuLanguage => 'اللغة';
 
   @override
@@ -52,12 +49,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get registerLoginLink => 'تسجيل الدخول';
-
-  @override
-  String get registerTabEmail => 'البريد';
-
-  @override
-  String get registerTabPhone => 'الهاتف';
 
   @override
   String get fieldEmail => 'البريد الإلكتروني';
@@ -296,12 +287,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorNameChars => 'حروف ومسافات وشرطة وفاصلة علوية فقط';
-
-  @override
-  String get errorOtpInvalid => 'الرمز يتكون من 6 أرقام';
-
-  @override
-  String get fieldOtp => 'رمز التحقق';
 
   @override
   String get errorImageTooLarge => 'الصورة كبيرة جدًا (10 ميغابايت كحد أقصى).';

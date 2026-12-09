@@ -77,14 +77,6 @@ void main() {
     });
   });
 
-  group('code de vérification (OTP)', () {
-    test('6 chiffres', () => expect(AuthValidators.otp('123456'), isNull));
-    test('vide', () => expect(AuthValidators.otp(''), AuthFieldError.required));
-    for (final bad in ['12345', '1234567', '12a456', '12 345']) {
-      test('refusé : $bad', () => expect(AuthValidators.otp(bad), AuthFieldError.otpInvalid));
-    }
-  });
-
   test('CGU', () {
     expect(AuthValidators.terms(false), AuthFieldError.termsRequired);
     expect(AuthValidators.terms(true), isNull);

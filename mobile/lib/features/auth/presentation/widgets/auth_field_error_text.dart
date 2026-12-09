@@ -16,7 +16,6 @@ extension AuthFieldErrorText on AuthFieldError {
         AuthFieldError.nameTooShort => l.errorNameShort,
         AuthFieldError.nameTooLong => l.errorNameLong,
         AuthFieldError.nameInvalidChars => l.errorNameChars,
-        AuthFieldError.otpInvalid => l.errorOtpInvalid,
         AuthFieldError.termsRequired => l.errorTermsRequired,
       };
 }

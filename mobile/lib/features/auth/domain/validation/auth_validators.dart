@@ -20,7 +20,6 @@ abstract final class AuthValidators {
   /// Limite du hachage bcrypt du serveur : 64 lettres arabes (2 octets
   /// chacune) la dépasseraient.
   static const passwordMaxBytes = 72;
-  static const otpLength = 6;
 
   // Partie locale « atome » RFC 5322 (sans guillemets) : pas de point au
   // début, à la fin, ni deux points de suite. Domaine : étiquettes de
@@ -36,7 +35,6 @@ abstract final class AuthValidators {
   static final _nameOnlyAllowed = RegExp(r"^[\p{L}\p{M} '’-]+$", unicode: true);
   static final _letter = RegExp(r'\p{L}', unicode: true);
   static final _spaces = RegExp(r'\s+');
-  static final _otp = RegExp(r'^\d{6}$');
 
   // ── Normalisation (avant envoi) ────────────────────────────────────────
 
@@ -92,12 +90,6 @@ abstract final class AuthValidators {
     return MoroccanPhone.normalize(v) == null ? AuthFieldError.phoneInvalid : null;
   }
 
-  /// Code de vérification reçu par SMS : exactement 6 chiffres.
-  static AuthFieldError? otp(String? value) {
-    final v = value?.trim() ?? '';
-    if (v.isEmpty) return AuthFieldError.required;
-    return _otp.hasMatch(v) ? null : AuthFieldError.otpInvalid;
-  }
 
   static AuthFieldError? terms(bool accepted) =>
       accepted ? null : AuthFieldError.termsRequired;

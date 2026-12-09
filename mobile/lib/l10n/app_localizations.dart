@@ -100,12 +100,6 @@ abstract class AppLocalizations {
     Locale('fr')
   ];
 
-  /// No description provided for @appBrand.
-  ///
-  /// In fr, this message translates to:
-  /// **'MaScan'**
-  String get appBrand;
-
   /// No description provided for @menuLanguage.
   ///
   /// In fr, this message translates to:
@@ -189,18 +183,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Se connecter'**
   String get registerLoginLink;
-
-  /// No description provided for @registerTabEmail.
-  ///
-  /// In fr, this message translates to:
-  /// **'Email'**
-  String get registerTabEmail;
-
-  /// No description provided for @registerTabPhone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Téléphone'**
-  String get registerTabPhone;
 
   /// No description provided for @fieldEmail.
   ///
@@ -633,18 +615,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lettres, espaces, tiret et apostrophe uniquement'**
   String get errorNameChars;
-
-  /// No description provided for @errorOtpInvalid.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le code contient 6 chiffres'**
-  String get errorOtpInvalid;
-
-  /// No description provided for @fieldOtp.
-  ///
-  /// In fr, this message translates to:
-  /// **'Code de vérification'**
-  String get fieldOtp;
 
   /// No description provided for @errorImageTooLarge.
   ///

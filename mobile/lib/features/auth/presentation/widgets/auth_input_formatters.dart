@@ -21,13 +21,6 @@ abstract final class AuthInputFormatters {
     LengthLimitingTextInputFormatter(AuthValidators.passwordMaxLength),
   ];
 
-  /// Chiffres seulement, bloqué à 6. Un collage « Votre code : 123 456 »
-  /// garde les 6 chiffres.
-  static final otp = <TextInputFormatter>[
-    FilteringTextInputFormatter.digitsOnly,
-    LengthLimitingTextInputFormatter(AuthValidators.otpLength),
-  ];
-
   static final phone = <TextInputFormatter>[MoroccanPhoneFormatter()];
 }
 

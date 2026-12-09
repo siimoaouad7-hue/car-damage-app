@@ -39,7 +39,6 @@ abstract final class MsSize {
   static const appMaxWidth = 480.0; // grand écran : l'app reste une colonne de téléphone
   static const toggleHeight = 44.0; // choix pièces neuves / occasion
   static const headerPhoto = 220.0; // photo en tête des Garagistes
-  static const otpLetterSpacing = 8.0; // chiffres du code SMS bien espacés
 
   static const scanLineHeight = 2.0;
   static const scanGlow = 14.0;
