@@ -17,5 +17,8 @@ class UrlLauncherExternalLinks implements ExternalLinks {
   Future<void> directions(String destination) => _open(Uri.https(
       'www.google.com', '/maps/dir/', {'api': '1', 'destination': destination}));
 
+  @override
+  Future<void> openWeb(String url) => _open(Uri.parse(url));
+
   Future<void> _open(Uri uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
 }

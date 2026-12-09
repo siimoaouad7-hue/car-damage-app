@@ -11,3 +11,15 @@ Ces points sont marqués `[À DÉCIDER]` dans `cgu.md` et `politique-confidentia
 6. Hébergeur du serveur et pays.
 7. Ville des tribunaux compétents.
 8. Relecture par un juriste et déclaration CNDP avant l'ouverture au public.
+
+## Licences des logiciels et des données (trouvées en faisant la page Crédits)
+
+9. **Ultralytics (YOLO) est sous licence AGPL-3.0.** Un serveur qui l'utilise pour un
+   service public doit publier son code source, sauf licence « Enterprise » payante.
+   À trancher : publier le code du serveur, acheter la licence, ou changer de moteur.
+10. **Base des pièces (carparts-seg, Gianmarco Russo / Roboflow)** : aucune licence
+    publiée trouvée. Elle est citée dans les crédits sans licence ; à confirmer auprès
+    de l'auteur ou de Roboflow avant la mise en ligne.
+11. **Licence OFL de la police IBM Plex Sans Arabic** : son texte n'est pas encore dans
+    l'app (celui de Manrope y est). Il faut l'ajouter à `mobile/assets/fonts/` avant la
+    publication sur les stores.

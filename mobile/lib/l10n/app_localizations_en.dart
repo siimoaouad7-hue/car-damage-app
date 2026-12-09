@@ -609,4 +609,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorRecentLogin =>
       'For security, sign out, sign in again, then delete your account again.';
+
+  @override
+  String get settingsCredits => 'Credits and licences';
+
+  @override
+  String get creditsTitle => 'Credits';
+
+  @override
+  String get creditsIntro =>
+      'MaScan thanks the authors of the images and fonts it uses. Tap a line to open the source.';
+
+  @override
+  String get creditsDatasets => 'AI training images';
+
+  @override
+  String get creditsPhotos => 'Photos of undamaged cars';
+
+  @override
+  String get creditsFonts => 'Fonts';
+
+  @override
+  String get creditsSoftware => 'Open-source software licences';
 }

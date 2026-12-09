@@ -1197,6 +1197,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez à nouveau votre compte.'**
   String get errorRecentLogin;
+
+  /// No description provided for @settingsCredits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crédits et licences'**
+  String get settingsCredits;
+
+  /// No description provided for @creditsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crédits'**
+  String get creditsTitle;
+
+  /// No description provided for @creditsIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'MaScan remercie les auteurs des images et des polices utilisées. Touchez une ligne pour ouvrir la source.'**
+  String get creditsIntro;
+
+  /// No description provided for @creditsDatasets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Images d\'entraînement de l\'IA'**
+  String get creditsDatasets;
+
+  /// No description provided for @creditsPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos de voitures intactes'**
+  String get creditsPhotos;
+
+  /// No description provided for @creditsFonts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Polices'**
+  String get creditsFonts;
+
+  /// No description provided for @creditsSoftware.
+  ///
+  /// In fr, this message translates to:
+  /// **'Licences des logiciels libres'**
+  String get creditsSoftware;
 }
 
 class _AppLocalizationsDelegate

@@ -182,5 +182,12 @@
   "deleteAccountBody": "Your estimates, photos and account will be permanently erased. This cannot be undone.",
   "deleteAccountConfirm": "Delete permanently",
   "actionCancel": "Cancel",
-  "errorRecentLogin": "For security, sign out, sign in again, then delete your account again."
+  "errorRecentLogin": "For security, sign out, sign in again, then delete your account again.",
+  "settingsCredits": "Credits and licences",
+  "creditsTitle": "Credits",
+  "creditsIntro": "MaScan thanks the authors of the images and fonts it uses. Tap a line to open the source.",
+  "creditsDatasets": "AI training images",
+  "creditsPhotos": "Photos of undamaged cars",
+  "creditsFonts": "Fonts",
+  "creditsSoftware": "Open-source software licences"
 }

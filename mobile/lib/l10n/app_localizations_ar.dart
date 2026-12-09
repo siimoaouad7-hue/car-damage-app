@@ -611,4 +611,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorRecentLogin =>
       'لأسباب أمنية، سجّل الخروج ثم سجّل الدخول من جديد، ثم احذف حسابك مرة أخرى.';
+
+  @override
+  String get settingsCredits => 'الاعتمادات والتراخيص';
+
+  @override
+  String get creditsTitle => 'الاعتمادات';
+
+  @override
+  String get creditsIntro =>
+      'يشكر MaScan مؤلفي الصور والخطوط المستخدمة. المس سطرًا لفتح المصدر.';
+
+  @override
+  String get creditsDatasets => 'صور تدريب الذكاء الاصطناعي';
+
+  @override
+  String get creditsPhotos => 'صور سيارات سليمة';
+
+  @override
+  String get creditsFonts => 'الخطوط';
+
+  @override
+  String get creditsSoftware => 'تراخيص البرمجيات الحرة';
 }

@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import '../../features/credits/presentation/pages/credits_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
@@ -23,6 +24,7 @@ abstract final class AppRoutes {
   static const garage = '/garage';
   // Après l'inscription par e-mail ; ?email=… affiche l'adresse.
   static const verifyEmail = '/verify-email';
+  static const credits = '/credits';
 }
 
 /// Construit le routeur. Il se met à jour à chaque changement de [session]
@@ -45,6 +47,7 @@ GoRouter createAppRouter(AuthSession session) {
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (_, __) => const SplashPage()),
       GoRoute(path: AppRoutes.welcome, builder: (_, __) => const WelcomePage()),
+      GoRoute(path: AppRoutes.credits, builder: (_, __) => const CreditsPage()),
       GoRoute(path: AppRoutes.login, builder: (_, __) => const LoginPage()),
       GoRoute(path: AppRoutes.register, builder: (_, __) => const RegisterPage()),
       GoRoute(

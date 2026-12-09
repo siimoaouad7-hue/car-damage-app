@@ -616,4 +616,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorRecentLogin =>
       'Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez à nouveau votre compte.';
+
+  @override
+  String get settingsCredits => 'Crédits et licences';
+
+  @override
+  String get creditsTitle => 'Crédits';
+
+  @override
+  String get creditsIntro =>
+      'MaScan remercie les auteurs des images et des polices utilisées. Touchez une ligne pour ouvrir la source.';
+
+  @override
+  String get creditsDatasets => 'Images d\'entraînement de l\'IA';
+
+  @override
+  String get creditsPhotos => 'Photos de voitures intactes';
+
+  @override
+  String get creditsFonts => 'Polices';
+
+  @override
+  String get creditsSoftware => 'Licences des logiciels libres';
 }

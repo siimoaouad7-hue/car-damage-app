@@ -6,4 +6,7 @@ abstract interface class ExternalLinks {
 
   /// Itinéraire vers une adresse (Google Maps).
   Future<void> directions(String destination);
+
+  /// Page web dans le navigateur (sources citées dans les crédits).
+  Future<void> openWeb(String url);
 }

@@ -258,5 +258,12 @@
   "deleteAccountBody": "Vos estimations, vos photos et votre compte seront effacés définitivement. Cette action est irréversible.",
   "deleteAccountConfirm": "Supprimer définitivement",
   "actionCancel": "Annuler",
-  "errorRecentLogin": "Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez à nouveau votre compte."
+  "errorRecentLogin": "Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez à nouveau votre compte.",
+  "settingsCredits": "Crédits et licences",
+  "creditsTitle": "Crédits",
+  "creditsIntro": "MaScan remercie les auteurs des images et des polices utilisées. Touchez une ligne pour ouvrir la source.",
+  "creditsDatasets": "Images d'entraînement de l'IA",
+  "creditsPhotos": "Photos de voitures intactes",
+  "creditsFonts": "Polices",
+  "creditsSoftware": "Licences des logiciels libres"
 }

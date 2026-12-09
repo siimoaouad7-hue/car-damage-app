@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:car_damage_app/l10n/app_localizations.dart';
 import '../../../../core/design_system/widgets/ms/ms.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../cubit/settings_cubit.dart';
@@ -75,6 +77,14 @@ class _SettingsBody extends StatelessWidget {
                 },
               ),
               const SizedBox(height: MsSize.sm),
+              TextButton(
+                onPressed: () {
+                  final router = GoRouter.of(context); // avant de fermer la feuille
+                  Navigator.of(context).pop();
+                  router.push(AppRoutes.credits);
+                },
+                child: Text(l.settingsCredits, style: MsText.label(context, color: MsColors.black)),
+              ),
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();

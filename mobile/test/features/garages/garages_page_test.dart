@@ -21,6 +21,8 @@ class _Links implements ExternalLinks {
   Future<void> directions(String destination) async => calls.add('maps $destination');
   @override
   Future<void> openMailbox() async {}
+  @override
+  Future<void> openWeb(String url) async => calls.add('web $url');
 }
 
 void main() {
