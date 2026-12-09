@@ -28,6 +28,12 @@ la question ici avec ma recommandation, et je passe à la suite.
    Profites-en pour regarder Réglages → « Crédits et licences » et « Supprimer mon
    compte ».
 
+## Nettoyage (étape 2 de la feuille de route du 9/12)
+
+7. **Liste de ce qui ne sert plus : `docs/nettoyage.md`.** Rien n'est supprimé avant
+   ton accord. *Recommandation :* tout supprimer sauf `backend/uploads/` (photos de
+   test, à toi de voir). Réponds « ok nettoyage » ou barre les lignes à garder.
+
 ## Android (point 17)
 
 2. ✅ **Identifiant de l'app sur Google Play : `ma.mascan.app`** (décidé le 9/12,
