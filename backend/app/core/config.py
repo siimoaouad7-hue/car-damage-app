@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     # Seuil de confiance : en dessous, une détection est ignorée.
     YOLO_CONFIDENCE: float = 0.35
 
+    # Émulateur Firebase local (ex. "localhost:9099") : jetons non signés acceptés.
+    # Développement seulement : refusé au démarrage si ENVIRONMENT=production.
+    FIREBASE_AUTH_EMULATOR_HOST: str = ""
+
     # Environnement : "development" ou "production"
     ENVIRONMENT: str = "development"
 

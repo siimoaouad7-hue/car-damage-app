@@ -52,12 +52,21 @@ def build_services(settings: Settings) -> Services:
         from app.infrastructure.ai.claude_assistant import ClaudeChatAssistant
         assistant = ClaudeChatAssistant(settings.ANTHROPIC_API_KEY, settings.CLAUDE_MODEL)
 
+    if settings.FIREBASE_AUTH_EMULATOR_HOST:
+        if settings.ENVIRONMENT == "production":
+            raise RuntimeError("FIREBASE_AUTH_EMULATOR_HOST interdit en production")
+        from app.infrastructure.security.firebase_verifier import FirebaseEmulatorTokenVerifier
+        logger.warning("Émulateur Firebase : jetons NON signés acceptés (développement seulement)")
+        token_verifier: TokenVerifier = FirebaseEmulatorTokenVerifier(settings.FIREBASE_PROJECT_ID)
+    else:
+        token_verifier = FirebaseTokenVerifier(settings.FIREBASE_PROJECT_ID)
+
     return Services(
         detector=detector,
         detector_name=detector_name,
         storage=storage,
         assistant=assistant,
-        token_verifier=FirebaseTokenVerifier(settings.FIREBASE_PROJECT_ID),
+        token_verifier=token_verifier,
     )
 
 

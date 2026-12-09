@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,6 +17,12 @@ import 'features/settings/presentation/cubit/settings_state.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Tests locaux : --dart-define=FIREBASE_AUTH_EMULATOR=localhost:9099 (faux comptes, rien chez Google).
+  const emulator = String.fromEnvironment('FIREBASE_AUTH_EMULATOR');
+  if (emulator.isNotEmpty) {
+    final hostPort = emulator.split(':');
+    await FirebaseAuth.instance.useAuthEmulator(hostPort[0], int.parse(hostPort[1]));
+  }
   await setupInjection();
   runApp(const CarDamageApp());
 }

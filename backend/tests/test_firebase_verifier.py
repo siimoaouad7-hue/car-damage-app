@@ -68,3 +68,42 @@ def test_token_signed_with_another_key_is_refused():
                                  "sub": "uid-1", "iat": now, "exp": now + 3600}).decode()
     with pytest.raises(InvalidTokenError):
         FirebaseTokenVerifier(PROJECT).verify(forged)
+
+
+def _unsigned(**overrides) -> str:
+    """Jeton comme ceux de l'émulateur Firebase : algorithme « none », pas de signature."""
+    import base64
+    import json as _json
+
+    now = int(time.time())
+    claims = {"iss": f"https://securetoken.google.com/{PROJECT}", "aud": PROJECT, "sub": "emu-1",
+              "iat": now, "exp": now + 3600, "email": "test@mascan.test", "email_verified": True}
+    claims.update(overrides)
+    enc = lambda d: base64.urlsafe_b64encode(_json.dumps(d).encode()).rstrip(b"=").decode()
+    return f'{enc({"alg": "none", "typ": "JWT"})}.{enc(claims)}.'
+
+
+def test_emulateur_accepte_son_jeton_non_signe_mais_controle_projet_et_expiration():
+    from app.infrastructure.security.firebase_verifier import FirebaseEmulatorTokenVerifier
+
+    emu = FirebaseEmulatorTokenVerifier(PROJECT)
+    assert emu.verify(_unsigned()).uid == "emu-1"
+    for bad in (_unsigned(aud="autre-projet"), _unsigned(exp=int(time.time()) - 10), _unsigned(sub="")):
+        with pytest.raises(InvalidTokenError):
+            emu.verify(bad)
+
+
+def test_jeton_non_signe_refuse_hors_emulateur():
+    with pytest.raises(InvalidTokenError):
+        FirebaseTokenVerifier(PROJECT).verify(_unsigned())
+
+
+def test_emulateur_interdit_en_production():
+    from app.core.config import Settings
+    from app.core.container import build_services
+
+    s = Settings(DATABASE_URL="sqlite://", CLOUDINARY_CLOUD_NAME="x", CLOUDINARY_API_KEY="",
+                 CLOUDINARY_API_SECRET="", DAMAGE_DETECTOR="mock", _env_file=None,
+                 FIREBASE_AUTH_EMULATOR_HOST="localhost:9099", ENVIRONMENT="production")
+    with pytest.raises(RuntimeError):
+        build_services(s)

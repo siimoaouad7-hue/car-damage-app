@@ -42,3 +42,21 @@ Seule la suppression de compte (étape 4) en aura besoin. Elle se télécharge d
 la console (Paramètres du projet → Comptes de service), se range hors du dépôt
 (par exemple `C:\Users\ASUS ROG G17\secrets\mascan-sa.json`) et ne se colle
 jamais dans le chat. On en reparlera à ce moment-là.
+
+## Tests locaux avec l'émulateur (faux comptes, rien chez Google)
+L'émulateur Firebase tourne sur le PC : les comptes sont factices et le lien de
+vérification se lit dans l'émulateur. Le vrai projet n'est jamais touché.
+
+1. Émulateur (port 9099, interface sur http://localhost:4000) :
+   `firebase emulators:start --only auth --project mascan-b1549`
+2. Serveur branché sur l'émulateur, base de test séparée (port 8001) :
+   `DATABASE_URL=sqlite+aiosqlite:///../mobile/build/emu/test_global.db FIREBASE_AUTH_EMULATOR_HOST=localhost:9099 .venv/Scripts/python -m uvicorn app.main:app --port 8001`
+   (dans `backend/`). Le serveur accepte alors les jetons non signés de
+   l'émulateur ; il refuse de démarrer ainsi si `ENVIRONMENT=production`.
+3. App web branchée sur l'émulateur (dans `mobile/`) :
+   `flutter build web -o build/web_emu --dart-define=FIREBASE_AUTH_EMULATOR=localhost:9099 --dart-define=API_BASE_URL=http://localhost:8001/api/v1`
+   puis `python scripts/serve_web.py mobile/build/web_emu 8766`.
+4. Parcours complet automatique (Playwright) :
+   `python scripts/test_global_emulateur.py <dossier_sortie> mobile/assets/images/degat-parechoc.jpg`
+   Inscription, lien de vérification, scan, neuf / occasion, garagistes, historique,
+   assistant, arabe, connexion Google (fenêtre factice de l'émulateur).
