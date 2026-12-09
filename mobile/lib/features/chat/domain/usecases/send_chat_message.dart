@@ -9,10 +9,12 @@ class SendChatMessage {
     required String message,
     required List<ChatMessage> history,
     String? estimationId,
+    String language = 'fr',
   }) =>
       _repository.send(
         message: message.trim(),
         history: history,
         estimationId: estimationId,
+        language: language,
       );
 }

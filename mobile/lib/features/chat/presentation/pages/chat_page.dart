@@ -30,6 +30,8 @@ class _ChatView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final cubit = context.read<ChatCubit>();
+    final language = Localizations.localeOf(context).languageCode;
+    void send(String text) => cubit.send(text, language: language);
     return BlocListener<ChatCubit, ChatState>(
       listenWhen: (a, b) => b.failure != null && a.failure != b.failure,
       listener: (ctx, s) => showAppError(ctx, s.failure!.message(l)),
@@ -67,7 +69,7 @@ class _ChatView extends StatelessWidget {
           Expanded(
             child: BlocBuilder<ChatCubit, ChatState>(
               builder: (context, s) {
-                if (s.messages.isEmpty) return ChatSuggestions(onPick: cubit.send);
+                if (s.messages.isEmpty) return ChatSuggestions(onPick: send);
                 final items = s.messages.reversed.toList();
                 return ListView.builder(
                   reverse: true, // le dernier message reste visible en bas
@@ -81,7 +83,7 @@ class _ChatView extends StatelessWidget {
               },
             ),
           ),
-          ChatInputBar(onSend: cubit.send),
+          ChatInputBar(onSend: send),
         ]),
       ),
     );

@@ -18,5 +18,6 @@ async def chat(
         message=request.message,
         history=[t.model_dump() for t in request.history],
         estimation_id=request.estimation_id,
+        language=request.language,
     )
     return ChatResponse(reply=reply)

@@ -129,8 +129,9 @@ class FakeAssistant(ChatAssistant):
     def __init__(self):
         self.calls = []
 
-    async def reply(self, user_message, history, estimation_context=""):
+    async def reply(self, user_message, history, estimation_context="", language="fr"):
         self.calls.append((user_message, history, estimation_context))
+        self.language = language
         return "ok"
 
 

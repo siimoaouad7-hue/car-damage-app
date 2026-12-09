@@ -3,7 +3,7 @@ import '../../../../core/network/api_client.dart';
 import '../../domain/entities/chat_message.dart';
 
 abstract interface class ChatRemoteDataSource {
-  Future<String> send(String message, List<ChatMessage> history, String? estimationId);
+  Future<String> send(String message, List<ChatMessage> history, String? estimationId, String language);
 }
 
 class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
@@ -11,9 +11,10 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
   final ApiClient _api;
 
   @override
-  Future<String> send(String message, List<ChatMessage> history, String? estimationId) async {
+  Future<String> send(String message, List<ChatMessage> history, String? estimationId, String language) async {
     final data = await _api.post(ApiConstants.chat, data: {
       'message': message,
+      'language': language, // l'assistant répond dans la langue de l'app
       'history': [
         for (final m in history) {'role': m.role.name, 'content': m.content},
       ],

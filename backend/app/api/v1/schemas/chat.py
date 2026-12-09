@@ -17,6 +17,8 @@ class ChatRequest(BaseModel):
     # Seulement l'identifiant : le serveur relit l'estimation et écrit lui-même
     # le contexte donné à l'assistant (jamais de texte libre venant de l'app).
     estimation_id: Optional[str] = Field(default=None, max_length=64)
+    # Langue de l'app : l'assistant répond dans cette langue (liste fermée).
+    language: Literal["fr", "ar", "en"] = "fr"
 
     @field_validator("message")
     @classmethod

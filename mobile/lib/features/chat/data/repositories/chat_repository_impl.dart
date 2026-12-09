@@ -11,9 +11,10 @@ class ChatRepositoryImpl implements ChatRepository {
     required String message,
     required List<ChatMessage> history,
     String? estimationId,
+    String language = 'fr',
   }) async =>
       ChatMessage(
         role: ChatRole.assistant,
-        content: await _remote.send(message, history, estimationId),
+        content: await _remote.send(message, history, estimationId, language),
       );
 }

@@ -18,7 +18,7 @@ from tests.fakes import FakeAssistant, FakeEstimations, FakeQuota
 ESTIMATION = Estimation(
     id="e1", user_id="u1", image_url="x",
     lines=[EstimationLine("Capot", DetectedDamage("hood", 0.9, [], "moderate"), 3500.0, 1200.0,
-                          {"fr": "Capot"})],
+                          {"fr": "Capot", "ar": "غطاء المحرك"})],
     total_new=3500.0, total_used=1200.0, created_at=datetime(2026, 12, 8),
 )
 
@@ -79,3 +79,26 @@ async def test_sql_quota_counts_per_user_and_per_day(tmp_path):
         assert await repo.try_consume("u2", today, 2)       # autre utilisateur
         assert await repo.try_consume("u1", tomorrow, 2)    # nouveau jour
     await engine.dispose()
+
+
+async def test_reponse_dans_la_langue_de_l_app():
+    uc, assistant, _ = _use_case()
+    await uc.execute("u1", "جديد أم مستعمل؟", [], estimation_id="e1", language="ar")
+    assert assistant.language == "ar"
+    assert "غطاء المحرك" in assistant.calls[0][2]  # pièce nommée en arabe dans le contexte
+
+
+def test_langue_refusee_si_inconnue():
+    from pydantic import ValidationError
+
+    from app.api.v1.schemas.chat import ChatRequest
+
+    assert ChatRequest(message="hi").language == "fr"
+    with pytest.raises(ValidationError):
+        ChatRequest(message="hi", language="de")
+
+
+def test_consigne_de_langue_dans_le_prompt_claude():
+    from app.infrastructure.ai.claude_assistant import LANGUAGE_RULES
+
+    assert set(LANGUAGE_RULES) == {"fr", "ar", "en"}

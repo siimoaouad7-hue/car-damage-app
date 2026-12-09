@@ -8,14 +8,17 @@ import 'package:flutter_test/flutter_test.dart';
 class _FakeChat implements ChatRepository {
   Failure? fail;
   List<ChatMessage>? lastHistory;
+  String? lastLanguage;
 
   @override
   Future<ChatMessage> send({
     required String message,
     required List<ChatMessage> history,
     String? estimationId,
+    String language = 'fr',
   }) async {
     lastHistory = history;
+    lastLanguage = language;
     if (fail != null) throw fail!;
     return const ChatMessage(role: ChatRole.assistant, content: 'ok');
   }
@@ -28,6 +31,8 @@ void main() {
     await cubit.send('Bonjour');
     expect(cubit.state.messages.map((m) => m.role), [ChatRole.user, ChatRole.assistant]);
     expect(repo.lastHistory, isEmpty);
+    await cubit.send('مرحبا', language: 'ar');
+    expect(repo.lastLanguage, 'ar');
     expect(cubit.state.sending, isFalse);
   });
 

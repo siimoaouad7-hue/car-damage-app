@@ -27,13 +27,14 @@ class ChatCubit extends Cubit<ChatState> {
 
   final SendChatMessage _send;
 
-  Future<void> send(String text) async {
+  /// [language] : code de la langue de l'app (fr, ar, en), pour la réponse.
+  Future<void> send(String text, {String language = 'fr'}) async {
     if (text.trim().isEmpty || state.sending) return;
     final history = state.messages;
     final mine = ChatMessage(role: ChatRole.user, content: text.trim());
     emit(state.copyWith(messages: [...history, mine], sending: true));
     try {
-      final reply = await _send(message: text, history: history);
+      final reply = await _send(message: text, history: history, language: language);
       emit(state.copyWith(messages: [...state.messages, reply], sending: false));
     } on Failure catch (f) {
       emit(state.copyWith(sending: false, failure: f));

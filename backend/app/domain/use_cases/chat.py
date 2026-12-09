@@ -10,11 +10,11 @@ from app.domain.use_cases.estimations import GetEstimationUseCase
 MAX_HISTORY = 20  # limite le coût et la taille des requêtes
 
 
-def describe_estimation(e: Estimation) -> str:
+def describe_estimation(e: Estimation, language: str = "fr") -> str:
     """Contexte donné à l'assistant, écrit par le serveur à partir de sa base :
     l'app ne peut donc rien y glisser d'autre."""
     lines = [
-        f"- {l.part_names.get('fr', l.part_name)} (gravité : {l.damage.severity}) : "
+        f"- {l.part_names.get(language) or l.part_names.get('fr', l.part_name)} (gravité : {l.damage.severity}) : "
         f"neuf {l.price_new:.0f} MAD, occasion {l.price_used:.0f} MAD"
         for l in e.lines
     ]
@@ -44,11 +44,12 @@ class ChatWithAssistantUseCase:
         message: str,
         history: List[Dict[str, str]],
         estimation_id: Optional[str] = None,
+        language: str = "fr",
     ) -> str:
         # Estimation lue avant de compter le message : un identifiant inconnu ou
         # appartenant à un autre utilisateur (404) ne consomme rien.
         context = (
-            describe_estimation(await self._get_estimation.execute(user_id, estimation_id))
+            describe_estimation(await self._get_estimation.execute(user_id, estimation_id), language)
             if estimation_id else ""
         )
         # shortcut: jour en UTC (remise à zéro vers 1 h au Maroc), assez pour un plafond anti-abus.
@@ -60,4 +61,4 @@ class ChatWithAssistantUseCase:
             for m in history[-MAX_HISTORY:]
             if m.get("role") in ("user", "assistant") and m.get("content")
         ]
-        return await self._assistant.reply(message.strip(), clean, context)
+        return await self._assistant.reply(message.strip(), clean, context, language)

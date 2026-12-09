@@ -7,5 +7,9 @@ class ChatAssistant(ABC):
 
     @abstractmethod
     async def reply(
-        self, user_message: str, history: List[Dict[str, str]], estimation_context: str = ""
+        self,
+        user_message: str,
+        history: List[Dict[str, str]],
+        estimation_context: str = "",
+        language: str = "fr",
     ) -> str: ...

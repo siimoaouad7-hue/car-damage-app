@@ -7,5 +7,6 @@ abstract interface class ChatRepository {
     required String message,
     required List<ChatMessage> history,
     String? estimationId,
+    String language = 'fr',
   });
 }
