@@ -1,4 +1,5 @@
 import 'package:car_damage_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:car_damage_app/features/auth/domain/usecases/delete_account.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/email_verification.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/get_current_user.dart';
 import 'package:car_damage_app/features/auth/domain/usecases/login_user.dart';
@@ -17,4 +18,5 @@ AuthBloc authBlocFor(AuthRepository r) => AuthBloc(
       signInWithGoogle: SignInWithGoogle(r),
       sendPasswordReset: SendPasswordReset(r),
       emailVerification: EmailVerification(r),
+      deleteAccount: DeleteAccount(r),
     );

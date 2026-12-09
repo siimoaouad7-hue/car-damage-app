@@ -46,6 +46,19 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> logout() => _firebase.signOut();
 
   @override
+  Future<void> deleteAccount() async {
+    // Vérifié AVANT d'effacer les données : sinon le serveur serait vidé
+    // et le compte Firebase resterait.
+    if (!_firebase.signedInRecently) throw const RecentLoginRequiredFailure();
+    try {
+      await _remote.deleteMe();
+    } on NotFoundFailure {
+      // Déjà effacé côté serveur (essai précédent interrompu) : on continue.
+    }
+    await _firebase.deleteAccount();
+  }
+
+  @override
   Future<AuthUser?> currentUser() async {
     final account = _firebase.current;
     if (account == null) return null;

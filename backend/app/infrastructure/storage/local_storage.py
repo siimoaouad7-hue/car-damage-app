@@ -17,6 +17,11 @@ class LocalImageStorage(ImageStorage):
         await asyncio.to_thread(self._write, path, strip_metadata(image_bytes))
         return path.as_posix()
 
+    async def delete(self, url: str) -> None:
+        path = Path(url)
+        if path.parent.resolve() == self._dir.resolve():  # jamais hors du dossier des photos
+            await asyncio.to_thread(path.unlink, missing_ok=True)
+
     def _write(self, path: Path, data: bytes) -> None:
         self._dir.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)

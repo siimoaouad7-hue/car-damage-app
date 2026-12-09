@@ -50,6 +50,11 @@ class LimitReachedFailure extends Failure {
   const LimitReachedFailure();
 }
 
+/// Action sensible (suppression du compte) : Firebase exige une connexion récente.
+class RecentLoginRequiredFailure extends Failure {
+  const RecentLoginRequiredFailure();
+}
+
 /// Erreur interne du serveur.
 class ServerFailure extends Failure {
   const ServerFailure();

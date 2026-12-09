@@ -6,3 +6,7 @@ class ImageStorage(ABC):
 
     @abstractmethod
     async def upload(self, image_bytes: bytes) -> str: ...
+
+    @abstractmethod
+    async def delete(self, url: str) -> None:
+        """Efface une image envoyée par upload (rien si elle n'existe plus)."""

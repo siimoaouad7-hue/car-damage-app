@@ -24,6 +24,12 @@ abstract interface class FirebaseAuthDataSource implements AuthSession {
 
   /// Relit le compte chez Firebase : vrai si le lien de confirmation a été ouvert.
   Future<bool> reloadVerified();
+
+  /// Connexion de moins de 5 minutes : Firebase l'exige pour supprimer le compte.
+  bool get signedInRecently;
+
+  /// Supprime le compte Firebase (l'utilisateur est alors déconnecté).
+  Future<void> deleteAccount();
 }
 
 class FirebaseAuthDataSourceImpl extends ChangeNotifier implements FirebaseAuthDataSource {
@@ -100,6 +106,15 @@ class FirebaseAuthDataSourceImpl extends ChangeNotifier implements FirebaseAuthD
         return verified;
       });
 
+  @override
+  bool get signedInRecently {
+    final last = _auth.currentUser?.metadata.lastSignInTime;
+    return last != null && DateTime.now().difference(last) < const Duration(minutes: 5);
+  }
+
+  @override
+  Future<void> deleteAccount() => _guard(() async => _auth.currentUser?.delete());
+
   Future<T> _guard<T>(Future<T> Function() call) async {
     try {
       return await call();
@@ -119,6 +134,7 @@ Failure mapFirebaseAuthError(String code) => switch (code) {
       'weak-password' => const ValidationFailure(['password_too_short']),
       'too-many-requests' => const TooManyAttemptsFailure(),
       'network-request-failed' => const NetworkFailure(),
+      'requires-recent-login' => const RecentLoginRequiredFailure(),
       _ => const UnknownFailure(),
     };
 

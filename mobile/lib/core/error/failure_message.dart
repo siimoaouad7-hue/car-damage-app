@@ -12,6 +12,7 @@ extension FailureMessage on Failure {
         NotFoundFailure() => l.errorNotFound,
         LimitReachedFailure() => l.errorLimitReached,
         TooManyAttemptsFailure() => l.errorTooManyAttempts,
+        RecentLoginRequiredFailure() => l.errorRecentLogin,
         ServerFailure() => l.errorServer,
         UnknownFailure() => l.errorUnknown,
       };

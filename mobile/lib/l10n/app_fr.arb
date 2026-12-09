@@ -252,5 +252,11 @@
     }
   },
   "verifyResent": "Un nouveau lien de confirmation vient d'être envoyé.",
-  "errorTooManyAttempts": "Trop de tentatives. Réessayez dans quelques minutes."
+  "errorTooManyAttempts": "Trop de tentatives. Réessayez dans quelques minutes.",
+  "settingsDeleteAccount": "Supprimer mon compte",
+  "deleteAccountTitle": "Supprimer votre compte ?",
+  "deleteAccountBody": "Vos estimations, vos photos et votre compte seront effacés définitivement. Cette action est irréversible.",
+  "deleteAccountConfirm": "Supprimer définitivement",
+  "actionCancel": "Annuler",
+  "errorRecentLogin": "Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez à nouveau votre compte."
 }

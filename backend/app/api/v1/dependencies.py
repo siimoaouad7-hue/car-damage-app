@@ -15,7 +15,7 @@ from app.core.database import get_db
 from app.domain.exceptions import InvalidTokenError
 from app.domain.use_cases.analyze_damage import AnalyzeDamageUseCase
 from app.domain.services.security import VerifiedIdentity
-from app.domain.use_cases.auth import CreateProfileUseCase, GetCurrentUserUseCase
+from app.domain.use_cases.auth import CreateProfileUseCase, DeleteAccountUseCase, GetCurrentUserUseCase
 from app.domain.use_cases.chat import ChatWithAssistantUseCase
 from app.domain.use_cases.estimations import GetEstimationUseCase, GetUserEstimationsUseCase
 from app.domain.use_cases.parts import GetPartUseCase, ListPartsUseCase
@@ -50,6 +50,12 @@ def get_current_user_use_case(db: AsyncSession = Depends(get_db)) -> GetCurrentU
 
 def get_create_profile_use_case(db: AsyncSession = Depends(get_db)) -> CreateProfileUseCase:
     return CreateProfileUseCase(SqlUserRepository(db))
+
+
+def get_delete_account_use_case(
+    db: AsyncSession = Depends(get_db), s: Services = Depends(get_services)
+) -> DeleteAccountUseCase:
+    return DeleteAccountUseCase(SqlUserRepository(db), s.storage)
 
 
 async def get_current_user(

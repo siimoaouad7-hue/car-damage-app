@@ -591,4 +591,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorTooManyAttempts =>
       'محاولات كثيرة جدًا. حاول مرة أخرى بعد بضع دقائق.';
+
+  @override
+  String get settingsDeleteAccount => 'حذف حسابي';
+
+  @override
+  String get deleteAccountTitle => 'حذف حسابك؟';
+
+  @override
+  String get deleteAccountBody =>
+      'سيتم حذف تقديراتك وصورك وحسابك نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get deleteAccountConfirm => 'حذف نهائي';
+
+  @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get errorRecentLogin =>
+      'لأسباب أمنية، سجّل الخروج ثم سجّل الدخول من جديد، ثم احذف حسابك مرة أخرى.';
 }

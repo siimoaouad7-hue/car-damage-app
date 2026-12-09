@@ -45,5 +45,8 @@ class EmailVerificationChecked extends AuthEvent {}
 
 class LogoutRequested extends AuthEvent {}
 
+/// L'utilisateur a confirmé la suppression définitive de son compte.
+class AccountDeletionRequested extends AuthEvent {}
+
 /// Démarrage de l'app : reprend la session en cours, s'il y en a une.
 class AuthStarted extends AuthEvent {}

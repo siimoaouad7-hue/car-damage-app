@@ -589,4 +589,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorTooManyAttempts =>
       'Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get settingsDeleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your estimates, photos and account will be permanently erased. This cannot be undone.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get errorRecentLogin =>
+      'For security, sign out, sign in again, then delete your account again.';
 }

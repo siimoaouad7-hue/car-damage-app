@@ -30,4 +30,7 @@ abstract interface class AuthRepository {
 
   /// Utilisateur de la session en cours (null si déconnecté).
   Future<AuthUser?> currentUser();
+
+  /// Efface le compte et ses données, côté serveur puis Firebase.
+  Future<void> deleteAccount();
 }

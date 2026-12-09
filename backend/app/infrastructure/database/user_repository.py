@@ -2,12 +2,18 @@ from datetime import datetime
 from typing import Optional
 from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.entities.user import User
 from app.domain.repositories.user_repository import AbstractUserRepository
-from app.infrastructure.database.models import UserModel
+from app.infrastructure.database.models import (
+    ChatUsageModel,
+    ErrorReportModel,
+    EstimationLineModel,
+    EstimationModel,
+    UserModel,
+)
 
 
 class SqlUserRepository(AbstractUserRepository):
@@ -39,6 +45,21 @@ class SqlUserRepository(AbstractUserRepository):
         model.firebase_uid = firebase_uid
         await self._session.commit()
         return self._to_entity(model)
+
+    async def delete_with_data(self, user_id: str) -> list[str]:
+        estimations = select(EstimationModel.id).where(EstimationModel.user_id == user_id)
+        photos = list((await self._session.execute(
+            select(EstimationModel.image_url).where(EstimationModel.user_id == user_id))).scalars())
+        photos += [u for u in (await self._session.execute(
+            select(ErrorReportModel.photo_url).where(ErrorReportModel.user_id == user_id))).scalars() if u]
+        # Une seule transaction : tout ou rien.
+        await self._session.execute(delete(ErrorReportModel).where(ErrorReportModel.user_id == user_id))
+        await self._session.execute(delete(EstimationLineModel).where(EstimationLineModel.estimation_id.in_(estimations)))
+        await self._session.execute(delete(EstimationModel).where(EstimationModel.user_id == user_id))
+        await self._session.execute(delete(ChatUsageModel).where(ChatUsageModel.user_id == user_id))
+        await self._session.execute(delete(UserModel).where(UserModel.id == user_id))
+        await self._session.commit()
+        return photos
 
     async def _first(self, condition) -> Optional[User]:
         result = await self._session.execute(select(UserModel).where(condition))

@@ -176,5 +176,11 @@
   "loginForgotNeedEmail": "أدخل بريدك الإلكتروني أولاً، ثم اضغط على « نسيت كلمة المرور؟ ».",
   "loginForgotSent": "إذا كان هناك حساب للعنوان {email}، فقد أُرسل إليه للتو رابط لتغيير كلمة المرور.",
   "verifyResent": "تم إرسال رابط تأكيد جديد.",
-  "errorTooManyAttempts": "محاولات كثيرة جدًا. حاول مرة أخرى بعد بضع دقائق."
+  "errorTooManyAttempts": "محاولات كثيرة جدًا. حاول مرة أخرى بعد بضع دقائق.",
+  "settingsDeleteAccount": "حذف حسابي",
+  "deleteAccountTitle": "حذف حسابك؟",
+  "deleteAccountBody": "سيتم حذف تقديراتك وصورك وحسابك نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+  "deleteAccountConfirm": "حذف نهائي",
+  "actionCancel": "إلغاء",
+  "errorRecentLogin": "لأسباب أمنية، سجّل الخروج ثم سجّل الدخول من جديد، ثم احذف حسابك مرة أخرى."
 }

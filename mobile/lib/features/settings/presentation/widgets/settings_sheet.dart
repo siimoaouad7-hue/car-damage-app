@@ -6,8 +6,9 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../cubit/settings_cubit.dart';
 import '../cubit/settings_state.dart';
+import 'delete_account_dialog.dart';
 
-/// Réglages rapides (pastille du profil) : langue et déconnexion.
+/// Réglages rapides (pastille du profil) : langue, déconnexion, suppression du compte.
 Future<void> showSettingsSheet(BuildContext context) {
   final settings = context.read<SettingsCubit>();
   final auth = context.read<AuthBloc>();
@@ -19,14 +20,18 @@ Future<void> showSettingsSheet(BuildContext context) {
     ),
     builder: (_) => BlocProvider.value(
       value: settings,
-      child: _SettingsBody(onLogout: () => auth.add(LogoutRequested())),
+      child: _SettingsBody(
+        onLogout: () => auth.add(LogoutRequested()),
+        onDeleteAccount: () => showDeleteAccountDialog(context),
+      ),
     ),
   );
 }
 
 class _SettingsBody extends StatelessWidget {
-  const _SettingsBody({required this.onLogout});
+  const _SettingsBody({required this.onLogout, required this.onDeleteAccount});
   final VoidCallback onLogout;
+  final VoidCallback onDeleteAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +73,14 @@ class _SettingsBody extends StatelessWidget {
                   Navigator.of(context).pop();
                   onLogout();
                 },
+              ),
+              const SizedBox(height: MsSize.sm),
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  onDeleteAccount();
+                },
+                child: Text(l.settingsDeleteAccount, style: MsText.label(context, color: MsColors.damage)),
               ),
             ],
           ),

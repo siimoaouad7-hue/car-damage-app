@@ -8,6 +8,8 @@ abstract interface class ApiClient {
 
   Future<dynamic> post(String path, {Object? data});
 
+  Future<dynamic> delete(String path);
+
   /// Envoi d'un fichier (multipart/form-data) sous le champ [field].
   Future<dynamic> upload(
     String path, {

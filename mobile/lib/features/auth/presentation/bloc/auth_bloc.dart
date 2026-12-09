@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/auth_user.dart';
+import '../../domain/usecases/delete_account.dart';
 import '../../domain/usecases/email_verification.dart';
 import '../../domain/usecases/get_current_user.dart';
 import '../../domain/usecases/login_user.dart';
@@ -22,6 +23,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required SignInWithGoogle signInWithGoogle,
     required SendPasswordReset sendPasswordReset,
     required EmailVerification emailVerification,
+    required DeleteAccount deleteAccount,
   }) : super(const AuthInitial()) {
     on<LoginRequested>((e, emit) => _run(emit, () => loginUser(email: e.email, password: e.password)));
     on<RegisterRequested>((e, emit) =>
@@ -51,6 +53,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await logoutUser();
       emit(const AuthInitial());
     });
+    on<AccountDeletionRequested>((_, emit) => _run(emit, () async {
+          await deleteAccount();
+          return const AuthInitial();
+        }));
   }
 
   static AuthState _stateFor(AuthUser user) =>

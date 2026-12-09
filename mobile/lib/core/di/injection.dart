@@ -21,6 +21,7 @@ import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/datasources/firebase_auth_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/delete_account.dart';
 import '../../features/auth/domain/usecases/email_verification.dart';
 import '../../features/auth/domain/usecases/get_current_user.dart';
 import '../../features/auth/domain/usecases/login_user.dart';
@@ -102,6 +103,7 @@ Future<void> setupInjection() async {
     ..registerLazySingleton(() => SignInWithGoogle(getIt<AuthRepository>()))
     ..registerLazySingleton(() => SendPasswordReset(getIt<AuthRepository>()))
     ..registerLazySingleton(() => EmailVerification(getIt<AuthRepository>()))
+    ..registerLazySingleton(() => DeleteAccount(getIt<AuthRepository>()))
     ..registerLazySingleton<PasswordStrengthEvaluator>(() => const PasswordStrengthEvaluator())
     ..registerFactory<RegisterFormCubit>(() => RegisterFormCubit(getIt<PasswordStrengthEvaluator>()))
     ..registerFactory<AuthBloc>(() => AuthBloc(
@@ -112,6 +114,7 @@ Future<void> setupInjection() async {
           signInWithGoogle: getIt<SignInWithGoogle>(),
           sendPasswordReset: getIt<SendPasswordReset>(),
           emailVerification: getIt<EmailVerification>(),
+          deleteAccount: getIt<DeleteAccount>(),
         ));
 
   // ── Estimation + historique ───────────────────────────────────────────────

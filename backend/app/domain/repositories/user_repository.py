@@ -16,3 +16,7 @@ class AbstractUserRepository(ABC):
 
     @abstractmethod
     async def link_firebase_uid(self, user_id: str, firebase_uid: str) -> User: ...
+
+    @abstractmethod
+    async def delete_with_data(self, user_id: str) -> list[str]:
+        """Efface le compte et toutes ses données ; rend les URL des photos à effacer."""

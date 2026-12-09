@@ -18,6 +18,8 @@ class _FakeFirebase extends ChangeNotifier implements FirebaseAuthDataSource {
   Failure? fail;
   String? lastEmail, resetSentTo;
   int verificationsSent = 0;
+  bool signedInRecently = true;
+  bool deleted = false;
 
   @override
   FirebaseAccount? get current => account;
@@ -49,6 +51,12 @@ class _FakeFirebase extends ChangeNotifier implements FirebaseAuthDataSource {
   @override
   Future<void> resendVerification() async => verificationsSent++;
   @override
+  Future<void> deleteAccount() async {
+    deleted = true;
+    account = null;
+  }
+
+  @override
   Future<bool> reloadVerified() async {
     if (verifiedOnReload) account = (email: account!.email, displayName: account!.displayName, emailVerified: true);
     return verifiedOnReload;
@@ -59,6 +67,7 @@ class _FakeFirebase extends ChangeNotifier implements FirebaseAuthDataSource {
 class _FakeServer implements AuthRemoteDataSource {
   UserProfileModel? profile;
   String? createdWithName;
+  bool deletedOnServer = false;
 
   @override
   Future<UserProfileModel> me() async => profile ?? (throw const NotFoundFailure());
@@ -67,6 +76,13 @@ class _FakeServer implements AuthRemoteDataSource {
   Future<UserProfileModel> createProfile(String fullName, {String accountType = 'client'}) async {
     createdWithName = fullName;
     return profile = UserProfileModel(id: 'u1', fullName: fullName, email: 'a@b.ma');
+  }
+
+  @override
+  Future<void> deleteMe() async {
+    if (profile == null) throw const NotFoundFailure();
+    deletedOnServer = true;
+    profile = null;
   }
 }
 
@@ -163,11 +179,41 @@ void main() {
     await expectLater(bloc.stream, emits(const AuthNeedsVerification('a@b.ma')));
   });
 
+  test('suppression du compte : serveur puis Firebase', () async {
+    firebase.account = (email: 'a@b.ma', displayName: 'Ali', emailVerified: true);
+    server.profile = const UserProfileModel(id: 'u1', fullName: 'Ali', email: 'a@b.ma');
+    bloc.add(AccountDeletionRequested());
+    await expectLater(bloc.stream, emitsInOrder([isA<AuthLoading>(), isA<AuthInitial>()]));
+    expect(server.deletedOnServer, isTrue);
+    expect(firebase.deleted, isTrue);
+  });
+
+  test('suppression : connexion trop ancienne → rien n\'est effacé', () async {
+    firebase.account = (email: 'a@b.ma', displayName: 'Ali', emailVerified: true);
+    firebase.signedInRecently = false;
+    server.profile = const UserProfileModel(id: 'u1', fullName: 'Ali', email: 'a@b.ma');
+    bloc.add(AccountDeletionRequested());
+    await expectLater(bloc.stream, emitsInOrder([
+      isA<AuthLoading>(),
+      isA<AuthFailure>().having((s) => s.failure, 'failure', isA<RecentLoginRequiredFailure>()),
+    ]));
+    expect(server.profile, isNotNull);
+    expect(firebase.deleted, isFalse);
+  });
+
+  test('suppression reprise après coupure : déjà effacé côté serveur → Firebase quand même', () async {
+    firebase.account = (email: 'a@b.ma', displayName: 'Ali', emailVerified: true);
+    bloc.add(AccountDeletionRequested());
+    await expectLater(bloc.stream, emitsInOrder([isA<AuthLoading>(), isA<AuthInitial>()]));
+    expect(firebase.deleted, isTrue);
+  });
+
   test('codes d\'erreur Firebase → Failure typées', () {
     expect(mapFirebaseAuthError('invalid-credential'), isA<InvalidCredentialsFailure>());
     expect(mapFirebaseAuthError('email-already-in-use'), isA<ConflictFailure>());
     expect(mapFirebaseAuthError('too-many-requests'), isA<TooManyAttemptsFailure>());
     expect(mapFirebaseAuthError('network-request-failed'), isA<NetworkFailure>());
     expect(mapFirebaseAuthError('weak-password'), isA<ValidationFailure>());
+    expect(mapFirebaseAuthError('requires-recent-login'), isA<RecentLoginRequiredFailure>());
   });
 }

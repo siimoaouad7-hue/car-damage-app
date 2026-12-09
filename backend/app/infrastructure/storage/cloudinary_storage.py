@@ -22,3 +22,14 @@ class CloudinaryImageStorage(ImageStorage):
             resource_type="image",
         )
         return result["secure_url"]
+
+    async def delete(self, url: str) -> None:
+        await asyncio.to_thread(self._uploader.destroy, public_id_from_url(url), resource_type="image")
+
+
+def public_id_from_url(url: str) -> str:
+    """…/image/upload/v1712/car_damages/abc.jpg → car_damages/abc"""
+    path = url.split("/upload/", 1)[1]
+    if path.startswith("v") and path.split("/", 1)[0][1:].isdigit():
+        path = path.split("/", 1)[1]
+    return path.rsplit(".", 1)[0]

@@ -42,6 +42,10 @@ class FakeUsers(AbstractUserRepository):
         user.firebase_uid = firebase_uid
         return user
 
+    async def delete_with_data(self, user_id):
+        self.users = [u for u in self.users if u.id != user_id]
+        return [f"https://img.test/{user_id}.jpg"]
+
 
 def user(uid: str, role: str = "client") -> User:
     """Compte MaScan déjà créé, d'identifiant = uid Firebase (pratique en test)."""
@@ -105,10 +109,14 @@ class FakeDetector(DamageDetector):
 class FakeStorage(ImageStorage):
     def __init__(self):
         self.uploads = 0
+        self.deleted: list = []
 
     async def upload(self, image_bytes):
         self.uploads += 1
         return "https://img.test/1.jpg"
+
+    async def delete(self, url):
+        self.deleted.append(url)
 
 
 # Débuts de fichiers valides (signatures) pour les tests d'analyse.

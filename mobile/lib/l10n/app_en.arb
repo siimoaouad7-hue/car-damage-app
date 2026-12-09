@@ -176,5 +176,11 @@
   "loginForgotNeedEmail": "Enter your email address first, then tap “Forgot password?”.",
   "loginForgotSent": "If an account exists for {email}, a link to change the password has just been sent there.",
   "verifyResent": "A new confirmation link has just been sent.",
-  "errorTooManyAttempts": "Too many attempts. Try again in a few minutes."
+  "errorTooManyAttempts": "Too many attempts. Try again in a few minutes.",
+  "settingsDeleteAccount": "Delete my account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "Your estimates, photos and account will be permanently erased. This cannot be undone.",
+  "deleteAccountConfirm": "Delete permanently",
+  "actionCancel": "Cancel",
+  "errorRecentLogin": "For security, sign out, sign in again, then delete your account again."
 }

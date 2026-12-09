@@ -22,6 +22,9 @@ class DioApiClient implements ApiClient {
       _guard(() => _dio.post(path, data: data));
 
   @override
+  Future<dynamic> delete(String path) => _guard(() => _dio.delete(path));
+
+  @override
   Future<dynamic> upload(
     String path, {
     required List<int> bytes,

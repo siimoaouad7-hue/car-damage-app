@@ -1161,6 +1161,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Trop de tentatives. Réessayez dans quelques minutes.'**
   String get errorTooManyAttempts;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer votre compte ?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos estimations, vos photos et votre compte seront effacés définitivement. Cette action est irréversible.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get actionCancel;
+
+  /// No description provided for @errorRecentLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez à nouveau votre compte.'**
+  String get errorRecentLogin;
 }
 
 class _AppLocalizationsDelegate
