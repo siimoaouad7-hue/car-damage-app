@@ -83,6 +83,9 @@ class FirebaseAuthDataSourceImpl extends ChangeNotifier implements FirebaseAuthD
       final cred = kIsWeb ? await _auth.signInWithPopup(provider) : await _auth.signInWithProvider(provider);
       return _account(cred.user!);
     } on FirebaseAuthException catch (e) {
+      // Toujours journalisé : un navigateur qui bloque le stockage tiers (Brave, Safari)
+      // fait passer un vrai échec pour « fenêtre fermée par l'utilisateur ».
+      debugPrint('[auth] Connexion Google : ${e.code} ${e.message ?? ''}'); // visible dans la console du navigateur
       if (_cancelled.contains(e.code)) return null;
       throw mapFirebaseAuthError(e.code);
     }
