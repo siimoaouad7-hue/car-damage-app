@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/auth_user.dart';
@@ -41,8 +42,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       try {
         final user = await emailVerification.check();
         if (user != null) emit(AuthSuccess(user));
-      } on Failure {
-        // Vérification silencieuse et répétée : on réessaiera au prochain tour.
+      } catch (e, st) {
+        // Plus d'échec silencieux : journal pour le diagnostic, message pour l'utilisateur.
+        // La même erreur répétée à chaque tour n'est affichée qu'une fois (état identique).
+        debugPrint("[auth] Vérification de l'e-mail échouée : $e\n$st"); // console du navigateur
+        emit(AuthFailure(e is Failure ? e : const UnknownFailure()));
       }
     });
     on<AuthStarted>((_, emit) async {

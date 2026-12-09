@@ -58,6 +58,7 @@ class _FakeFirebase extends ChangeNotifier implements FirebaseAuthDataSource {
 
   @override
   Future<bool> reloadVerified() async {
+    if (fail != null) throw fail!;
     if (verifiedOnReload) account = (email: account!.email, displayName: account!.displayName, emailVerified: true);
     return verifiedOnReload;
   }
@@ -136,6 +137,14 @@ void main() {
     bloc.add(EmailVerificationChecked());
     await expectLater(
         bloc.stream, emits(isA<AuthSuccess>().having((s) => s.user.fullName, 'nom', 'Ali')));
+  });
+
+  test('vérification de l\'e-mail en échec : message affiché, plus de silence', () async {
+    firebase.account = (email: 'a@b.ma', displayName: 'Ali', emailVerified: false);
+    firebase.fail = const NetworkFailure();
+    bloc.add(EmailVerificationChecked());
+    await expectLater(
+        bloc.stream, emits(isA<AuthFailure>().having((s) => s.failure, 'failure', isA<NetworkFailure>())));
   });
 
   test('e-mail déjà utilisé à l\'inscription → ConflictFailure', () async {
