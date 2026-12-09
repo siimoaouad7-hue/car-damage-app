@@ -72,7 +72,12 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       return (await _remote.me()).toEntity();
     } on NotFoundFailure {
-      return (await _remote.createProfile(fullName)).toEntity();
+      try {
+        return (await _remote.createProfile(fullName)).toEntity();
+      } on ConflictFailure {
+        // Double appui : l'autre requête vient de créer le compte.
+        return (await _remote.me()).toEntity();
+      }
     }
   }
 }

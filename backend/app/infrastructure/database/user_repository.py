@@ -3,9 +3,11 @@ from typing import Optional
 from uuid import uuid4
 
 from sqlalchemy import delete, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.entities.user import User
+from app.domain.exceptions import ProfileAlreadyExistsError
 from app.domain.repositories.user_repository import AbstractUserRepository
 from app.infrastructure.database.models import (
     ChatUsageModel,
@@ -31,7 +33,11 @@ class SqlUserRepository(AbstractUserRepository):
             created_at=datetime.utcnow(),
         )
         self._session.add(model)
-        await self._session.commit()
+        try:
+            await self._session.commit()
+        except IntegrityError:  # double appui : même uid ou même e-mail en même temps
+            await self._session.rollback()
+            raise ProfileAlreadyExistsError()
         return self._to_entity(model)
 
     async def get_by_firebase_uid(self, firebase_uid: str) -> Optional[User]:

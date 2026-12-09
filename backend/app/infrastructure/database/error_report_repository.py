@@ -1,7 +1,9 @@
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.entities.error_report import ErrorReport
+from app.domain.exceptions import AlreadyReportedError
 from app.domain.repositories.error_report_repository import AbstractErrorReportRepository
 from app.infrastructure.database.models import ErrorReportModel
 
@@ -22,7 +24,13 @@ class SqlErrorReportRepository(AbstractErrorReportRepository):
             status=report.status,
             created_at=report.created_at,
         ))
-        await self._session.commit()
+        try:
+            await self._session.commit()
+        except IntegrityError:
+            # Double appui : les deux requêtes ont passé la vérification en même
+            # temps ; la contrainte unique tranche, on répond 409 et non 500.
+            await self._session.rollback()
+            raise AlreadyReportedError(report.estimation_id)
         return report
 
     async def exists_for_estimation(self, estimation_id: str) -> bool:

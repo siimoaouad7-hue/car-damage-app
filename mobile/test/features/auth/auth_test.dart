@@ -68,6 +68,7 @@ class _FakeServer implements AuthRemoteDataSource {
   UserProfileModel? profile;
   String? createdWithName;
   bool deletedOnServer = false;
+  bool conflictOnCreate = false;
 
   @override
   Future<UserProfileModel> me() async => profile ?? (throw const NotFoundFailure());
@@ -75,6 +76,11 @@ class _FakeServer implements AuthRemoteDataSource {
   @override
   Future<UserProfileModel> createProfile(String fullName, {String accountType = 'client'}) async {
     createdWithName = fullName;
+    if (conflictOnCreate) {
+      // L'autre appui a créé le compte juste avant.
+      profile = UserProfileModel(id: 'u1', fullName: fullName, email: 'a@b.ma');
+      throw const ConflictFailure();
+    }
     return profile = UserProfileModel(id: 'u1', fullName: fullName, email: 'a@b.ma');
   }
 
@@ -177,6 +183,12 @@ void main() {
     firebase.account = (email: 'a@b.ma', displayName: 'Test', emailVerified: false);
     bloc.add(AuthStarted());
     await expectLater(bloc.stream, emits(const AuthNeedsVerification('a@b.ma')));
+  });
+
+  test('double appui : compte déjà créé par l\'autre requête → connecté quand même', () async {
+    server.conflictOnCreate = true;
+    bloc.add(LoginRequested(email: 'a@b.ma', password: 'secret1'));
+    await expectLater(bloc.stream, emitsInOrder([isA<AuthLoading>(), isA<AuthSuccess>()]));
   });
 
   test('suppression du compte : serveur puis Firebase', () async {
