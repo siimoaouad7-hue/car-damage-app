@@ -24,3 +24,19 @@ def test_resume_needs_an_existing_checkpoint(tmp_path, monkeypatch):
     (tmp_path / "run_v1" / "weights").mkdir(parents=True)
     (tmp_path / "run_v1" / "weights" / "last.pt").write_bytes(b"x")
     assert train_damage.last_checkpoint("run_v1").name == "last.pt"
+
+
+def test_imgsz_and_batch_reach_yolo(monkeypatch):
+    import contextlib
+    import types
+    import train_damage
+    seen = {}
+
+    class FakeYolo:
+        def __init__(self, path): pass
+        def train(self, **kw): seen.update(kw)
+
+    monkeypatch.setitem(sys.modules, "ultralytics", types.SimpleNamespace(YOLO=FakeYolo))
+    monkeypatch.setattr(train_damage, "keep_awake", contextlib.nullcontext)
+    train_damage.train(1, 4, "essai", imgsz=1024)
+    assert seen["imgsz"] == 1024 and seen["batch"] == 4
