@@ -183,8 +183,9 @@ de voitures intactes du test (4 photos sur 28 à un seuil de 0,25).
    atteindra les cibles.
 
 ## 7. Qualité et tests
-- Serveur : **110 tests** (pytest) : use cases avec faux repositories, routes,
-  vérification des jetons, migrations, suppression de compte, double appui.
+- Serveur : **127 tests** (pytest) : use cases avec faux repositories, routes,
+  vérification des jetons, migrations, suppression de compte, double appui,
+  cas limites du prix, des filtres de détection et des rôles.
 - App : **154 tests** (flutter_test) : blocs, use cases, écrans en français et en arabe.
 - `flutter analyze` : aucune erreur ni avertissement.
 - Les tests tournent sur CPU, sans modèle ni réseau.
