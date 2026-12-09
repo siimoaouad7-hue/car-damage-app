@@ -1,3 +1,4 @@
+import '../../../../core/error/failures.dart';
 import '../../domain/entities/error_report.dart';
 import '../../domain/entities/estimation.dart';
 import '../../domain/repositories/estimation_repository.dart';
@@ -12,7 +13,15 @@ class EstimationRepositoryImpl implements EstimationRepository {
       _remote.analyze(imageBytes, filename);
 
   @override
-  Future<List<Estimation>> myEstimations() => _remote.myEstimations();
+  Future<List<Estimation>> myEstimations() async {
+    try {
+      return await _remote.myEstimations();
+    } on NotFoundFailure {
+      // Première connexion : le compte MaScan est créé juste après l'arrivée sur
+      // l'accueil. Pas encore de compte = pas encore d'estimation (pas une erreur).
+      return const [];
+    }
+  }
 
   @override
   Future<void> report(ErrorReport report) => _remote.report(report);
