@@ -34,6 +34,24 @@ la question ici avec ma recommandation, et je passe à la suite.
    ton accord. *Recommandation :* tout supprimer sauf `backend/uploads/` (photos de
    test, à toi de voir). Réponds « ok nettoyage » ou barre les lignes à garder.
 
+## Nouveau design (étape 3, plan : `docs/design/plan-nouveau-design.md`)
+
+8. **EGM pour les espaces garagiste et admin.** C'est toi qui le lances, par exemple
+   `/egm:egm-brainstorm espaces garagiste et admin de MaScan (écrans 18 à 26 de
+   design/design-handoff.md)`, puis `/egm:egm-draft`. Je ne code pas ces espaces avant.
+9. **Écran 11 : « Réparer / Remplacer » ou « Neuf / Occasion » ?** Le serveur connaît
+   aujourd'hui le prix d'une pièce neuve et d'occasion, pas le prix d'une réparation
+   (main-d'œuvre, peinture : à valider avec un carrossier). *Recommandation :* garder
+   la forme du nouveau sélecteur avec « Pièce neuve / Bonne occasion » jusqu'à ce que
+   les prix de réparation existent ; puis passer à « Réparer / Remplacer ».
+10. **Écran 8 : « Dacia Logan · 48219-A-48 ».** L'app ne connaît pas la voiture du
+    client. *Recommandation :* ne pas afficher de ligne véhicule pour l'instant (pas de
+    donnée inventée) ; plus tard, un champ « Ma voiture » (marque, modèle) dans le
+    Profil, **sans** la plaque (donnée personnelle inutile).
+11. **Carte d'Oujda (écrans 13, 18, 25).** *Recommandation :* OpenStreetMap avec
+    `flutter_map` : gratuit, sans clé ni compte. Google Maps demande une clé et un
+    compte de facturation.
+
 ## Android (point 17)
 
 2. ✅ **Identifiant de l'app sur Google Play : `ma.mascan.app`** (décidé le 9/12,
